@@ -1,0 +1,6 @@
+---
+// Decorative: the name always appears next to it. Entries without a logo show their initial.
+interface Props { label: string; logo?: string; }
+const { label, logo } = Astro.props;
+---
+<span class="source-logo" aria-hidden="true">{logo ? <img src={logo} alt="" width="28" height="28" loading="lazy" decoding="async" /> : label[0]}</span>

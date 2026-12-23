@@ -71,6 +71,7 @@ portfolio-website/
 │   ├── content/
 │   │   ├── config.ts              Strict schemas for every text category
 │   │   ├── load.ts                Required singleton and ordered-entry lookups
+│   │   ├── evidence.ts            Finds the projects and roles that used a skill
 │   │   ├── sections.ts            Supported section IDs for each page
 │   │   └── text/                  All publishable visitor-facing text
 │   │       ├── site.md            Shared identity, navigation, controls, and link labels
@@ -89,14 +90,15 @@ portfolio-website/
 │   │   ├── ContentSection.astro  Shared section renderer
 │   │   ├── AboutSection.astro     About prose and contact
 │   │   ├── Honors.astro           Honors and supporting photos
-│   │   ├── AboutSkills.astro      About-only skill catalog with text labels
+│   │   ├── AboutSkills.astro      About-only table of skills by project and role
 │   │   ├── SectionHeading.astro   Shared title and thin rule
 │   │   ├── Education.astro        University and degree
 │   │   ├── Experience.astro       Ordered experience entries and optional organization logos
-│   │   ├── Projects.astro         Featured project cards and compact tiles
+│   │   ├── Projects.astro         Featured project cards and compact rows
 │   │   ├── Facts.astro            Figure-and-label strip
 │   │   ├── ScreenGallery.astro    Case-study screens and viewer
-│   │   ├── Skills.astro           Plain categorized skill list
+│   │   ├── Skills.astro           Core skills with their projects, then plain lines
+│   │   ├── SourceLogo.astro       Small project or organization logo, or its initial
 │   │   └── Workshops.astro        Shared workshop rendering
 │   ├── layouts/
 │   │   ├── ResumeLayout.astro     HTML document, SEO, theme, Resume reveal, footer
@@ -130,20 +132,21 @@ All published copy lives in `src/content/text/` as Markdown. Never add biography
 | `about/*.md` | `about` | `title`; optional `itemTitle`, `meta`, `contactProfileLabels`; body is section prose |
 | `honors/*.md` | `honor` | `title`, `order`, `badge`, `summary`; optional `meta`, `certificatePath`, and `images` with `path`, `alt`, `width`, `height` |
 | `education/*.md` | `education` | `title`, `order`, `meta`, `subtitle`; body is supporting detail |
-| `experience/*.md` | `experience` | `title`, `order`, `organization`; optional `facts` and `logo` with `path`, `alt`, `width`, and `height`; body contains bullets |
+| `experience/*.md` | `experience` | `title`, `order`, `organization`; optional `date`, `facts`, `project` (a project slug, shown as a linked screen), `turnaround` (before and after durations, drawn to scale), and `logo` with `path`, `alt`, `width`, and `height`; body contains bullets |
 | `skills/*.md` | `skill` | `title`, `order`; body contains the skill list |
 | `workshops/*.md` | `workshop` | `title`, `order`, `issuerOrOrganizer`; optional `date`, `certificatePath`, and `certificateImages` with image details and PDF paths; body contains takeaways |
-| `projects/*.md` | `project` | `title`, `order`, `description`, `homeSummary`, `projectCategory`, `stack`, `repository`; optional `featured`, `facts` (1–4 `value`/`label` pairs), `screens` (image fields plus `caption`), `screensNote`, `flow` (`label` and 2–5 `title`/`text` steps), `date`, `certificatePath`, and `logo` with `path`, `alt`, `width`, and `height`; body is the short case study |
+| `projects/*.md` | `project` | `title`, `order`, `description`, `homeSummary`, `projectCategory`, `stack`, `repository`; optional `shortTitle` (used in the skills sections), `featured`, `facts` (1–4 `value`/`label` pairs), `screens` (image fields plus `caption`), `screensNote`, `flow` (`label` and 2–5 `title`/`text` steps), `date`, `certificatePath`, and `logo` with `path`, `alt`, `width`, and `height`; body is the short case study |
 
 URLs must be absolute and valid. Orders are nonnegative integers. Required strings and content arrays cannot be empty; page section lists may be empty. Unknown optional facts should be omitted, not represented by empty strings. Invalid fields, misspelled categories, incompatible frontmatter, and missing singleton files fail `npm run check` or `npm run build`.
 
 ### Add, edit, reorder, rename, or delete
 
 - Edit shared identity, navigation, theme, footer, contact, and reusable action labels in `site.md`. Edit a page singleton for its title, SEO description, introduction, or section labels.
-- Reorder or hide page sections by editing `sectionOrder` in `pages/home.md` or `sections` in `pages/about.md` and `pages/projects.md`. Remove an ID from the list to hide that section without deleting its content; add it back to show it. These lists can be empty. Main orders Selected Projects, Experience, Activities & Achievements, Education, and Technical Skills; Education and Technical Skills pair on wide screens, while Experience, Projects, and Activities & Achievements span the full row. About contains About Me, Activities & Achievements (the same honors entries as Main, which keeps them too), its own Technical Skills catalog, Certifications & Workshops, Engineering Philosophy, and Resume & Contact.
+- Reorder or hide page sections by editing `sectionOrder` in `pages/home.md` or `sections` in `pages/about.md` and `pages/projects.md`. Remove an ID from the list to hide that section without deleting its content; add it back to show it. These lists can be empty. Main orders Selected Projects, Experience, Technical Skills, Activities & Achievements, and Education; each spans the full row. About contains About Me, Activities & Achievements (the same honors entries as Main, which keeps them too), its own Technical Skills catalog, Certifications & Workshops, Engineering Philosophy, and Resume & Contact.
 - The supported IDs live in `src/content/sections.ts`, and `ContentSection.astro` maps them to their renderers. Adding a new kind of section requires an ID, a validated content category where needed, and a renderer. Existing section types need only a page-list change to move or show them.
 - Add repeatable content by copying a file in the appropriate directory, giving it a lowercase kebab-case filename, changing its content, and setting `order`. No component or TypeScript edit is needed.
-- Give every project a one-line `homeSummary`. Main and the Projects index share the same cards: `featured: true` projects (Ausan Poultry System and Libro) are half-width cards led by their first `screens` image, their `facts`, and five stack labels; the others are compact tiles with three.
+- Give every project a one-line `homeSummary`. Main and the Projects index share the same cards: `featured: true` projects (Ausan Poultry System and Libro) are half-width cards led by their first `screens` image, their first two `facts`, and five stack names; the others are compact rows with three. A project without a logo shows its initial.
+- `skills.core` in `pages/home.md` names up to four lead skills, spelled exactly as in `skills/*.md`; an unknown name fails the build. Projects and roles beside each skill, and the marks in the About table, come from project `stack` lists and write-ups and from experience facts and write-ups (`src/content/evidence.ts`). About skills with no match go in the line below the table.
 - Prefer `facts`, `flow`, and `screens` over prose. Keep case-study bodies to the problem and key decisions. Test counts in `facts` come from the dated CI runs recorded in `references/PROJECTS.md`; update both together.
 - Reorder an item by changing `order`. Equal orders use filenames as a deterministic tie-breaker.
 - Delete an item by deleting its Markdown file. Its rendered entry disappears automatically.
@@ -161,7 +164,7 @@ The Tabang tags describe its responsibilities rather than inventing a framework 
 
 ### Portrait and on-page image treatment
 
-Replace `public/1x1-bw.jpg` with an authentic black-and-white portrait. Keep facial detail and exposure clear after the screen filter and `object-fit: cover` crop. On Main its image column is 144px wide with a 188px minimum height; below 640px it is an 80px, 2:3 portrait. Inner pages use a slim identity bar with a 112px portrait and no location or status line. On paper it is 25.4 × 25.4mm, or one inch square. Keep explicit width and height attributes in the header.
+Replace `public/1x1-bw.jpg` with an authentic black-and-white portrait. Keep it square: the frame is 1:1 at every width so the face is never cropped. On Main it is 320px from 860px up, 200px from 640px, and 104px on phones. Inner pages use a slim identity bar with a 112px portrait (104px on phones) and no location or status line. On paper it is 25.4 × 25.4mm, or one inch square. Keep explicit width and height attributes in the header.
 
 Every photograph rendered inside the site has a CSS filter. The exact screen and print rules are:
 
@@ -171,7 +174,7 @@ Every photograph rendered inside the site has a CSS filter. The exact screen and
 | Honors photos (`.honor-figure img`) | `saturate(.88) contrast(1.04)` | `brightness(.86) saturate(.8) contrast(1.08)` | Hidden with the Honors gallery |
 | Project logos (`.project-logo img`) | No filter | `brightness(.9) saturate(.9)` | `grayscale(1)` |
 
-The Honors figures also have a subtle scanline overlay. Project logos are images rather than photographs, so their filter varies by theme. Certificate previews in Workshops & Certifications use the same theme filters as Honors photos and open the full PDF when selected. The unused duplicate portrait copy was removed. About skills use consistently aligned text labels in a responsive grid and remain separate from Main-page skills.
+The Honors figures also have a subtle scanline overlay. Project logos are images rather than photographs, so their filter varies by theme. Certificate previews in Workshops & Certifications use the same theme filters as Honors photos and open the full PDF when selected. The unused duplicate portrait copy was removed. About skills are a table of skills by project and role, separate from Main-page skills; it prints as plain lines.
 
 ### Honors and project evidence
 
@@ -200,9 +203,9 @@ Honors entries are ordered by their numeric `order`: the October 2026 RSTW award
 
 When replacing supporting media, update the immutable source first, copy it to the documented public path without cropping or recompression, retain explicit intrinsic dimensions and descriptive alternative text in content, then check both themes and narrow layouts. Project `logo` and `certificatePath` are optional; experience and project logos are optional, and entries that omit a logo render without a placeholder. To add a future experience logo, publish its source under `public/images/` and add `logo: { path, alt, width, height }` to that experience entry’s frontmatter.
 
-Project logos are fully contained in square framed `surface-strong` panels: 72px on featured cards, 56px on tiles, and 128px on case studies (96px below 640px). They are hidden in the printed project list. The hard rule, restrained dark-theme filter, and grayscale print treatment follow the site’s existing visual system; logos are never cropped, stretched, linked, or used in place of project titles.
+Project logos are fully contained in square framed `surface-strong` panels: 56px on featured cards, 48px on rows, and 128px on case studies (96px below 640px). They are hidden in the printed project list. The hard rule, restrained dark-theme filter, and grayscale print treatment follow the site’s existing visual system; logos are never cropped, stretched, linked, or used in place of project titles.
 
-Experience logos sit beside the organization name in a 56 × 56px framed tile. They retain their source colors in both themes, use `object-fit: contain`, and are grayscale in print. Organization names remain visible whether or not a logo is supplied.
+Experience logos sit with the organization name in a 64 × 64px framed tile. They retain their source colors in both themes, use `object-fit: contain`, and are hidden in print. Organization names remain visible whether or not a logo is supplied.
 
 ### Generate or replace the PDF
 

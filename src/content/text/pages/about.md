@@ -5,8 +5,9 @@ description: Kyle Delfin’s background, technical skills, engineering principle
 sections: [biography, honors, technical-skills, workshops, engineering-philosophy, resume-and-contact]
 honorsHeading: Activities & Achievements
 technicalSkillsHeading: Technical Skills
-skillsHint: Numbers show the projects and roles where a skill was used. Select one for details.
-skillsUsedIn: Used in
+skillsNote: Where I have used each one, by project and role.
+skillsColumn: Skill
+skillsUsed: Used
 skillsToolkit: Also in my toolkit
 technicalSkills:
   - category: Backend & Java

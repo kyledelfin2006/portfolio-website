@@ -20,12 +20,12 @@ const base = import.meta.env.BASE_URL;
         {cover && <div class="project-cover no-print"><img src={`${base}${cover.path}`} alt="" width={cover.width} height={cover.height} loading="lazy" decoding="async" /></div>}
         <div class="project-card-body">
           <div class="project-title">
-            {data.logo && <figure class="project-logo"><img src={`${base}${data.logo.path}`} alt="" width={data.logo.width} height={data.logo.height} loading="lazy" decoding="async" /></figure>}
+            <figure class="project-logo" aria-hidden="true">{data.logo ? <img src={`${base}${data.logo.path}`} alt="" width={data.logo.width} height={data.logo.height} loading="lazy" decoding="async" /> : data.title[0]}</figure>
             <div><h3><a class="card-link" href={href}>{data.title}</a></h3><p class="project-category">{data.projectCategory}</p></div>
           </div>
           <p class="project-description" set:html={withStats(data.homeSummary)} />
-          {data.featured && data.facts && <Facts facts={data.facts} />}
-          <ul class="project-tags">{data.stack.slice(0, data.featured ? 5 : 3).map((item) => <li>{item}</li>)}</ul>
+          {data.featured && data.facts && <Facts facts={data.facts.slice(0, 2)} />}
+          <p class="project-stack-line">{data.stack.slice(0, data.featured ? 5 : 3).join(', ')}</p>
           <div class="project-links no-print">
             <a href={href}>{site.projectLinks.caseStudy}<span class="sr-only"> {data.title}</span></a>
             <a href={data.repository} target="_blank" rel="noopener noreferrer">{site.projectLinks.sourceCode}<span class="sr-only"> {data.title}</span></a>

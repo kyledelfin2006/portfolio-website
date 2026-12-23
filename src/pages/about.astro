@@ -9,7 +9,7 @@ const page = pageEntry.data;
 <ResumeLayout title={page.title} description={page.description}>
   <div class="about-sections">
     {page.sections.map((section) => section === 'technical-skills'
-      ? <AboutSkills heading={page.technicalSkillsHeading} hint={page.skillsHint} usedInLabel={page.skillsUsedIn} toolkitLabel={page.skillsToolkit} skills={page.technicalSkills} />
+      ? <AboutSkills heading={page.technicalSkillsHeading} note={page.skillsNote} skillLabel={page.skillsColumn} usedLabel={page.skillsUsed} toolkitLabel={page.skillsToolkit} skills={page.technicalSkills} />
       : <ContentSection
         section={section}
         heading={section === 'workshops' ? page.workshopsHeading : section === 'honors' ? page.honorsHeading : undefined}

@@ -1,10 +1,10 @@
 ---
 category: project
 title: Libro
-description: Full-Stack Library Management App Built with Spring Boot, Docker, CI/CD, and PostgreSQL
-homeSummary: Full-Stack Library Management App Built with Spring Boot, Docker, CI/CD, and PostgreSQL
-projectCategory: Library Management System
-stack: [Java, Spring Boot, PostgreSQL 18, Docker, Maven, Flyway, JUnit, JaCoCo, Docker Compose, Spring MVC, Spring Data JPA, Spring Security, Hibernate, SQL, Git, Mockito, Testcontainers, Postman, OpenAPI, Swagger, GitHub Actions, CI/CD]
+description: "A full-stack library system: catalog, loans, fines, and staff tools."
+homeSummary: "A full-stack library system: catalog, loans, fines, and staff tools."
+projectCategory: Library management
+stack: [Java, Spring Boot, React, TypeScript, PostgreSQL 18, Docker, Maven, Flyway, JUnit, JaCoCo, Docker Compose, Spring MVC, Spring Data JPA, Spring Security, Hibernate, SQL, Git, Mockito, Testcontainers, Postman, OpenAPI, Swagger, GitHub Actions, CI/CD]
 repository: https://github.com/kyledelfin2006/libro-library-system
 logo:
   path: images/libro-logo.jpeg
@@ -12,35 +12,34 @@ logo:
   width: 1349
   height: 1166
 order: 1
-highlights:
-  - "[[192]] passing tests cover service, API, and persistence behavior, including PostgreSQL integration tests."
-  - Containerized the API and PostgreSQL with Docker Compose, using health-checked startup and persistent storage.
+featured: true
+facts:
+  - { value: "660", label: tests passing in CI }
+  - { value: "4", label: user roles }
+  - { value: "15+", label: API endpoints }
+screens:
+  - { path: images/screens/libro-dashboard.webp, caption: Staff dashboard, alt: "Libro staff dashboard with loan totals, overdue loans, and collection charts.", width: 1280, height: 800 }
+  - { path: images/screens/libro-catalog.webp, caption: Catalog, alt: "Libro catalog grid with search, filters, and availability labels.", width: 1280, height: 800 }
+  - { path: images/screens/libro-book.webp, caption: Borrow a copy, alt: "Book detail page with copy status, a borrow button, and loan slots.", width: 1280, height: 800 }
+  - { path: images/screens/libro-loans.webp, caption: Overdue loans, alt: "Staff loan list filtered to overdue loans with accruing fines.", width: 1280, height: 800 }
+  - { path: images/screens/libro-audit.webp, caption: Audit log, alt: "Audit log listing recent account and catalog events.", width: 1280, height: 800 }
+screensNote: Screens show demo data.
+flow:
+  label: A loan, start to finish
+  steps:
+    - { title: Find, text: "Search, filter, and sort" }
+    - { title: Borrow, text: "14 days, three loans at most" }
+    - { title: Track, text: Overdue loans accrue fines }
+    - { title: Return, text: The copy is available again }
 ---
 
 ## The problem
 
-Book management needs more than a way to save a title. A useful API must let a client find specific books, navigate a growing catalog, and inspect the collection without retrieving every record at once. Libro brings those operations together in a Spring Boot REST API.
+A library needs to know where each physical copy is, who has it, and when it is due. Libro tracks one record per copy, so loan history stays accurate.
 
-## API workflow
+## Key decisions
 
-The API supports creating, reading, updating, and deleting books. Search narrows the catalog, while pagination and sorting give clients control over how results are retrieved. Range filtering adds another way to select records. Genre analytics and statistics provide a view of the collection beyond individual books.
-
-These capabilities serve two related needs: maintaining the catalog and understanding what it contains.
-
-## Validation and error handling
-
-Libro uses DTO-driven validation at the API boundary. Keeping request validation explicit makes the accepted input easier to understand and separates it from persistence concerns.
-
-Centralized exception handling provides a common place to handle failures. This keeps error-handling responsibilities from being scattered across individual operations and gives the API a clearer structure to maintain.
-
-## Database and development environment
-
-PostgreSQL 18 is the database, with Flyway managing schema migrations. Versioned migrations make database changes part of the project’s development history.
-
-The Docker-first workflow supports a reproducible environment. Together, containerization and migrations address two practical sources of friction: starting the required services and keeping the database structure aligned with the application.
-
-## Engineering perspective
-
-Libro reflects my focus on maintainable backend systems: explicit inputs, predictable error handling, and a database workflow that travels with the code. These are the foundations I want in place before introducing more architectural complexity.
-
-See the repository for endpoint contracts and setup instructions.
+- **One copy, one borrower.** Row locks and a unique index stop two people from checking out the same copy.
+- **Migrations own the schema.** Flyway changes it, and Hibernate validates it at startup.
+- **Errors look the same everywhere.** DTO validation and central exception handling give one error format.
+- **Real database tests.** Testcontainers runs integration tests against PostgreSQL.

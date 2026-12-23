@@ -1,9 +1,10 @@
 ---
 category: honor
-title: 5th Place — HackForGov5 Regional Qualifying Round
+title: HackForGov5 Regional Qualifying Round
+badge: 5th place
 order: 1
 meta: October 2026
-summary: My team, CyberGuild, placed within the top 5 in the 2026 HackForGov5 Region VI Regional Qualifying Round, which focused on ethical hacking and cybersecurity principles.
+summary: CyberGuild placed [[fifth]] in the Region VI ethical hacking and cybersecurity round.
 images:
   - path: images/hackforgov5-cyberguild-fifth-place.png
     alt: CyberGuild fifth-place announcement for HackForGov5 Region VI 2026.

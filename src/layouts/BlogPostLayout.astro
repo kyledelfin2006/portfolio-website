@@ -1,11 +1,14 @@
 ---
 import ResumeLayout from './ResumeLayout.astro';
+import Facts from '../components/Facts.astro';
+import ScreenGallery from '../components/ScreenGallery.astro';
 import { getRequiredEntry, type TextEntryOf } from '../content/load';
 type Neighbor = { title: string; slug: string };
 interface Props { project: TextEntryOf<'project'>; headings?: { depth: number; slug: string; text: string }[]; minutes?: number; previous?: Neighbor; next?: Neighbor; }
 const { project: { data }, headings = [], minutes, previous, next } = Astro.props;
 const base = import.meta.env.BASE_URL;
 const { data: site } = await getRequiredEntry('site', 'site');
+const stackShown = 8;
 const articleHeadings = headings.filter((heading) => heading.depth === 2);
 ---
 <ResumeLayout title={`${site.projectLinks.titlePath}${Astro.url.pathname.split('/').filter(Boolean).at(-1)} — ${site.fullName}`} description={data.description}>
@@ -17,7 +20,11 @@ const articleHeadings = headings.filter((heading) => heading.depth === 2);
           <p class="eyebrow">{site.projectLinks.notes} / <span class="project-category">{data.projectCategory}</span></p>
           <h2>{data.title}</h2>
           <p class="case-description">{data.description}</p>
-          <p class="entry-subtitle project-stack">{data.stack.join(' · ')}</p>
+          <div class="case-stack no-print">
+            <ul class="project-tags">{data.stack.slice(0, stackShown).map((item) => <li>{item}</li>)}</ul>
+            {data.stack.length > stackShown && <details><summary>+{data.stack.length - stackShown} {site.projectLinks.moreStack}</summary><ul class="project-tags">{data.stack.slice(stackShown).map((item) => <li>{item}</li>)}</ul></details>}
+          </div>
+          <p class="entry-subtitle project-stack print-only">{data.stack.join(' · ')}</p>
           {(data.date || minutes) && <p class="meta">{[data.date, minutes && `${minutes} ${site.projectLinks.readingTime}`].filter(Boolean).join(' · ')}</p>}
           <div class="case-actions no-print">
             <a href={data.repository} target="_blank" rel="noopener noreferrer">{site.projectLinks.viewSource}</a>
@@ -26,7 +33,13 @@ const articleHeadings = headings.filter((heading) => heading.depth === 2);
         </div>
         {data.logo && <figure class="project-logo"><img src={`${import.meta.env.BASE_URL}${data.logo.path}`} alt={data.logo.alt} width={data.logo.width} height={data.logo.height} decoding="async" /></figure>}
       </div>
+      {data.facts && <Facts facts={data.facts} />}
     </header>
+    {data.screens && <ScreenGallery heading={site.projectLinks.screens} note={data.screensNote} screens={data.screens} />}
+    {data.flow && <section class="case-panel case-flow" aria-label={data.flow.label}>
+      <h2>{data.flow.label}</h2>
+      <ol>{data.flow.steps.map(({ title, text }) => <li><strong>{title}</strong><span>{text}</span></li>)}</ol>
+    </section>}
     {articleHeadings.length >= 3 && <nav class="case-toc no-print" aria-label="On this page">
       <ol>{articleHeadings.map(({ slug, text }) => <li><a href={`#${slug}`}>{text}</a></li>)}</ol>
     </nav>}

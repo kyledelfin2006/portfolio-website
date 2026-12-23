@@ -19,4 +19,4 @@ certificateImages:
     certificatePath: certificates/DWIA-CERT-AKLAN_DELFIN.pdf
 ---
 
-- Completed the training and earned Most Analytical Programmer recognition, applying Python data structures, OOP, and data science fundamentals to strengthen analytical problem-solving and programming outcomes.
+- Python data structures, OOP, and data science fundamentals.

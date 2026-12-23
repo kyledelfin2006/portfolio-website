@@ -1,31 +1,37 @@
 ---
 import { contentId, getEntries, getRequiredEntry } from '../content/load';
 import SectionHeading from './SectionHeading.astro';
+import Facts from './Facts.astro';
 import { withStats } from '../content/stats';
-interface Props { heading: string; ariaLabel: string; id?: string; compact?: boolean; description?: string; }
-const { heading, ariaLabel, id, compact = false, description } = Astro.props;
+interface Props { heading: string; ariaLabel: string; id?: string; description?: string; }
+const { heading, ariaLabel, id, description } = Astro.props;
 const projects = await getEntries('project');
 const { data: site } = await getRequiredEntry('site', 'site');
 const base = import.meta.env.BASE_URL;
 ---
 <section id={id} aria-label={ariaLabel}>
   <SectionHeading title={heading} description={description} />
-  <div class="entries">
-    {projects.map((project) => <article>
-      <div class="project-summary">
-        <div>
-          <div class="split-row"><h3><a href={`${base}projects/${contentId(project).split('/').at(-1)}/`}>{project.data.title}</a><span class="project-category"> — {project.data.projectCategory}</span></h3>{project.data.date && <span class="meta">{project.data.date}</span>}</div>
-          {compact ? <>
-            <p class="entry-subtitle project-description" set:html={withStats(project.data.homeSummary)} />
-            <ul class="project-tags no-print">{project.data.stack.slice(0, 3).map((item) => <li>{item}</li>)}</ul>
-          </> : <>
-            <p class="entry-subtitle project-description">{project.data.description}</p>
-            <ul>{project.data.highlights.slice(0, 1).map((highlight) => <li set:html={withStats(highlight)} />)}</ul>
-          </>}
-          <div class="project-links no-print"><a href={`${base}projects/${contentId(project).split('/').at(-1)}/`}>{site.projectLinks.caseStudy}</a><a href={project.data.repository} target="_blank" rel="noopener noreferrer">{site.projectLinks.sourceCode}</a>{project.data.certificatePath && <a href={`${base}${project.data.certificatePath}`} target="_blank" rel="noopener noreferrer">{site.credentialLink}</a>}</div>
+  <div class="entries project-grid">
+    {projects.map((project) => {
+      const { data } = project;
+      const href = `${base}projects/${contentId(project).split('/').at(-1)}/`;
+      const cover = data.featured ? data.screens?.[0] : undefined;
+      return <article class:list={['project-card', { 'is-featured': data.featured }]}>
+        {cover && <div class="project-cover no-print"><img src={`${base}${cover.path}`} alt="" width={cover.width} height={cover.height} loading="lazy" decoding="async" /></div>}
+        <div class="project-card-body">
+          <div class="project-title">
+            {data.logo && <figure class="project-logo"><img src={`${base}${data.logo.path}`} alt="" width={data.logo.width} height={data.logo.height} loading="lazy" decoding="async" /></figure>}
+            <div><h3><a class="card-link" href={href}>{data.title}</a></h3><p class="project-category">{data.projectCategory}</p></div>
+          </div>
+          <p class="project-description" set:html={withStats(data.homeSummary)} />
+          {data.featured && data.facts && <Facts facts={data.facts} />}
+          <ul class="project-tags">{data.stack.slice(0, data.featured ? 5 : 3).map((item) => <li>{item}</li>)}</ul>
+          <div class="project-links no-print">
+            <a href={href}>{site.projectLinks.caseStudy}<span class="sr-only"> {data.title}</span></a>
+            <a href={data.repository} target="_blank" rel="noopener noreferrer">{site.projectLinks.sourceCode}<span class="sr-only"> {data.title}</span></a>
+          </div>
         </div>
-        {project.data.logo && <figure class="project-logo"><img src={`${base}${project.data.logo.path}`} alt={project.data.logo.alt} width={project.data.logo.width} height={project.data.logo.height} loading="lazy" decoding="async" /></figure>}
-      </div>
-    </article>)}
+      </article>;
+    })}
   </div>
 </section>

@@ -1,0 +1,53 @@
+---
+import { getRequiredEntry } from '../content/load';
+interface Props { heading: string; note?: string; screens: { path: string; alt: string; caption: string; width: number; height: number }[]; }
+const { heading, note, screens } = Astro.props;
+const { data: { viewer } } = await getRequiredEntry('site', 'site');
+const base = import.meta.env.BASE_URL;
+---
+<section class="case-panel screen-gallery no-print" aria-label={heading}>
+  <ul>{screens.map(({ path, alt, caption, width, height }, index) => <li>
+    <a href={`${base}${path}`} target="_blank" rel="noopener" data-caption={caption}>
+      <img src={`${base}${path}`} alt={alt} width={width} height={height} loading={index ? 'lazy' : 'eager'} decoding="async" />
+      <span>{caption}</span>
+    </a>
+  </li>)}</ul>
+  {note && <p class="screen-note">{note}</p>}
+  <dialog class="cert-dialog screen-dialog" aria-label={heading}>
+    <form method="dialog"><button class="cert-close" aria-label={viewer.close}>✕</button></form>
+    <img class="cert-dialog-image" alt="" />
+    <div class="screen-controls">
+      <button type="button" class="cert-close" data-step="-1" aria-label={viewer.previous}>←</button>
+      <p class="cert-dialog-caption" aria-live="polite"></p>
+      <button type="button" class="cert-close" data-step="1" aria-label={viewer.next}>→</button>
+    </div>
+  </dialog>
+</section>
+<script>
+  // Screens open in an in-page viewer; without JavaScript, or on a modified click, the image opens natively.
+  const dialog = document.querySelector<HTMLDialogElement>('.screen-dialog');
+  if (dialog && typeof dialog.showModal === 'function') {
+    const links = [...document.querySelectorAll<HTMLAnchorElement>('.screen-gallery li a')];
+    const image = dialog.querySelector<HTMLImageElement>('.cert-dialog-image')!;
+    const caption = dialog.querySelector<HTMLElement>('.cert-dialog-caption')!;
+    let current = 0;
+    const show = (index: number) => {
+      current = (index + links.length) % links.length;
+      image.src = links[current].href;
+      image.alt = links[current].querySelector('img')?.alt ?? '';
+      caption.textContent = `${links[current].dataset.caption} · ${current + 1}/${links.length}`;
+    };
+    links.forEach((link, index) => link.addEventListener('click', (event) => {
+      if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      show(index);
+      dialog.showModal();
+    }));
+    dialog.querySelectorAll<HTMLButtonElement>('[data-step]').forEach((button) => button.addEventListener('click', () => show(current + Number(button.dataset.step))));
+    dialog.addEventListener('keydown', (event) => {
+      if (event.key === 'ArrowLeft') show(current - 1);
+      if (event.key === 'ArrowRight') show(current + 1);
+    });
+    dialog.addEventListener('click', (event) => { if (event.target === dialog) dialog.close(); });
+  }
+</script>

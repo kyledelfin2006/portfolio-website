@@ -1,8 +1,10 @@
 ---
+interface Props { resume?: boolean; }
 import ThemeToggle from './ThemeToggle.astro';
 import { getRequiredEntry } from '../content/load';
 const { data: site } = await getRequiredEntry('site', 'site');
 const base = import.meta.env.BASE_URL;
+const { resume = false } = Astro.props;
 const nameWords = site.fullName.split(' ');
 let letterIndex = 0;
 const current = Astro.url.pathname.replace(/\/$/, '');
@@ -32,6 +34,10 @@ const links = [
       <p class="subtitle">{site.professionalSubtitle}</p>
       <p class="location">{site.location}</p>
       <p class="status no-print" data-status data-alternate={site.status.alternate}><span class="status-text">{site.status.text}</span><span class="caret" aria-hidden="true"></span></p>
+      {resume && <div class="hero-actions no-print">
+        <a class="button-primary" href={`mailto:${site.email}`}>{site.contactActions.email}</a>
+        <a class="button-secondary" href={`${base}resume.pdf`} target="_blank" rel="noopener">{site.contactActions.resume}</a>
+      </div>}
       <div class="contact-links">
         <a href={`mailto:${site.email}`}>{site.email}</a>
         {site.profiles.map((profile) => <><span aria-hidden="true">·</span><a href={profile.url} target="_blank" rel="noopener noreferrer">{profile.label}</a></>)}

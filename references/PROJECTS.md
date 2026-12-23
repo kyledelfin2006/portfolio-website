@@ -2,17 +2,45 @@
 
 This document is the canonical source of truth for Kyle’s projects. Portfolio summaries and case studies should be derived from these entries. Add a project here before publishing it elsewhere, and record only capabilities, outcomes, and technologies that can be supported by the project or its repository.
 
+## Ausan Poultry System
+
+| Field | Value |
+| --- | --- |
+| Category | Stock, delivery, and finance management |
+| Repository | <https://github.com/kyledelfin2006/ausan-poultry-system> |
+| Client context | Ausan Agri Trading, a trading and ready-to-lay delivery business with Aklan and Antique branches |
+| Technologies | Java 25, Spring Boot 4.2, React 19, TypeScript, Vite, Tailwind CSS, TanStack Query, PostgreSQL 17, Flyway, Spring Security (JWT), Spring Data JPA, Docker, Docker Compose, JUnit 5, Testcontainers, ArchUnit, JaCoCo, OpenAPI, GitHub Actions |
+| Status | All screens built; no public instance is deployed |
+
+### Summary
+
+The Ausan Poultry System is one shared record of stock, deliveries, and finance for Ausan Agri Trading. It replaces paper logs, notepads, and phone calls.
+
+### Capabilities
+
+- Per-branch stock from an append-only movement ledger, with weighted average cost and low-stock flags
+- Paid deliveries that write stock, sale, cost of goods, and payment in one transaction
+- Idempotent delivery creation, plus cancel, return, and refund
+- Append-only finance ledger, period reports, dashboard, and CSV exports
+- Owner and Assistant roles; cost and profit are hidden from assistants
+- Audit trail of catalog, user, and price-override changes
+- 637 passing tests in the December 23, 2026 `main` CI run: 319 unit, 206 PostgreSQL integration (213 run, 7 skipped), and 112 frontend
+
+### Architecture and data
+
+A modular monolith whose modules communicate only through public `*Api` interfaces, enforced by ArchUnit. Row locks, advisory locks, atomic statements, and constraints protect stock and money, with concurrency tests against real PostgreSQL. One Docker image serves the API and the React UI.
+
 ## Libro
 
 | Field | Value |
 | --- | --- |
-| Category | Spring Boot Library API |
+| Category | Full-stack library management system |
 | Repository | <https://github.com/kyledelfin2006/libro-library-system> |
-| Technologies | Java, Spring Boot, PostgreSQL 18, Docker, Maven, Flyway, JUnit, JaCoCo, Docker Compose, Spring MVC, Spring Data JPA, Spring Security, Hibernate, SQL, Git, Mockito, Testcontainers, Postman, OpenAPI, Swagger, GitHub Actions, CI/CD |
+| Technologies | Java, Spring Boot, React, TypeScript, PostgreSQL 18, Docker, Maven, Flyway, JUnit, JaCoCo, Docker Compose, Spring MVC, Spring Data JPA, Spring Security, Hibernate, SQL, Git, Mockito, Testcontainers, Postman, OpenAPI, Swagger, GitHub Actions, CI/CD |
 
 ### Summary
 
-Libro is a library API with JWT security and PostgreSQL-backed loan tracking.
+Libro is a full-stack library management system: a Spring Boot REST API with JWT security and PostgreSQL-backed loan tracking, and a React web UI.
 
 ### Capabilities
 
@@ -25,7 +53,10 @@ Libro is a library API with JWT security and PostgreSQL-backed loan tracking.
 - PostgreSQL-backed loan tracking
 - Centralized exception handling
 - Versioned database migrations with Flyway
-- 192 passing automated tests, including Testcontainers-backed PostgreSQL integration tests
+- 660 passing automated tests in the December 22, 2026 `main` CI run: 350 unit and MVC, 34 Testcontainers-backed PostgreSQL integration, and 276 UI
+- Four roles: student, faculty, administrator (library assistant), and librarian
+- 14-day loans, up to three active per borrower, with accruing overdue fines
+- One record per physical copy; row locking and a unique index prevent double checkout
 - Hibernate schema validation at startup
 - Docker Compose environment with health-checked startup, persistent PostgreSQL storage, and environment-based credentials
 

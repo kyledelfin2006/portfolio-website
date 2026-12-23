@@ -15,7 +15,7 @@ record: { form: card, color: green, title: Borrowing card }
 order: 1
 featured: true
 facts:
-  - { value: "660", label: tests passing in CI }
+  - { value: "540+", label: tests passing in CI }
   - { value: "4", label: user roles }
   - { value: "15+", label: API endpoints }
 screens:

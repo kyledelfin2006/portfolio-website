@@ -25,7 +25,7 @@ The Ausan Poultry System is one shared record of stock, deliveries, and finance 
 - Append-only finance ledger, period reports, dashboard, and CSV exports
 - Owner and Assistant roles; cost and profit are hidden from assistants
 - Audit trail of catalog, user, and price-override changes
-- 637 passing tests in the December 23, 2026 `main` CI run: 319 unit, 206 PostgreSQL integration (213 run, 7 skipped), and 112 frontend
+- 534+ automated tests: the total to publish, from the owner’s resume (December 24, 2026). The December 23 `main` CI run reported 637 passing: 319 unit, 206 PostgreSQL integration (213 run, 7 skipped), and 112 frontend
 
 ### Architecture and data
 
@@ -54,7 +54,7 @@ Libro is a full-stack library management system: a Spring Boot REST API with JWT
 - PostgreSQL-backed loan tracking
 - Centralized exception handling
 - Versioned database migrations with Flyway
-- 660 passing automated tests in the December 22, 2026 `main` CI run: 350 unit and MVC, 34 Testcontainers-backed PostgreSQL integration, and 276 UI
+- 540+ automated tests: the total to publish, from the owner’s resume (December 24, 2026). The December 22 `main` CI run reported 660 passing: 350 unit and MVC, 34 Testcontainers-backed PostgreSQL integration, and 276 UI
 - Four roles: student, faculty, administrator (library assistant), and librarian
 - 14-day loans, up to three active per borrower, with accruing overdue fines
 - One record per physical copy; row locking and a unique index prevent double checkout

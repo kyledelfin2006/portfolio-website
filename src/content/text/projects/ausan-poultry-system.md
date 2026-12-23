@@ -13,7 +13,7 @@ record: { form: ledger, color: red, title: Delivery ledger }
 order: 0
 featured: true
 facts:
-  - { value: "637", label: tests passing in CI }
+  - { value: "534+", label: tests passing in CI }
   - { value: "2", label: "branches, one record" }
   - { value: "1", label: transaction per sale }
 screens:

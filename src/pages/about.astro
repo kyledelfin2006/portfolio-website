@@ -1,19 +1,22 @@
 ---
 import ResumeLayout from '../layouts/ResumeLayout.astro';
-import ContentSection from '../components/ContentSection.astro';
+import AboutIntro from '../components/AboutIntro.astro';
+import Timeline from '../components/Timeline.astro';
 import AboutSkills from '../components/AboutSkills.astro';
+import Workshops from '../components/Workshops.astro';
+import AboutContact from '../components/AboutContact.astro';
 import { getRequiredEntry } from '../content/load';
 const pageEntry = await getRequiredEntry('pages/about', 'page-about');
 const page = pageEntry.data;
 ---
 <ResumeLayout title={page.title} description={page.description}>
   <div class="about-sections">
-    {page.sections.map((section) => section === 'technical-skills'
-      ? <AboutSkills heading={page.technicalSkillsHeading} note={page.skillsNote} skillLabel={page.skillsColumn} usedLabel={page.skillsUsed} toolkitLabel={page.skillsToolkit} skills={page.technicalSkills} />
-      : <ContentSection
-        section={section}
-        heading={section === 'workshops' ? page.workshopsHeading : section === 'honors' ? page.honorsHeading : undefined}
-        ariaLabel={section === 'workshops' ? page.workshopsAriaLabel : section === 'honors' ? page.honorsHeading : undefined}
-      />)}
+    {page.sections.map((section) => <>
+      {section === 'introduction' && <AboutIntro />}
+      {section === 'timeline' && <Timeline id={section} heading={page.timelineHeading} nowLabel={page.timelineNow} />}
+      {section === 'technical-skills' && <AboutSkills heading={page.technicalSkillsHeading} note={page.skillsNote} skillLabel={page.skillsColumn} usedLabel={page.skillsUsed} toolkitLabel={page.skillsToolkit} skills={page.technicalSkills} />}
+      {section === 'workshops' && <Workshops id={section} heading={page.workshopsHeading} ariaLabel={page.workshopsAriaLabel} />}
+      {section === 'resume-and-contact' && <AboutContact />}
+    </>)}
   </div>
 </ResumeLayout>

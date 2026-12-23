@@ -2,8 +2,9 @@
 category: page-about
 title: ~/about — Aldrin Kyle Delfin
 description: Kyle Delfin’s background, technical skills, engineering principles, and certifications.
-sections: [biography, honors, technical-skills, workshops, engineering-philosophy, resume-and-contact]
-honorsHeading: Activities & Achievements
+sections: [introduction, timeline, technical-skills, workshops, resume-and-contact]
+timelineHeading: 2026, month by month
+timelineNow: Now
 technicalSkillsHeading: Technical Skills
 skillsNote: Where I have used each one, by project and role.
 skillsColumn: Skill

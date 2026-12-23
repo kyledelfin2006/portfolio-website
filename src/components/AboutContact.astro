@@ -1,0 +1,15 @@
+---
+import SectionHeading from './SectionHeading.astro';
+import { getRequiredEntry } from '../content/load';
+const { data } = await getRequiredEntry('about/resume-and-contact', 'about');
+const { data: site } = await getRequiredEntry('site', 'site');
+const profiles = site.profiles.filter(({ label }) => data.contactProfileLabels?.includes(label));
+---
+<section id="contact" class="about-contact">
+  <SectionHeading title={data.title} />
+  <a class="contact-email" href={`mailto:${site.email}`}>{site.email}</a>
+  <div class="hero-actions">
+    <a class="button-secondary no-print" href={`${import.meta.env.BASE_URL}resume.pdf`} target="_blank" rel="noopener">{site.contactActions.resume}</a>
+    {profiles.map(({ label, url }) => <a class="button-secondary" href={url} target="_blank" rel="noopener noreferrer">{label}</a>)}
+  </div>
+</section>

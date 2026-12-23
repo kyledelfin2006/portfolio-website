@@ -34,6 +34,15 @@ No graduation date, GPA, or academic distinction is currently established.
 
 ## Experience
 
+### BetterAklan
+
+- Role: Software Developer & Core Member
+- Dates: October 2026 – Present
+- Organization: Volunteer-run, open-source community portal for the Province of Aklan, <https://betteraklan.org/>
+- CI: Built the GitHub Actions CI pipeline with unit-test, e2e-test, and security-scan jobs, used by 10+ developers across planning, code review, testing, and release
+- DevSecOps: Built the pipeline behind the scenes so every update ships smoothly, reliably, and securely
+- Product work: Developed the Hotlines section, covering all major Aklan hotlines by agency and municipality
+
 ### FlyRank
 
 - Role: Backend AI Engineer Intern

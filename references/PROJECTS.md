@@ -64,6 +64,27 @@ Libro is a full-stack library management system: a Spring Boot REST API with JWT
 
 Libro uses explicit DTOs at the API boundary, centralized handling for application failures, PostgreSQL for persistence, and versioned Flyway migrations for schema changes. Hibernate validates the schema at startup. Docker Compose containerizes the Spring Boot API and PostgreSQL with health-checked startup, persistent database storage, and environment-based credentials for reproducible local development.
 
+## BetterAklan Hotlines
+
+| Field | Value |
+| --- | --- |
+| Category | Emergency and public hotline directory |
+| Website | <https://hotlines.betteraklan.org/>, part of <https://betteraklan.org/> |
+| Repository | Private; do not link it |
+| Technologies | TypeScript, React, GitHub Actions |
+| Kyle's part | Developed the Hotlines section and built the GitHub Actions CI pipeline; BetterAklan itself is a team project |
+
+### Summary
+
+A directory of Aklan's major hotlines by agency and municipality, within the volunteer-run BetterAklan portal.
+
+### Capabilities
+
+- 501 phone numbers, 16 categories (datasets), and 17 municipalities, as stated on the site's About page (data updated November 10, 2026; read December 24, 2026)
+- Browse by town or category, search offices, and tap a number to call
+- Verified badge on checked offices; the site states that most numbers have not been checked yet
+- CI with unit-test, e2e-test, and security-scan jobs
+
 ## Kofi
 
 | Field | Value |

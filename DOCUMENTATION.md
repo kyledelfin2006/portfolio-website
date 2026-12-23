@@ -1,6 +1,6 @@
 # Portfolio developer and maintainer manual
 
-This repository implements Aldrin Kyle Delfin’s dark-first cyber-brutalist Main page, About page, and Markdown project case studies. The site is static, immediately readable, and usable without JavaScript. Its optional browser scripts handle the light/dark toggle, first-visit Main page reveal, one-time project and achievement scroll reveals, and internal page transitions.
+This repository implements Aldrin Kyle Delfin’s dark-first cyber-brutalist Main page, About page, and Markdown project case studies. The site is static, immediately readable, and usable without JavaScript. Its optional browser scripts handle the light/dark toggle, one-time project and achievement scroll reveals, and internal page transitions.
 
 ## 1. Architecture and decisions
 
@@ -24,7 +24,7 @@ Astro and TypeScript are the complete application dependency list. The checker i
 6. Required singleton files are loaded by exact ID and fail the build with a named-file error when missing.
 7. `ResumeLayout.astro` supplies the common document and presentation while its metadata, header, controls, and footer labels come from Markdown.
 
-No React, component library, global state manager, backend, contact form service, animation library, analytics, remote font requests, or generated illustration is used. Navigation uses native anchors with a progressive CSS/JavaScript shutter for internal page links; without JavaScript or session storage, links navigate immediately. The Resume reveal uses CSS animation and a small inline session-storage script. Main-page project and achievement rows use a native `IntersectionObserver` reveal that leaves content visible without JavaScript, with reduced motion, and in print. Contact opens the visitor’s email client.
+No React, component library, global state manager, backend, contact form service, animation library, analytics, remote font requests, or generated illustration is used. Navigation uses native anchors with a progressive CSS/JavaScript shutter for internal page links; without JavaScript or session storage, links navigate immediately. Main-page project and achievement rows use a native `IntersectionObserver` reveal that leaves content visible without JavaScript, with reduced motion, and in print. Contact opens the visitor’s email client.
 
 ### Theme and accessibility
 
@@ -32,7 +32,9 @@ The HTML starts with `class="dark"`. A small inline script reads the saved `them
 
 Theme changes use a temporary `theme-transition` class for a 180ms CSS cross-dissolve and palette transition. Rapid clicks are parity-queued, and an `animationend` listener with a bounded fallback always clears the temporary state. The portrait uses `grayscale(1) contrast(1.08)` in both screen themes and `grayscale(1)` in print. Visitors who prefer reduced motion receive the final theme immediately with animation and transitions disabled.
 
-An eligible same-origin page link closes an editorial split shutter over 150ms, then performs a normal browser navigation. The shutter sweeps horizontally in the reading direction (forward through Main, About, Projects, case study; reversed going back, and by `rel="prev"`/`"next"` on the case-study pager) through the `--route-dir` property, and its label shows the destination (`02 / About`, `03 / Projects / libro`) on both the closing and opening sides; labels come from `site.navigation` in `ResumeLayout.astro`. Moving between a project list (Main or Projects) and a case study skips the shutter in browsers with cross-document view transitions (`@view-transition`, `pageswap`/`pagereveal`): the project title and logo are tagged with temporary `view-transition-name`s on both pages and morph into place, with a short root crossfade; other browsers keep the shutter. The name reveal replays after every internal page swap. A one-use, URL-matched session-storage marker opens the shutter over 250ms on the destination, for about 400ms of motion plus any network/load time. The overlay uses existing theme colors and an acid-green seam, is decorative and noninteractive, and leaves the page rendered underneath. Modified clicks, new tabs, downloads, same-page anchors, assets, back/forward history, reduced motion, unavailable storage, disabled JavaScript, and print retain native behavior. Escape cancels a pending exit; a bounded timer clears a failed arrival. The first Resume visit uses its full opening instead of the short arrival.
+An eligible same-origin page link closes an editorial split shutter over 150ms, then performs a normal browser navigation. The shutter sweeps horizontally in the reading direction (forward through Main, About, Projects, case study; reversed going back, and by `rel="prev"`/`"next"` on the case-study pager) through the `--route-dir` property, and its label shows the destination (`About`, `Projects / libro`) on both the closing and opening sides; labels come from `site.navigation` in `ResumeLayout.astro`. Moving between a project list (Main or Projects) and a case study skips the shutter in browsers with cross-document view transitions (`@view-transition`, `pageswap`/`pagereveal`): the project title and logo are tagged with temporary `view-transition-name`s on both pages and morph into place, with a short root crossfade; other browsers keep the shutter. A one-use, URL-matched session-storage marker opens the shutter over 250ms on the destination, for about 400ms of motion plus any network/load time. The overlay uses existing theme colors and an acid-green seam, is decorative and noninteractive, and leaves the page rendered underneath. Modified clicks, new tabs, downloads, same-page anchors, assets, back/forward history, reduced motion, unavailable storage, disabled JavaScript, and print retain native behavior. Escape cancels a pending exit; a bounded timer clears a failed arrival.
+
+On the first Main page view in a tab, the header sheets file in from behind the folder (420ms each, 45ms apart). Nothing is covered or delayed, and reduced motion skips it. A project title that is off screen fades instead of morphing, because a header sheet can open a project whose card is far down the page.
 
 The toggle has a descriptive accessible name and `aria-pressed` state, both synchronized as soon as the theme changes. The page includes a keyboard skip link, visible focus outlines, semantic sections, image alternative text, and an active navigation indication. Links that open a new tab use `noopener noreferrer`. The portrait reserves its dimensions to prevent layout shift.
 
@@ -77,7 +79,7 @@ portfolio-website/
 │   │   └── text/                  All publishable visitor-facing text
 │   │       ├── site.md            Shared identity, navigation, controls, and link labels
 │   │       ├── pages/             Required home, About, and projects page copy
-│   │       ├── about/             About prose sections
+│   │       ├── about/             About statement and contact
 │   │       ├── honors/            One honor per Markdown file
 │   │       ├── education/         Ordered education entries
 │   │       ├── experience/        Ordered experience entries
@@ -85,28 +87,33 @@ portfolio-website/
 │   │       ├── workshops/         Ordered workshops and certifications
 │   │       └── projects/          Ordered summaries and full case studies
 │   ├── components/
-│   │   ├── Header.astro           Navigation, name, contact links, portrait
+│   │   ├── Header.astro           The folder: name, label, contact links, portrait
+│   │   ├── FolderTabs.astro       Main navigation as folder tabs
+│   │   ├── FolderSheets.astro     One sheet per project, linking to its case study
 │   │   ├── ThemeToggle.astro      Optional theme preference control
 │   │   ├── SectionNavigator.astro Main page anchor navigation
-│   │   ├── ContentSection.astro  Shared section renderer
-│   │   ├── AboutSection.astro     About prose and contact
-│   │   ├── Honors.astro           Honors and supporting photos
+│   │   ├── ContentSection.astro  Main and Projects section renderer
+│   │   ├── AboutIntro.astro       About statement and biography
+│   │   ├── AboutContact.astro     Email, resume, and profile links
+│   │   ├── Timeline.astro         Awards and roles placed on a month calendar
+│   │   ├── Record.astro           A project drawn as its paper form
+│   │   ├── Honors.astro           Main-page honors cards
 │   │   ├── AboutSkills.astro      About-only table of skills by project and role
 │   │   ├── SectionHeading.astro   Shared title and thin rule
 │   │   ├── Education.astro        University and degree
 │   │   ├── Experience.astro       Ordered experience entries and optional organization logos
-│   │   ├── Projects.astro         Featured project cards and compact rows
+│   │   ├── Projects.astro         Featured projects with screens, then form-led projects
 │   │   ├── Facts.astro            Figure-and-label strip
 │   │   ├── ScreenGallery.astro    Case-study screens and viewer
 │   │   ├── Skills.astro           Core skills with their projects, then plain lines
 │   │   ├── SourceLogo.astro       Small project or organization logo, or its initial
 │   │   └── Workshops.astro        Shared workshop rendering
 │   ├── layouts/
-│   │   ├── ResumeLayout.astro     HTML document, SEO, theme, Resume reveal, footer
+│   │   ├── ResumeLayout.astro     HTML document, SEO, theme, page transitions, footer
 │   │   └── BlogPostLayout.astro   Project heading, source link, Markdown prose
 │   ├── pages/
 │   │   ├── index.astro            Main page
-│   │   ├── about.astro            About Me, skills, certifications, philosophy, contact
+│   │   ├── about.astro            Statement, timeline, skills, certifications, contact
 │   │   └── projects/
 │   │       ├── index.astro        Project index
 │   │       └── [slug].astro       Statically generated case studies
@@ -126,27 +133,27 @@ All published copy lives in `src/content/text/` as Markdown. Never add biography
 
 | Directory/file | `category` | Required fields beyond `category` |
 | --- | --- | --- |
-| `site.md` | `site` | `fullName`, `shortName`, `professionalSubtitle`, `location`, `email`, `portraitAlt`, `navigationAriaLabel`, `navigation`, `profiles`, `theme`, `skipLink`, `contactActions`, `downloadResume`, `viewer`, `projectLinks`, `credentialLink` |
+| `site.md` | `site` | `fullName`, `shortName`, `label` (up to four `title` and `text` rows on the Main header), `email`, `portraitAlt`, `navigationAriaLabel`, `sheetsAriaLabel`, `navigation`, `profiles`, `theme`, `skipLink`, `contactActions`, `downloadResume`, `viewer`, `projectLinks`, `credentialLink` |
 | `pages/home.md` | `page-home` | `title`, `description`, `sectionOrder`, `sections` labels |
-| `pages/about.md` | `page-about` | `title`, `description`, ordered `sections`, `technicalSkillsHeading`, `technicalSkills`, `workshopsHeading`, `workshopsAriaLabel` |
-| `pages/projects.md` | `page-projects` | `title`, `description`, `eyebrow`, ordered `sections`, `sectionHeading`, `sectionAriaLabel`; body is the introduction |
-| `about/*.md` | `about` | `title`; optional `itemTitle`, `meta`, `contactProfileLabels`; body is section prose |
-| `honors/*.md` | `honor` | `title`, `order`, `badge`, `summary`; optional `meta`, `certificatePath`, and `images` with `path`, `alt`, `width`, `height` |
+| `pages/about.md` | `page-about` | `title`, `description`, ordered `sections`, `timelineHeading`, `timelineNow`, `technicalSkillsHeading`, `technicalSkills`, `workshopsHeading`, `workshopsAriaLabel` |
+| `pages/projects.md` | `page-projects` | `title`, `description`, ordered `sections`, `sectionHeading` (the visible page heading), `sectionAriaLabel` |
+| `about/*.md` | `about` | `title`; optional `contactProfileLabels`; `introduction.md` uses its title as the page statement and its body as the biography |
+| `honors/*.md` | `honor` | `title`, `order`, `month` (`YYYY-MM`, places it on the timeline), `badge`, `summary`; optional `meta`, `certificatePath`, and `images` with `path`, `alt`, `width`, `height` |
 | `education/*.md` | `education` | `title`, `order`, `meta`, `subtitle`; body is supporting detail |
-| `experience/*.md` | `experience` | `title`, `order`, `organization`; optional `date`, `facts`, `project` (a project slug, shown as a linked screen), `turnaround` (before and after durations, drawn to scale), and `logo` with `path`, `alt`, `width`, and `height`; body contains bullets |
+| `experience/*.md` | `experience` | `title`, `order`, `organization`, `period` (`from` and optional `to`, both `YYYY-MM`; leave `to` out while ongoing); optional `date`, `facts`, `project` (a project slug, shown as a linked screen), `turnaround` (before and after durations, drawn to scale), and `logo` with `path`, `alt`, `width`, and `height`; body contains bullets |
 | `skills/*.md` | `skill` | `title`, `order`; body contains the skill list |
 | `workshops/*.md` | `workshop` | `title`, `order`, `issuerOrOrganizer`; optional `date`, `certificatePath`, and `certificateImages` with image details and PDF paths; body contains takeaways |
-| `projects/*.md` | `project` | `title`, `order`, `description`, `homeSummary`, `projectCategory`, `stack`, `repository`; optional `shortTitle` (used in the skills sections), `featured`, `facts` (1–4 `value`/`label` pairs), `screens` (image fields plus `caption`), `screensNote`, `flow` (`label` and 2–5 `title`/`text` steps), `date`, `certificatePath`, and `logo` with `path`, `alt`, `width`, and `height`; body is the short case study |
+| `projects/*.md` | `project` | `title`, `order`, `description`, `homeSummary`, `projectCategory`, `stack`, `record` (`form`: `ledger`, `card`, `receipt`, `slip`, `sheet`, or `directory`; `title`; optional `rows`, which default to the `flow` steps); `repository`, `website`, or both (leave out a private repository); optional `shortTitle` (used in the skills sections), `featured`, `facts` (1–4 `value`/`label` pairs), `screens` (image fields plus `caption`), `screensNote`, `flow` (`label` and 2–5 `title`/`text` steps), `date`, `certificatePath`, and `logo` with `path`, `alt`, `width`, and `height`; body is the short case study |
 
 URLs must be absolute and valid. Orders are nonnegative integers. Required strings and content arrays cannot be empty; page section lists may be empty. Unknown optional facts should be omitted, not represented by empty strings. Invalid fields, misspelled categories, incompatible frontmatter, and missing singleton files fail `npm run check` or `npm run build`.
 
 ### Add, edit, reorder, rename, or delete
 
 - Edit shared identity, navigation, theme, footer, contact, and reusable action labels in `site.md`. Edit a page singleton for its title, SEO description, introduction, or section labels.
-- Reorder or hide page sections by editing `sectionOrder` in `pages/home.md` or `sections` in `pages/about.md` and `pages/projects.md`. Remove an ID from the list to hide that section without deleting its content; add it back to show it. These lists can be empty. Main orders Selected Projects, Experience, Technical Skills, Activities & Achievements, and Education; each spans the full row. About contains About Me, Activities & Achievements (the same honors entries as Main, which keeps them too), its own Technical Skills catalog, Certifications & Workshops, Engineering Philosophy, and Resume & Contact.
+- Reorder or hide page sections by editing `sectionOrder` in `pages/home.md` or `sections` in `pages/about.md` and `pages/projects.md`. Remove an ID from the list to hide that section without deleting its content; add it back to show it. These lists can be empty. Main orders Selected Projects, Experience, Technical Skills, Activities & Achievements, and Education; each spans the full row. About contains the opening statement, the timeline (the same honors and experience entries as Main), its own Technical Skills catalog, Certifications & Workshops, and Resume & Contact.
 - The supported IDs live in `src/content/sections.ts`, and `ContentSection.astro` maps them to their renderers. Adding a new kind of section requires an ID, a validated content category where needed, and a renderer. Existing section types need only a page-list change to move or show them.
 - Add repeatable content by copying a file in the appropriate directory, giving it a lowercase kebab-case filename, changing its content, and setting `order`. No component or TypeScript edit is needed.
-- Give every project a one-line `homeSummary`. Main and the Projects index share the same cards: `featured: true` projects (Ausan Poultry System and Libro) are half-width cards led by their first `screens` image, their first two `facts`, and five stack names; the others are compact rows with three. A project without a logo shows its initial.
+- Give every project a one-line `homeSummary`. Main and the Projects index share one component. `featured: true` projects (Ausan Poultry System, Libro, and BetterAklan Hotlines) show their first `screens` image with their form overlapping it, their first two `facts`, and five stack names; every second one is mirrored. The others stand on their form alone, with three stack names. Every project has a `record` form filled with its real workflow steps; never put invented records or numbers on one. See `design/ABOUT_PROJECTS_PLAN.md`.
 - `skills.core` in `pages/home.md` names up to four lead skills, spelled exactly as in `skills/*.md`; an unknown name fails the build. Projects and roles beside each skill, and the marks in the About table, come from project `stack` lists and write-ups and from experience facts and write-ups (`src/content/evidence.ts`). About skills with no match go in the line below the table.
 - Prefer `facts`, `flow`, and `screens` over prose. Keep case-study bodies to the problem and key decisions. Test counts in `facts` come from the dated CI runs recorded in `references/PROJECTS.md`; update both together.
 - Reorder an item by changing `order`. Equal orders use filenames as a deterministic tie-breaker.
@@ -165,13 +172,13 @@ The Tabang tags describe its responsibilities rather than inventing a framework 
 
 ### Portrait and on-page image treatment
 
-Replace `public/1x1-bw.jpg` with an authentic black-and-white portrait. Keep it square: the frame is 1:1 at every width so the face is never cropped. On Main it is 320px from 860px up, 200px from 640px, and 104px on phones. Inner pages use a slim identity bar with a 112px portrait (104px on phones) and no location or status line. On paper it is 25.4 × 25.4mm, or one inch square. Keep explicit width and height attributes in the header.
+Replace `public/1x1-bw.jpg` with an authentic black-and-white portrait. Keep it square: the frame is 1:1 at every width so the face is never cropped. It appears on Main only: 41% of the folder up to 480px wide from 720px, and 62% up to 280px on phones. On paper it is 25.4 × 25.4mm, or one inch square. Keep explicit width and height attributes in the header.
 
 Every photograph rendered inside the site has a CSS filter. The exact screen and print rules are:
 
 | Image | Light screen | Dark screen | Print |
 | --- | --- | --- | --- |
-| Header portrait (`.portrait`) | `grayscale(1) contrast(1.08)` | Same | `grayscale(1)` |
+| Header portrait (`.folder-photo`) | `grayscale(1) contrast(1.08)` | Same | `grayscale(1)` |
 | Honors photos (`.honor-figure img`) | `saturate(.88) contrast(1.04)` | `brightness(.86) saturate(.8) contrast(1.08)` | Hidden with the Honors gallery |
 | Project logos (`.project-logo img`) | No filter | `brightness(.9) saturate(.9)` | `grayscale(1)` |
 
@@ -194,17 +201,19 @@ Each file under `src/content/text/honors/` keeps one honor’s summary, media, a
 - `assets/DEVGUILD_LOGO.png` → `public/images/devguild-logo.png`
 - `assets/AUSAN_LOGO.png` → `public/images/ausan-logo.webp` (512px WebP copy)
 - `public/images/screens/ausan-*.webp`: captured from the Ausan repository’s demo mode (synthetic data) at 1280 × 800; `libro-*.webp`: WebP copies of `assets/screens/` in the Libro repository
+- `assets/BETTERAKLAN_LOGO.webp` → `public/images/betteraklan-logo.webp` (512px square WebP copy, padded with white so the wide mark is not cropped)
+- `public/images/screens/hotlines-*.webp`: captured from <https://hotlines.betteraklan.org/> at 1280 × 800 on December 24, 2026
 - `assets/KOFI_LOGO.png` → `public/images/kofi-logo.png`
 - `assets/FLYRANK_LOGO.png` → `public/images/flyrank-logo.webp` (the source contains WebP data despite its `.png` filename)
 - `references/certificates/DWIA-MOST-ANALYTICAL-PROGRAMMER.pdf` → `public/certificates/DWIA-MOST-ANALYTICAL-PROGRAMMER.pdf` (full PDF) and `public/certificates/dwia-most-analytical-programmer.png` (compact first-page preview)
 - `references/certificates/DWIA-CERT-AKLAN_DELFIN.pdf` → `public/certificates/DWIA-CERT-AKLAN_DELFIN.pdf` (full PDF) and `public/certificates/dwia-python-programming-essentials.png` (compact first-page preview)
 - `references/certificates/TABANG.RISKREADY.CERTIFICATE.png` → `public/certificates/tabang-komsaihack-2026.png`
 
-Honors entries are ordered by their numeric `order`: the October 2026 RSTW award appears first, followed by the 2026 HackForGov5 fifth-place entry, the June award, and the April finalist entry. The HackForGov5 entry records CyberGuild’s fifth-place result, team name, and focus on ethical hacking and cybersecurity principles. The RSTW Paindis-Indis It Inobasyon entry leads with Poultri, the agritech startup founded by Aldrin Kyle Delfin, and records its second-place finish among eight Western Visayas finalists, the ₱20,000 prize, incubation with TechNest TBI, and the ABL Sports Complex venue in the source references. Main shows the first photo of each award, cropped to a square card with its `badge`, date, and title. About shows every photo uncropped in square containers with the summary; Main prints the summary too. They use the Honors photo filters listed above. The figures and certificate actions are omitted from print.
+Honors entries are ordered by their numeric `order`: the October 2026 RSTW award appears first, followed by the 2026 HackForGov5 fifth-place entry, the June award, and the April finalist entry. The HackForGov5 entry records CyberGuild’s fifth-place result, team name, and focus on ethical hacking and cybersecurity principles. The RSTW Paindis-Indis It Inobasyon entry leads with Poultri, the agritech startup founded by Aldrin Kyle Delfin, and records its second-place finish among eight Western Visayas finalists, the ₱20,000 prize, incubation with TechNest TBI, and the ABL Sports Complex venue in the source references. Main shows the first photo of each award, cropped to a square card with its `badge`, date, and title. About hangs each award from its month on the timeline with the summary: two photos when it is the only award that month (one on phones), otherwise its first. Main prints the summary too. They use the Honors photo filters listed above. The figures and certificate actions are omitted from print.
 
 When replacing supporting media, update the immutable source first, copy it to the documented public path without cropping or recompression, retain explicit intrinsic dimensions and descriptive alternative text in content, then check both themes and narrow layouts. Project `logo` and `certificatePath` are optional; experience and project logos are optional, and entries that omit a logo render without a placeholder. To add a future experience logo, publish its source under `public/images/` and add `logo: { path, alt, width, height }` to that experience entry’s frontmatter.
 
-Project logos are fully contained in square framed `surface-strong` panels: 56px on featured cards, 48px on rows, and 128px on case studies (96px below 640px). They are hidden in the printed project list. The hard rule, restrained dark-theme filter, and grayscale print treatment follow the site’s existing visual system; logos are never cropped, stretched, linked, or used in place of project titles.
+Project logos are fully contained in square framed `surface-strong` panels: 64px on featured projects (44px below 1000px), 44px on the others, and 128px on case studies (96px below 640px). They are hidden in the printed project list. The hard rule, restrained dark-theme filter, and grayscale print treatment follow the site’s existing visual system; logos are never cropped, stretched, linked, or used in place of project titles.
 
 Experience logos sit with the organization name in a 64 × 64px framed tile. They retain their source colors in both themes, use `object-fit: contain`, and are hidden in print. Organization names remain visible whether or not a logo is supplied.
 
@@ -324,7 +333,7 @@ The September 8, 2026 dependency refactor removed Tailwind, its Astro integratio
 
 The site uses a restrained cyber-brutalist/editorial resume system: a dark-first charcoal canvas, warm off-white text, muted metadata, and a Spring Boot green accent family. The Main page uses green and adjacent lighter/darker greens against neutral surfaces. Labels and grouping carry meaning independently of color. Small green text exceeds WCAG AA's 4.5:1 minimum on panel surfaces: primary green is 6.83:1 dark / 5.83:1 light; skill-label green is 7.88:1 dark / 5.59:1 light. Text on green fills is 11.12:1 dark / 12.55:1 light, and chip borders contrast with green fills at 5.79:1 dark / 4.95:1 light, above WCAG's 3:1 non-text contrast minimum. About and Projects keep Spring Boot green for project categories and descriptions. Print returns accent text to black. Exposed grids, modular panels, hard rules, monospace metadata, and a faint CSS scanline layer clarify structure without competing with the CV content. Avoid neon glows, gradients, rainbow or per-project color cycling, glossy 3D, holographic effects, stock imagery, decorative AI artwork, and excessive glitch noise. Keep the document-like hierarchy and A4 print behavior.
 
-Navigation stays limited to Main, About, and Projects, with numbered monospace labels, a high-contrast active tab, `aria-current="page"`, and all destinations reachable from every route. A project case study marks Projects active. Hover, focus, pressed, and theme feedback is brief and purposeful; no essential information depends on hover. Do not add simulated loading, scroll-jacking, remote fonts, runtime UI dependencies, or motion without a reduced-motion fallback.
+Navigation stays limited to Main, About, and Projects, shown as folder tabs with a joined active tab, `aria-current="page"`, and all destinations reachable from every route. A project case study marks Projects active. Hover, focus, pressed, and theme feedback is brief and purposeful; no essential information depends on hover. Do not add simulated loading, scroll-jacking, remote fonts, runtime UI dependencies, or motion without a reduced-motion fallback.
 
 The Main page provides a green native-anchor section navigator and one-time reveals for project and achievement rows. The navigator links directly to each section and is hidden in print. Project case studies with at least three existing Markdown level-two headings render a screen-only table of contents from those headings; the article remains complete and navigable without JavaScript.
 
@@ -344,17 +353,17 @@ The Main page provides a green native-anchor section navigator and one-time reve
 | Project description | `#eeece3` | `#416f2e` | `#000000` |
 | Stack text | `#83bd63` | `#416f2e` | `#000000` |
 
-Long-form content uses self-hosted Newsreader (variable, Latin subset) with `"Iowan Old Style", Constantia, Georgia, "Times New Roman", serif` as fallback. Navigation, dates, labels, metadata, and actions use self-hosted IBM Plex Mono (400/500/600, Latin) with `"Cascadia Mono", Consolas, monospace` as fallback. Both are SIL OFL; the `woff2` files live in `src/fonts/` and are bundled by Vite through `@font-face` rules at the top of `global.css` (`font-display: swap`, base-path safe). No remote font requests are made. The screen container is capped at 1240px (widened from 1080px); the subtitle stays on one line from 860px up; panels use square corners, flat fills, and centralized spacing and rule tokens in `src/styles/global.css`.
+Headings and the project forms use self-hosted Archivo (variable width and weight, Latin subset), set at 75% width. Long-form content uses self-hosted Newsreader (variable, Latin subset) with `"Iowan Old Style", Constantia, Georgia, "Times New Roman", serif` as fallback. The header uses Archivo and Newsreader only. Dates, labels, metadata, and other actions use self-hosted IBM Plex Mono (400/500/600, Latin) with `"Cascadia Mono", Consolas, monospace` as fallback. All three are SIL OFL; the `woff2` files live in `src/fonts/` and are bundled by Vite through `@font-face` rules at the top of `global.css` (`font-display: swap`, base-path safe). No remote font requests are made. The screen container is capped at 1240px (widened from 1080px); panels use square corners, flat fills, and centralized spacing and rule tokens in `src/styles/global.css`.
 
 | Element | Screen typography |
 | --- | --- |
 | Main resume body | 16px, line-height 1.5 |
 | About and case-study prose | 16px, line-height 1.65–1.68 |
-| Name | fluid 36–68px desktop; fluid 32–48px mobile |
-| Identity subtitle | 17px desktop / 15px mobile, italic |
-| Section title | 24px bold serif, sentence case, with an optional 15px muted description (`description` per section in `pages/home.md`); a 40px green rule and a 1px neutral rule sit under it. Print keeps the uppercase 11pt heading and hides the description. |
+| Name | Archivo at 66% width: fluid up to 164px on Main, 56px at the smallest; 30px on inner pages (26px on phones) |
+| Header label entries | 20px desktop / 18px mobile, Newsreader italic |
+| Section title | 30px Archivo at 75% width (36–64px on About and Projects), sentence case, with an optional 15px muted description (`description` per section in `pages/home.md`); a 40px green rule and a 1px neutral rule sit under it. Print keeps the uppercase 11pt heading and hides the description. |
 | Role title | 17px bold |
-| Project card title | 28px featured, 20px tile |
+| Project title | 60px featured (36px below 1000px), 36px others |
 | Facts | 28px serif figure (36px on case studies, 24px below 640px) with a 12px monospace label |
 | Dates, links, metadata | 11–12px monospace |
 | Eyebrow | 11px monospace, uppercase |
@@ -366,11 +375,11 @@ Green is reserved for meaning: the short heading rule, the section in view in th
 
 Main page sections use a responsive grid: Experience, Projects, and Activities & Achievements span both columns at 860px and above, while Education and Technical Skills share a row; below that breakpoint, sections stack in reading order. At 1200px and above, skill groups use three columns to reduce the lower row's height. Education also includes two verified current-learning goals from `references/INFO.md`. Section panels have 16px gaps and entries have 24px gaps. Main-page accents use Spring Boot green and adjacent greens for structure, projects, skills, and achievements; About and Projects keep the shared green palette. Rules are 1px. Link feedback uses colored fills, underline changes, and a 1px pressed offset. Readability pass: metadata, entry subtitles, and tag chips are 11–13px; headings use `text-wrap: balance` and paragraphs `pretty`; Main-page bullets cap at 75ch; `prefers-contrast: more` darkens muted text and rules; the section navigator marks the section in view with `aria-current="true"` through a small `IntersectionObserver` script, with plain anchors as the fallback. Case studies show a reading-time estimate (body words ÷ 200) and previous/next project links ordered by `order`; labels live in `site.md` under `projectLinks`. A 3px scroll-progress bar uses CSS `animation-timeline: scroll()` where supported and is hidden otherwise, with reduced motion, and in print. The header shows a screen-only "Now" status line from `status` in `site.md` (only claims grounded in `references/INFO.md`) with a blinking caret that stops under reduced motion. Link arrows nudge 2px on hover and focus. Motion pass (all gated by reduced motion and removed in print): the name reveals letter by letter once per tab (`name-intro`, after the opening reveal on first Main visit; letters are `aria-hidden` under an `aria-label` on the `h1`); section heading rules and `//` markers draw in, both via `animation-timeline: view()` with the static border and hover rail as fallbacks; figures authored as `<span class="stat">15+</span>` in Markdown or `[[192]]` in frontmatter strings (rendered by `src/content/stats.ts`) become small monospace accent figures with a dotted underline (deliberately unlike the filled stack chips) that count up once when visible, keep the final value in a screen-reader-only span, and show the final value in print; skill chips lift on hover and dim sibling groups on hover-capable devices; the portrait shows a scanline overlay that follows the pointer; document titles use terminal paths (`~/main`, `~/about`, `~/projects`, `~/projects/<slug>`, prefix in `site.md` `projectLinks.titlePath`). Project cards are one large link target (the title link is stretched over the card, with Source above it) and answer hover or keyboard focus with a green border. Case-study screens open in a native `dialog` with previous, next, arrow-key, and Escape controls; without JavaScript they open as images. The theme marker rotates with the selected theme. Theme cross-dissolve is 180ms and does not move the document. On the first Main page visit in a tab, the decorative 1.1s editorial reveal holds the name and role while its green seam draws as a progress rule, then the panels split above the already-rendered page; session storage prevents replay and interaction dismisses it. Project and achievement rows reveal as they enter the viewport using CSS scroll-driven `animation-timeline: view()` (opacity and `translate`, so hover transforms still work); browsers without it fall back to a one-time `IntersectionObserver` reveal; content remains visible without JavaScript, with reduced motion, and in print. Internal page switches use the same split material as a 150ms close and 250ms open. Case studies follow one order: header and facts, screens, flow, then short prose; the full stack sits behind a native `details` control and prints in full.
 
-Below 640px, primary navigation remains a three-column row, the theme control moves below it, and the identity keeps a compact two-column arrangement with a narrow portrait. Split rows and skill grids become a single column so labels and metadata cannot collide. At larger widths the portrait anchors the right-hand grid boundary and row metadata aligns right. Content and navigation are tested against a 320px minimum viewport without intentional horizontal scrolling.
+Below 1000px the project sheets move above the navigation tabs as equal columns; below 720px they stand in two rows of three. Below 720px the folder front stacks: portrait beside the theme button, then name, label, and links. Split rows and skill grids become a single column so labels and metadata cannot collide. At larger widths row metadata aligns right. Content and navigation are tested against a 320px minimum viewport without intentional horizontal scrolling.
 
 ### Print engine
 
-The `@media print` block in `global.css` overrides both themes with a white canvas and black text. It removes the scanline layer, toolbar, accent fills, panel backgrounds, screen-only controls, outer padding, and most panel borders. It preserves the authentic portrait, restores horizontal split rows, and removes link decoration. `@page` sets A4 and 12mm top/bottom, 14mm side margins.
+The `@media print` block in `global.css` overrides both themes with a white canvas and black text. It removes the scanline layer, folder tabs, sheets and color, accent fills, panel backgrounds, screen-only controls, outer padding, and most panel borders. It preserves the authentic portrait, restores horizontal split rows, and removes link decoration. `@page` sets A4 and 12mm top/bottom, 14mm side margins.
 
 Print body type is 10pt with 1.25 line height; section headings are 11pt, the name is 22pt, and metadata is 9pt. Section gaps reduce to 4mm and entry gaps to 2.5mm. Main page sections and entries avoid internal page breaks; headings avoid separation from following content. Blog articles remain allowed to span pages. Paragraphs and list items use two-line widow/orphan control.
 
@@ -423,9 +432,15 @@ No Cloudflare adapter, Worker, database, or runtime secret is required for this 
 
 Run the checker and production build, update the PDF if resume content changed, inspect a narrow viewport and print preview, verify local links and the hosting base path, and review dependency advisories. Publish only the intended static output; never upload `references/`, `node_modules/`, or temporary QA files as website assets.
 
-## About page motion (skills, philosophy)
+## About page (statement, timeline, skills)
 
-The About page has two interactive blocks, all skipped for reduced motion and print and fully visible without JavaScript. **Technical Skills** (`AboutSkills.astro`, copy in `pages/about.md`) leads with Backend & Java. Skills backed by a project or role show a count and a dotted underline and open a detail panel on click (project and role links; arrow keys move between chips, Escape closes); skills with no backing evidence collect in one quiet "Also in my toolkit" row. Evidence is derived from project `stack` fields and write-ups and experience write-ups, so it stays grounded in content; the extra skills come from `references/INFO.md`. **Engineering Philosophy** takes an optional `pullQuote` (lead, emphasis, boxes) in its front matter and draws a large quote plus bordered boxes as they scroll in; it is decorative and `aria-hidden`.
+About uses no JavaScript of its own beyond the certificate viewer. Its sections sit on the page without boxes.
+
+- **Header** (`Header.astro`): a folder holding the project forms. Tabs are the navigation; sheets, in each form’s paper color, link to case studies and the open project’s sheet stays raised. Main shows the full front; other pages show one closed line. Green (`--folder`) is an accent only: the open tab and the 6px folder edge. The front and the other tabs use the theme’s own surface colors. The sheet paper colors (`[data-form]`) are the same in both themes. Phones show two rows of three; a seventh sheet needs a new phone layout.
+- **Page titles**: Main’s `h1` is the name. On other pages it is the page’s own title.
+- **Statement** (`AboutIntro.astro`): the title of `about/introduction.md` at display size, then the biography.
+- **Timeline** (`Timeline.astro`): one list in date order. From 1000px, a grid with one column per month places each entry; roles are bars from `period.from` to `period.to`, and an open role runs into the last column (`timelineNow`). An award card may extend over the empty months after it. Below 1000px and in print it is a plain dated list. The month range comes from the content, so new entries extend it; past about ten months the columns get narrow and the layout needs another look.
+- **Technical Skills** (`AboutSkills.astro`): a table of skills by project and role. Evidence comes from project `stack` fields and write-ups and experience write-ups; skills with no evidence collect in one "Also in my toolkit" row.
 
 ## Certifications & Workshops
 

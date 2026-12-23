@@ -1,91 +1,39 @@
 ---
-interface Props { resume?: boolean; }
+// The header is the folder the project forms live in: tabs navigate, sheets open case studies.
+import FolderTabs from './FolderTabs.astro';
+import FolderSheets from './FolderSheets.astro';
 import ThemeToggle from './ThemeToggle.astro';
 import { getRequiredEntry } from '../content/load';
+interface Props { resume?: boolean; }
+const { resume = false } = Astro.props;
 const { data: site } = await getRequiredEntry('site', 'site');
 const base = import.meta.env.BASE_URL;
-const { resume = false } = Astro.props;
-const nameWords = site.fullName.split(' ');
-let letterIndex = 0;
-const current = Astro.url.pathname.replace(/\/$/, '');
-const links = [
-  { label: site.navigation.main, href: base, active: current === base.replace(/\/$/, '') },
-  { label: site.navigation.about, href: `${base}about/`, active: current === `${base}about`.replace(/\/\/$/, '/') },
-  { label: site.navigation.projects, href: `${base}projects/`, active: current === `${base}projects`.replace(/\/\/$/, '/') || current.startsWith(`${base}projects/`) },
-];
+const isCaseStudy = /\/projects\/[^/]+\/?$/.test(Astro.url.pathname);
+// The first two names share a line; the last name gets its own.
+const names = site.fullName.split(' ');
+const lastName = names.pop();
 ---
-<header class="resume-header">
-  <div class="toolbar no-print">
-    <nav aria-label={site.navigationAriaLabel}>
-      <ul>
-        {links.map(({ label, href, active }, index) => <li>
-          <a href={href} aria-current={active ? 'page' : undefined}>
-            <span class="nav-index" aria-hidden="true">0{index + 1}</span>
-            <span class="nav-label">{label}</span>
-          </a>
-        </li>)}
-      </ul>
-    </nav>
-    <ThemeToggle labels={site.theme} />
+<header class="folder">
+  <div class="folder-top no-print">
+    <FolderTabs />
+    {(resume || isCaseStudy) && <FolderSheets />}
   </div>
-  <div class="identity">
-    <div class="identity-copy">
-      <h1 aria-label={site.fullName}>{nameWords.map((word, wordIndex) => <><span class="name-word" aria-hidden="true">{[...word].map((letter) => <span class="name-letter" style={`--i:${letterIndex++}`}>{letter}</span>)}</span>{wordIndex < nameWords.length - 1 && ' '}</>)}</h1>
-      <p class="subtitle">{site.professionalSubtitle}</p>
-      <p class="location">{site.location}</p>
-      <p class="status no-print" data-status data-alternate={site.status.alternate}><span class="status-text">{site.status.text}</span><span class="caret" aria-hidden="true"></span></p>
-      {resume && <div class="hero-actions no-print">
-        <a class="button-primary" href={`mailto:${site.email}`}>{site.contactActions.email}</a>
-        <a class="button-secondary" href={`${base}resume.pdf`} target="_blank" rel="noopener">{site.contactActions.resume}</a>
-      </div>}
-      <div class="contact-links">
-        <a href={`mailto:${site.email}`}>{site.email}</a>
-        {site.profiles.map((profile) => <><span aria-hidden="true">·</span><a href={profile.url} target="_blank" rel="noopener noreferrer">{profile.label}</a></>)}
+  {resume ? <div class="folder-front">
+    <div class="folder-copy">
+      <h1 class="folder-name"><span>{names.join(' ')}</span> <span>{lastName}</span></h1>
+      <dl class="folder-label">{site.label.map(({ title, text }) => <div><dt>{title}</dt><dd>{text}</dd></div>)}</dl>
+      <div class="folder-links">
+        <a class="folder-email no-print" href={`mailto:${site.email}`}>{site.contactActions.email}</a>
+        <span class="print-only">{site.email}</span>
+        <a class="no-print" href={`${base}resume.pdf`} target="_blank" rel="noopener">{site.contactActions.resume}</a>
+        {site.profiles.map(({ label, url }) => <a href={url} target="_blank" rel="noopener noreferrer">{label}</a>)}
       </div>
     </div>
-    <div class="portrait-frame">
-      <img class="portrait" src={`${base}1x1-bw.jpg`} alt={site.portraitAlt} width="512" height="512" loading="eager" />
-      <span class="portrait-scan no-print" aria-hidden="true"></span>
-    </div>
-  </div>
+    <img class="folder-photo" src={`${base}1x1-bw.jpg`} alt={site.portraitAlt} width="512" height="512" loading="eager" />
+    <ThemeToggle labels={site.theme} />
+  </div> : <div class="folder-front is-closed">
+    <a class="folder-name" href={base}>{site.fullName}</a>
+    <a class="folder-address" href={`mailto:${site.email}`}>{site.email}</a>
+    <ThemeToggle labels={site.theme} />
+  </div>}
 </header>
-<script>
-  // Status line: the caret deletes the current title, then types the other, forever.
-  const status = document.querySelector<HTMLElement>('[data-status]');
-  const label = status?.querySelector<HTMLElement>('.status-text');
-  if (status && label && status.dataset.alternate && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    const titles = [label.textContent ?? '', status.dataset.alternate];
-    const caret = status.querySelector<HTMLElement>('.caret');
-    // Screen readers get the stable first title instead of a constantly changing string.
-    const stable = document.createElement('span');
-    stable.className = 'sr-only';
-    stable.textContent = titles[0];
-    label.setAttribute('aria-hidden', 'true');
-    status.prepend(stable);
-    let current = 0;
-    const wait = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms));
-    // Hold the caret solid while typing or deleting; it blinks again when idle.
-    const typing = (on: boolean) => caret?.classList.toggle('is-typing', on);
-    (async () => {
-      await wait(2000);
-      for (;;) {
-        const next = titles[1 - current];
-        typing(true);
-        for (let i = titles[current].length; i >= 0; i--) { label.textContent = titles[current].slice(0, i); await wait(28); }
-        await wait(220);
-        for (let i = 1; i <= next.length; i++) { label.textContent = next.slice(0, i); await wait(55); }
-        typing(false);
-        current = 1 - current;
-        await wait(2000);
-      }
-    })();
-  }
-
-  const frame = document.querySelector<HTMLElement>('.portrait-frame');
-  if (frame && matchMedia('(hover: hover) and (prefers-reduced-motion: no-preference)').matches) {
-    frame.addEventListener('pointermove', (event) => {
-      const box = frame.getBoundingClientRect();
-      frame.style.setProperty('--py', String((event.clientY - box.top) / box.height));
-    });
-  }
-</script>

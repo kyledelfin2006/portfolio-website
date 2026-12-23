@@ -1,0 +1,14 @@
+---
+import { contentId, getEntries, getRequiredEntry } from '../content/load';
+const { data: site } = await getRequiredEntry('site', 'site');
+const projects = await getEntries('project');
+const path = Astro.url.pathname.replace(/\/?$/, '/');
+const sheets = projects.map((project) => ({
+  label: project.data.shortTitle ?? project.data.title,
+  form: project.data.record.form,
+  href: `${import.meta.env.BASE_URL}projects/${contentId(project).split('/').at(-1)}/`,
+}));
+---
+<nav aria-label={site.sheetsAriaLabel}>
+  <ul class="folder-sheets">{sheets.map(({ label, form, href }, index) => <li style={`--i: ${index}`}><a href={href} data-form={form} aria-current={path === href ? 'page' : undefined}>{label}</a></li>)}</ul>
+</nav>

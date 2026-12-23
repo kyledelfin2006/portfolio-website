@@ -6,7 +6,8 @@ homeSummary: Face-based attendance on the desktop, fully offline.
 projectCategory: Offline attendance
 stack: [Python, OpenCV, SQLite, Webcam, CSV]
 repository: https://github.com/DevGuild-ASU/FaceLog
-order: 4
+record: { form: sheet, title: Attendance sheet }
+order: 5
 flow:
   label: One attendance session
   steps:

@@ -2,6 +2,7 @@
 category: honor
 title: HackForGov5 Regional Qualifying Round
 badge: 5th place
+month: '2026-10'
 order: 1
 meta: October 2026
 summary: CyberGuild placed [[fifth]] in the Region VI ethical hacking and cybersecurity round.

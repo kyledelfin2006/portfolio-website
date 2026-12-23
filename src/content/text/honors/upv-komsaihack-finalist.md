@@ -2,6 +2,7 @@
 category: honor
 title: 'UPV KomsaiHack 2026: Risk Ready'
 badge: 6th place
+month: '2026-04'
 order: 3
 meta: 'April 2026'
 summary: Tabang reached the Top 10 and placed [[sixth]] among 25+ teams at UPV KomsaiHack 2026.

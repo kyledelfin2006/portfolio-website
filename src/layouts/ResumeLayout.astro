@@ -7,12 +7,12 @@ const { title, description, resume = false } = Astro.props;
 const base = import.meta.env.BASE_URL;
 const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site) : undefined;
 const { data: site } = await getRequiredEntry('site', 'site');
-// Destination labels shown on the page-transition shutter, mirroring the numbered navigation.
+// Destination labels shown on the page-transition shutter.
 const projectsPath = base + 'projects/';
 const labels: Record<string, string> = {};
-labels[base] = '01 / ' + site.navigation.main;
-labels[base + 'about/'] = '02 / ' + site.navigation.about;
-labels[projectsPath] = '03 / ' + site.navigation.projects;
+labels[base] = site.navigation.main;
+labels[base + 'about/'] = site.navigation.about;
+labels[projectsPath] = site.navigation.projects;
 const pathname = Astro.url.pathname.replace(/\/?$/, '/');
 const caseSlug = pathname.match(/\/projects\/([^/]+)\/$/)?.[1];
 const routeLabel = labels[pathname] ?? (caseSlug ? labels[projectsPath] + ' / ' + caseSlug.replace(/-/g, ' ') : site.fullName);
@@ -40,26 +40,13 @@ const routeLabel = labels[pathname] ?? (caseSlug ? labels[projectsPath] + ' / ' 
     </script>
     {resume && <script is:inline>
       try {
-        if (!sessionStorage.getItem('resume-intro-seen')) {
-          sessionStorage.setItem('resume-intro-seen', '1');
-          if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-            document.documentElement.classList.add('intro-active');
-            window.setTimeout(() => document.documentElement.classList.remove('intro-active'), 1350);
-          }
+        // The sheets file into the folder once per tab. CSS skips the motion when it is not wanted.
+        if (!sessionStorage.getItem('sheets-filed')) {
+          sessionStorage.setItem('sheets-filed', '1');
+          document.documentElement.classList.add('file-sheets');
         }
-      } catch { /* Show the page immediately when storage is unavailable. */ }
+      } catch { /* The sheets are simply already in place. */ }
     </script>}
-    <script is:inline>
-      try {
-        if (!sessionStorage.getItem('name-reveal-seen') && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-          sessionStorage.setItem('name-reveal-seen', '1');
-          const html = document.documentElement;
-          html.style.setProperty('--name-delay', html.classList.contains('intro-active') ? '950ms' : '0ms');
-          html.classList.add('name-intro');
-          window.setTimeout(() => html.classList.remove('name-intro'), 2400);
-        }
-      } catch { /* The name simply renders without the reveal. */ }
-    </script>
     <link rel="expect" href="#main-content" blocking="render" />
     <script is:inline>
       // Route helpers shared by the shutter, the view-transition handoff and the destination label.
@@ -80,7 +67,7 @@ const routeLabel = labels[pathname] ?? (caseSlug ? labels[projectsPath] + ' / ' 
         const key = slug.replace(/[^\w-]/g, '-');
         let title, logo;
         if (routeKind(path) === 'case') {
-          title = document.querySelector('.case-header h2');
+          title = document.querySelector('.case-header h1');
           logo = document.querySelector('.case-header .project-logo');
         } else {
           const link = [...document.querySelectorAll('.entries h3 a')].find((a) => normalizePath(a.pathname).endsWith(`/projects/${slug}/`));
@@ -97,6 +84,11 @@ const routeLabel = labels[pathname] ?? (caseSlug ? labels[projectsPath] + ' / ' 
         const to = entry && new URL(entry.url);
         if (!to || to.origin !== location.origin || !canMorph(location.pathname, to.pathname)) { event.viewTransition.skipTransition(); return; }
         tagShared(location.pathname, to.pathname);
+        // A folder sheet can open a project whose card is off screen. Fade then, rather than fly the title in.
+        const title = document.querySelector('.vt-title')?.getBoundingClientRect();
+        if (title && (title.bottom < 0 || title.top > innerHeight)) {
+          document.querySelectorAll('[style*="view-transition-name"]').forEach((el) => { el.style.viewTransitionName = ''; });
+        }
       });
       window.addEventListener('pagereveal', (event) => {
         if (!event.viewTransition) return;
@@ -113,7 +105,6 @@ const routeLabel = labels[pathname] ?? (caseSlug ? labels[projectsPath] + ' / ' 
         const pending = JSON.parse(sessionStorage.getItem('route-transition') || 'null');
         sessionStorage.removeItem('route-transition');
         if (pending?.path === location.pathname + location.search && Date.now() - pending.at < 10000 &&
-            !document.documentElement.classList.contains('intro-active') &&
             !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
           const html = document.documentElement;
           const morph = canMorph(pending.from, location.pathname);
@@ -122,22 +113,14 @@ const routeLabel = labels[pathname] ?? (caseSlug ? labels[projectsPath] + ' / ' 
             html.classList.add('route-enter');
             window.setTimeout(() => html.classList.remove('route-enter'), 350);
           }
-          // Replay the name reveal on every internal page swap, timed to start as the page appears.
-          html.style.setProperty('--name-delay', morph ? '260ms' : '200ms');
-          html.classList.add('name-intro');
-          window.setTimeout(() => html.classList.remove('name-intro'), 2400);
         }
       } catch { /* A failed storage read never hides the page. */ }
     </script>
   </head>
   <body class:list={[{ 'resume-page': resume, 'content-page': !resume }]}>
     <a class="skip-link" href="#main-content">{site.skipLink}</a>
-    {resume && <div class="intro-reveal" aria-hidden="true">
-      <div class="intro-panel intro-panel-top"><span class="intro-label">00 / {site.fullName}</span><span class="intro-sub">{site.professionalSubtitle}</span></div>
-      <div class="intro-panel intro-panel-bottom"></div>
-    </div>}
     <div class="route-reveal" aria-hidden="true" data-labels={JSON.stringify(labels)} data-projects={`${base}projects/`} data-fallback={site.fullName}>
-      <div class="route-panel route-panel-top"><span class="intro-label">{routeLabel}</span></div>
+      <div class="route-panel route-panel-top"><span class="route-label">{routeLabel}</span></div>
       <div class="route-panel route-panel-bottom"></div>
     </div>
     <div class="scroll-progress no-print" aria-hidden="true"></div>
@@ -146,25 +129,6 @@ const routeLabel = labels[pathname] ?? (caseSlug ? labels[projectsPath] + ' / ' 
       <main id="main-content" tabindex="-1"><slot /></main>
       <footer class="no-print"><span>{site.fullName}</span><a href={`${base}resume.pdf`} target="_blank" rel="noopener">{site.downloadResume}</a></footer>
     </div>
-    {resume && <script is:inline>
-      const root = document.documentElement;
-      const reveal = document.querySelector('.intro-reveal');
-      const panel = reveal?.querySelector('.intro-panel-top');
-      if (root.classList.contains('intro-active') && panel) {
-        const finish = () => {
-          root.classList.remove('intro-active');
-          panel.removeEventListener('animationend', finish);
-          document.removeEventListener('pointerdown', finish, true);
-          document.removeEventListener('wheel', finish, true);
-          window.removeEventListener('keydown', finish, true);
-        };
-        // The label animations bubble up too; only the panel's own opening ends the intro.
-        panel.addEventListener('animationend', (event) => { if (event.target === panel) finish(); });
-        document.addEventListener('pointerdown', finish, { capture: true, once: true });
-        document.addEventListener('wheel', finish, { capture: true, once: true, passive: true });
-        window.addEventListener('keydown', finish, { capture: true, once: true });
-      }
-    </script>}
     {resume && <script is:inline>
       if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
         const chips = [];
@@ -240,7 +204,7 @@ const routeLabel = labels[pathname] ?? (caseSlug ? labels[projectsPath] + ' / ' 
         if (canMorph(location.pathname, url.pathname)) return;
         event.preventDefault();
         const reveal = document.querySelector('.route-reveal');
-        const label = reveal?.querySelector('.intro-label');
+        const label = reveal?.querySelector('.route-label');
         if (reveal && label) {
           const labels = JSON.parse(reveal.dataset.labels);
           const slug = url.pathname.replace(/\/?$/, '/').match(/\/projects\/([^/]+)\/$/)?.[1];

@@ -9,6 +9,8 @@ const image = z.object({
   width: z.number().int().positive(),
   height: z.number().int().positive(),
 }).strict();
+const month = z.string().regex(/^\d{4}-(0[1-9]|1[0-2])$/, 'Use YYYY-MM.');
+const steps = z.array(z.object({ title: copy, text: copy }).strict()).min(2).max(5);
 const facts = z.array(z.object({ value: copy, label: copy }).strict()).min(1).max(4);
 const sectionOrder = <T extends readonly [string, ...string[]]>(ids: T) =>
   z.array(z.enum(ids)).refine((sections) => new Set(sections).size === sections.length, 'Section IDs must be unique.');
@@ -18,15 +20,15 @@ const text = defineCollection({
   schema: z.discriminatedUnion('category', [
     z.object({
       category: z.literal('site'), fullName: copy, shortName: copy,
-      professionalSubtitle: copy, location: copy, email: z.string().email(), portraitAlt: copy,
-      status: z.object({ text: copy, alternate: copy }).strict(),
-      navigationAriaLabel: copy,
+      email: z.string().email(), portraitAlt: copy,
+      label: z.array(z.object({ title: copy, text: copy }).strict()).min(1).max(4),
+      navigationAriaLabel: copy, sheetsAriaLabel: copy,
       navigation: z.object({ main: copy, about: copy, projects: copy }).strict(),
       profiles: z.array(z.object({ label: copy, url: z.string().url() }).strict()),
       theme: z.object({ lightMode: copy, darkMode: copy, switchToLight: copy, switchToDark: copy }).strict(),
       skipLink: copy, contactActions: z.object({ email: copy, resume: copy }).strict(), downloadResume: copy, credentialLink: copy,
       workshops: z.object({ certificate: copy, certificates: copy, scholarship: copy, scholarships: copy, closeLabel: copy, openPdf: copy }).strict(),
-      projectLinks: z.object({ caseStudy: copy, sourceCode: copy, viewSource: copy, returnToMain: copy, notes: copy, previous: copy, next: copy, readingTime: copy, titlePath: copy, moreStack: copy, screens: copy }).strict(),
+      projectLinks: z.object({ caseStudy: copy, sourceCode: copy, viewSource: copy, liveSite: copy, visitSite: copy, returnToMain: copy, notes: copy, previous: copy, next: copy, readingTime: copy, titlePath: copy, moreStack: copy, screens: copy }).strict(),
       viewer: z.object({ close: copy, previous: copy, next: copy }).strict(),
     }).strict(),
     z.object({
@@ -42,16 +44,16 @@ const text = defineCollection({
     }).strict(),
     z.object({
       category: z.literal('page-about'), title: copy, description: copy, sections: sectionOrder(aboutSections),
-      honorsHeading: copy,
+      timelineHeading: copy, timelineNow: copy,
       technicalSkillsHeading: copy, skillsNote: copy, skillsColumn: copy, skillsUsed: copy, skillsToolkit: copy,
       technicalSkills: z.array(z.object({ category: copy, items: z.array(copy).min(1) }).strict()).min(1),
       workshopsHeading: copy, workshopsAriaLabel: copy,
     }).strict(),
-    z.object({ category: z.literal('page-projects'), title: copy, description: copy, eyebrow: copy, sections: sectionOrder(projectSections), sectionHeading: copy, sectionAriaLabel: copy }).strict(),
-    z.object({ category: z.literal('about'), title: copy, itemTitle: copy.optional(), meta: copy.optional(), contactProfileLabels: z.array(copy).min(1).optional(), pullQuote: z.object({ lead: copy, emphasis: copy, boxes: z.array(copy).min(2).max(4) }).strict().optional() }).strict(),
-    z.object({ category: z.literal('honor'), ...ordered, badge: copy, meta: copy.optional(), summary: copy, certificatePath: copy.optional(), images: z.array(image).min(1).optional() }).strict(),
+    z.object({ category: z.literal('page-projects'), title: copy, description: copy, sections: sectionOrder(projectSections), sectionHeading: copy, sectionAriaLabel: copy }).strict(),
+    z.object({ category: z.literal('about'), title: copy, contactProfileLabels: z.array(copy).min(1).optional() }).strict(),
+    z.object({ category: z.literal('honor'), ...ordered, month, badge: copy, meta: copy.optional(), summary: copy, certificatePath: copy.optional(), images: z.array(image).min(1).optional() }).strict(),
     z.object({ category: z.literal('education'), ...ordered, meta: copy, subtitle: copy }).strict(),
-    z.object({ category: z.literal('experience'), ...ordered, organization: copy, date: copy.optional(), logo: image.optional(), facts: facts.optional(),
+    z.object({ category: z.literal('experience'), ...ordered, organization: copy, date: copy.optional(), period: z.object({ from: month, to: month.optional() }).strict(), logo: image.optional(), facts: facts.optional(),
       project: copy.optional(),
       turnaround: z.object({
         label: copy, unit: copy,
@@ -66,12 +68,14 @@ const text = defineCollection({
     }).strict(),
     z.object({
       category: z.literal('project'), ...ordered, shortTitle: copy.optional(), description: copy, projectCategory: copy,
-      date: copy.optional(), homeSummary: copy, stack: z.array(copy).min(1), repository: z.string().url(), certificatePath: copy.optional(),
+      date: copy.optional(), homeSummary: copy, stack: z.array(copy).min(1), repository: z.string().url().optional(), website: z.string().url().optional(), certificatePath: copy.optional(),
       logo: image.optional(), featured: z.boolean().default(false), facts: facts.optional(),
       screens: z.array(image.extend({ caption: copy }).strict()).min(1).optional(), screensNote: copy.optional(),
-      flow: z.object({ label: copy, steps: z.array(z.object({ title: copy, text: copy }).strict()).min(2).max(5) }).strict().optional(),
+      flow: z.object({ label: copy, steps }).strict().optional(),
+      // The paper form shown beside the project. Its rows default to the flow steps.
+      record: z.object({ form: z.enum(['ledger', 'card', 'receipt', 'slip', 'sheet', 'directory']), title: copy, rows: steps.optional() }).strict(),
     }).strict(),
-  ]),
+  ]).refine((entry) => entry.category !== 'project' || entry.repository || entry.website, 'A project needs a repository or a website.'),
 });
 
 export const collections = { text };

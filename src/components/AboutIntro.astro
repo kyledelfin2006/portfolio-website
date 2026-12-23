@@ -1,0 +1,9 @@
+---
+import { getRequiredEntry } from '../content/load';
+const entry = await getRequiredEntry('about/introduction', 'about');
+const { Content } = await entry.render();
+---
+<section id="introduction" class="about-intro">
+  <h1>{entry.data.title}</h1>
+  <div class="about-intro-body"><Content /></div>
+</section>

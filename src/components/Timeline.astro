@@ -1,0 +1,59 @@
+---
+import { getEntries, getRequiredEntry } from '../content/load';
+import SectionHeading from './SectionHeading.astro';
+import { withStats } from '../content/stats';
+interface Props { heading: string; nowLabel: string; id?: string; }
+const { heading, nowLabel, id } = Astro.props;
+const [honors, roles, { data: site }] = await Promise.all([getEntries('honor'), getEntries('experience'), getRequiredEntry('site', 'site')]);
+const base = import.meta.env.BASE_URL;
+
+// Months count from year zero so ranges are plain subtraction. The last column holds whatever is still going on.
+const index = (month: string) => { const [year, number] = month.split('-').map(Number); return year * 12 + number - 1; };
+const dated = [...honors.map(({ data }) => data.month), ...roles.flatMap(({ data }) => [data.period.from, data.period.to ?? data.period.from])].map(index);
+const first = Math.min(...dated);
+const count = Math.max(...dated) - first + 1;
+const nowColumn = count + 1;
+const column = (month: string) => index(month) - first + 1;
+const honorColumns = [...new Set(honors.map(({ data }) => column(data.month)))].sort((a, b) => a - b);
+const busy = new Set([...honorColumns, ...roles.map(({ data }) => column(data.period.from))]);
+const months = Array.from({ length: count }, (_, offset) => ({
+  name: new Date(Date.UTC(0, (first + offset) % 12)).toLocaleString('en', { month: 'long', timeZone: 'UTC' }),
+  busy: busy.has(offset + 1),
+}));
+
+const roleItems = roles.map(({ data }) => ({ kind: 'role' as const, start: column(data.period.from), end: (data.period.to ? column(data.period.to) : nowColumn) + 1, open: !data.period.to, data }))
+  .sort((a, b) => a.start - b.start).map((item, lane) => ({ ...item, row: `${lane + 2}` }));
+const honorRow = roles.length + 2;
+const honorItems = honorColumns.flatMap((start, position) => {
+  const group = honors.filter(({ data }) => column(data.month) === start);
+  // A card may run into the empty months after it, up to three columns.
+  const end = Math.min(honorColumns[position + 1] ?? nowColumn + 1, start + 3);
+  return group.map(({ data }, lane) => ({ kind: 'honor' as const, start, end, alone: group.length === 1, row: group.length === 1 ? `${honorRow} / span ${honors.length}` : `${honorRow + lane}`, data }));
+});
+const items = [...roleItems, ...honorItems].sort((a, b) => a.start - b.start);
+---
+<section id={id} aria-label={heading}>
+  <SectionHeading title={heading} />
+  <div class="timeline" style={`--months: ${nowColumn}; --honor-row: ${honorRow}`}>
+    <div class="timeline-months no-print" aria-hidden="true">
+      {months.map(({ name, busy }) => <span class:list={{ 'is-busy': busy }}>{name}</span>)}<span>{nowLabel}</span>
+    </div>
+    <ol class="timeline-items">
+      {items.map((item) => item.kind === 'role'
+        ? <li class:list={['timeline-role', { 'is-open': item.open, 'is-short': item.end - item.start < 3 }]} style={`grid-area: ${item.row} / ${item.start} / auto / ${item.end}`}>
+            <a href={`${base}#experience`}><strong>{item.data.organization}</strong> <span>{item.data.title}</span></a>
+            <p class="timeline-date">{item.data.date}</p>
+          </li>
+        : <li class="timeline-honor" style={`grid-column: ${item.start} / ${item.end}; grid-row: ${item.row}`}>
+            <div class="timeline-photos no-print">
+              {item.data.images?.slice(0, item.alone ? 2 : 1).map((image) => <img src={`${base}${image.path}`} alt={image.alt} width={image.width} height={image.height} loading="lazy" decoding="async" />)}
+            </div>
+            <p class="timeline-date">{item.data.meta}</p>
+            <h3>{item.data.title}</h3>
+            <p class="timeline-result">{item.data.badge}</p>
+            <p set:html={withStats(item.data.summary)} />
+            {item.data.certificatePath && <a class="timeline-certificate no-print" href={`${base}${item.data.certificatePath}`} target="_blank" rel="noopener noreferrer">{site.credentialLink}<span class="sr-only">: {item.data.title}</span></a>}
+          </li>)}
+    </ol>
+  </div>
+</section>

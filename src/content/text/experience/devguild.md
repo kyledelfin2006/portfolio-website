@@ -1,6 +1,7 @@
 ---
 category: experience
 title: Co-Founder
+period: { from: '2026-08' }
 order: 1
 organization: DevGuild
 date: August 2026 – Present

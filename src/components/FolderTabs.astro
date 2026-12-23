@@ -1,0 +1,17 @@
+---
+import { getRequiredEntry } from '../content/load';
+const { data: site } = await getRequiredEntry('site', 'site');
+const base = import.meta.env.BASE_URL;
+const path = Astro.url.pathname.replace(/\/?$/, '/');
+const projects = `${base}projects/`;
+const tabs = [
+  { label: site.navigation.main, href: base },
+  { label: site.navigation.about, href: `${base}about/` },
+  { label: site.navigation.projects, href: projects },
+];
+// A case study is inside Projects, so that tab is current without being the page itself.
+const current = (href: string) => path === href ? 'page' : href === projects && path.startsWith(projects) ? 'true' : undefined;
+---
+<nav aria-label={site.navigationAriaLabel}>
+  <ul class="folder-tabs">{tabs.map(({ label, href }) => <li><a href={href} aria-current={current(href)}>{label}</a></li>)}</ul>
+</nav>

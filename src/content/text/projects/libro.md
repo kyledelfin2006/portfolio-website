@@ -11,6 +11,7 @@ logo:
   alt: Libro library system logo
   width: 1349
   height: 1166
+record: { form: card, title: Borrowing card }
 order: 1
 featured: true
 facts:

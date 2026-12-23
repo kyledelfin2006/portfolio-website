@@ -2,24 +2,24 @@
 import { getEntries, getRequiredEntry } from '../content/load';
 import SectionHeading from './SectionHeading.astro';
 import { withStats } from '../content/stats';
-interface Props { heading: string; id?: string; description?: string; compact?: boolean; }
-const { heading, id, description, compact = false } = Astro.props;
+interface Props { heading: string; id?: string; description?: string; }
+const { heading, id, description } = Astro.props;
 const honors = await getEntries('honor');
 const { data: site } = await getRequiredEntry('site', 'site');
 const base = import.meta.env.BASE_URL;
 ---
 <section id={id} aria-label={heading}>
   <SectionHeading title={heading} description={description} />
-  <div class:list={['entries', compact ? 'honor-cards' : 'honor-list']}>
+  <div class="entries honor-cards">
     {honors.map(({ data }) => <article class="honor-item">
       {data.images && <div class="honor-gallery no-print">
-        {data.images.slice(0, compact ? 1 : undefined).map((image) => <figure class="honor-figure">
+        {data.images.slice(0, 1).map((image) => <figure class="honor-figure">
           <img src={`${base}${image.path}`} alt={image.alt} width={image.width} height={image.height} loading="lazy" decoding="async" />
         </figure>)}
       </div>}
       <p class="honor-meta"><span class="honor-badge">{data.badge}</span>{data.meta && <span class="meta">{data.meta}</span>}</p>
       <h3>{data.title}</h3>
-      <p class:list={['honor-summary', { 'print-only': compact }]} set:html={withStats(data.summary)} />
+      <p class="honor-summary print-only" set:html={withStats(data.summary)} />
       {data.certificatePath && <a class="credential-link no-print" href={`${base}${data.certificatePath}`} target="_blank" rel="noopener noreferrer">{site.credentialLink}<span class="sr-only">: {data.title}</span></a>}
     </article>)}
   </div>

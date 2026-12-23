@@ -18,7 +18,7 @@ const articleHeadings = headings.filter((heading) => heading.depth === 2);
       <div class="case-header-grid">
         <div>
           <p class="eyebrow">{site.projectLinks.notes} / <span class="project-category">{data.projectCategory}</span></p>
-          <h2>{data.title}</h2>
+          <h1>{data.title}</h1>
           <p class="case-description">{data.description}</p>
           <div class="case-stack no-print">
             <ul class="project-tags">{data.stack.slice(0, stackShown).map((item) => <li>{item}</li>)}</ul>
@@ -27,7 +27,8 @@ const articleHeadings = headings.filter((heading) => heading.depth === 2);
           <p class="entry-subtitle project-stack print-only">{data.stack.join(' · ')}</p>
           {(data.date || minutes) && <p class="meta">{[data.date, minutes && `${minutes} ${site.projectLinks.readingTime}`].filter(Boolean).join(' · ')}</p>}
           <div class="case-actions no-print">
-            <a href={data.repository} target="_blank" rel="noopener noreferrer">{site.projectLinks.viewSource}</a>
+            {data.website && <a href={data.website} target="_blank" rel="noopener noreferrer">{site.projectLinks.visitSite}</a>}
+            {data.repository && <a href={data.repository} target="_blank" rel="noopener noreferrer">{site.projectLinks.viewSource}</a>}
             {data.certificatePath && <a href={`${import.meta.env.BASE_URL}${data.certificatePath}`} target="_blank" rel="noopener noreferrer">{site.credentialLink}</a>}
           </div>
         </div>

@@ -2,6 +2,7 @@
 category: honor
 title: RSTW Paindis-Indis It Inobasyon
 badge: 2nd place
+month: '2026-10'
 order: 0
 meta: October 2026
 summary: Poultri placed [[second]] among eight Western Visayas finalists, earning [[₱20,000]] and incubation with TechNest TBI.

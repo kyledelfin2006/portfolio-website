@@ -15,7 +15,7 @@ profiles:
   - { label: LinkedIn, url: 'https://www.linkedin.com/in/aldrin-kyle-delfin/' }
   - { label: GitHub, url: 'https://github.com/kyledelfin2006' }
   - { label: DevGuild, url: 'https://www.facebook.com/profile.php?id=61595101453457' }
-theme: { lightMode: Light mode, darkMode: Dark mode, switchToLight: Switch to light theme, switchToDark: Switch to dark theme }
+theme: { switchToLight: Switch to light theme, switchToDark: Switch to dark theme }
 skipLink: Skip to content
 contactActions: { email: Email me, resume: View resume }
 downloadResume: Resume PDF ↓

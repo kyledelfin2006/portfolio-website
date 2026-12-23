@@ -100,20 +100,22 @@ h1.folder-name { font-size: clamp(60px, 13vw, 164px); font-stretch: 66%; font-we
 .folder-email:hover { text-decoration: underline; }
 /* The photo is always 1:1, so the face is never cropped. */
 .folder-photo { align-self: end; width: 200px; height: auto; margin: 0 var(--space-6) var(--space-6) 0; aspect-ratio: 1; filter: grayscale(1) contrast(1.08); }
-#theme-toggle { position: absolute; top: 0; right: 0; min-width: 96px; min-height: var(--control-h); padding: 0 var(--space-3); color: var(--ink); background: var(--surface-strong); font-size: 15px; font-weight: 650; }
-#theme-toggle:hover { text-decoration: underline; text-underline-offset: 4px; }
-/* From 720px everything keeps one 32px margin and the theme button closes the links row.
+/* The icon shows the theme you would switch to. Its right edge meets the card margin; the button is 44px. */
+#theme-toggle { position: absolute; top: 2px; right: calc(var(--space-6) - 13px); display: grid; place-items: center; width: var(--control-h); height: var(--control-h); color: var(--muted); }
+#theme-toggle:is(:hover, :focus-visible) { color: var(--ink); }
+#theme-toggle:focus-visible { outline-width: 2px; outline-offset: -7px; }
+#theme-toggle svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+:root.dark #theme-toggle .icon-moon, :root:not(.dark) #theme-toggle .icon-sun { display: none; }
+/* From 720px everything keeps one 32px margin, with a little more above for the theme icon.
    From 1100px the name spans the card and the photo is as tall as the label and link rows. */
 @media screen and (min-width: 720px) {
-  .folder-front:not(.is-closed) { container-type: inline-size; grid-template: "name photo" "label label" "links links" / minmax(0, 1fr) auto; gap: var(--space-5) var(--space-6); padding: var(--space-6); }
+  .folder-front:not(.is-closed) { container-type: inline-size; grid-template: "name photo" "label label" "links links" / minmax(0, 1fr) auto; gap: var(--space-5) var(--space-6); padding: 44px var(--space-6) var(--space-6); }
   .folder-copy { display: contents; }
   h1.folder-name { grid-area: name; align-self: end; }
   .folder-label { grid-area: label; }
-  .folder-links { grid-area: links; padding-right: 120px; }
+  .folder-links { grid-area: links; }
   .folder-photo { grid-area: photo; width: 160px; margin: 0; }
-  .folder-front:not(.is-closed) #theme-toggle { position: static; grid-area: links; align-self: end; justify-self: end; }
 }
-@media screen and (min-width: 720px) and (max-width: 799px) { .folder-links { column-gap: 14px; padding-right: 104px; } }
 @media screen and (min-width: 1100px) {
   .folder-front:not(.is-closed) { grid-template: "name name" "label photo" "links photo" / minmax(0, 1fr) auto; }
   h1.folder-name { margin-bottom: .13em; font-size: 17.93cqi; }
@@ -142,11 +144,11 @@ h1.folder-name { font-size: clamp(60px, 13vw, 164px); font-stretch: 66%; font-we
   .folder-front:not(.is-closed) { grid-template-columns: minmax(0, 1fr); }
   .folder-copy { gap: var(--space-5); padding: var(--space-5) var(--space-4) var(--space-4); }
   h1.folder-name { font-size: clamp(56px, 20.5vw, 130px); }
-  .folder-photo { order: -1; justify-self: end; width: 96px; margin: var(--space-4) var(--space-4) 0 0; }
+  .folder-photo { order: -1; width: 96px; margin: var(--space-4) 0 0 var(--space-4); }
   .folder-label > div { column-gap: 12px; }
   .folder-label dt { font-size: 14px; }
   .folder-label dd { font-size: 16px; }
-  .folder-front:not(.is-closed) #theme-toggle { top: var(--space-4); right: auto; left: var(--space-4); }
+  .folder-front:not(.is-closed) #theme-toggle { right: calc(var(--space-4) - 13px); }
   .folder-front.is-closed { grid-template-columns: minmax(0, 1fr) auto; padding: var(--space-3) var(--space-3) var(--space-1) var(--space-4); }
   .is-closed .folder-name { font-size: 26px; }
   .is-closed .folder-address { grid-area: 2 / 1 / auto / -1; }

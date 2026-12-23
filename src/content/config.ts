@@ -25,7 +25,7 @@ const text = defineCollection({
       navigationAriaLabel: copy, sheetsAriaLabel: copy,
       navigation: z.object({ main: copy, about: copy, projects: copy }).strict(),
       profiles: z.array(z.object({ label: copy, url: z.string().url() }).strict()),
-      theme: z.object({ lightMode: copy, darkMode: copy, switchToLight: copy, switchToDark: copy }).strict(),
+      theme: z.object({ switchToLight: copy, switchToDark: copy }).strict(),
       skipLink: copy, contactActions: z.object({ email: copy, resume: copy }).strict(), downloadResume: copy, credentialLink: copy,
       workshops: z.object({ certificate: copy, certificates: copy, scholarship: copy, scholarships: copy, closeLabel: copy, openPdf: copy }).strict(),
       projectLinks: z.object({ caseStudy: copy, sourceCode: copy, viewSource: copy, liveSite: copy, visitSite: copy, usedBy: copy, returnToMain: copy, notes: copy, previous: copy, next: copy, readingTime: copy, titlePath: copy, moreStack: copy, screens: copy }).strict(),

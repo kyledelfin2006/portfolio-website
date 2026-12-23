@@ -1,8 +1,8 @@
 ---
 category: experience
-title: Software Developer & Core Member
+title: Software Developer
 period: { from: '2026-10' }
-order: 0
+order: 2
 project: betteraklan-hotlines
 organization: BetterAklan
 date: October 2026 – Present

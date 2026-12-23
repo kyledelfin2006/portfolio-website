@@ -36,7 +36,7 @@ No graduation date, GPA, or academic distinction is currently established.
 
 ### BetterAklan
 
-- Role: Software Developer & Core Member
+- Role: Software Developer
 - Dates: October 2026 – Present
 - Organization: Volunteer-run, open-source community portal for the Province of Aklan, <https://betteraklan.org/>
 - CI: Built the GitHub Actions CI pipeline with unit-test, e2e-test, and security-scan jobs, used by 10+ developers across planning, code review, testing, and release

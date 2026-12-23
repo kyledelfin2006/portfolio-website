@@ -139,7 +139,7 @@ const routeLabel = labels[pathname] ?? (caseSlug ? labels[projectsPath] + ' / ' 
     </div>
     <div class="scroll-progress no-print" aria-hidden="true"></div>
     <div class="document-shell">
-      <Header />
+      <Header resume={resume} />
       <main id="main-content" tabindex="-1"><slot /></main>
       <footer class="no-print"><span>{site.fullName}</span><a href={`${base}resume.pdf`} target="_blank" rel="noopener">{site.downloadResume}</a></footer>
     </div>

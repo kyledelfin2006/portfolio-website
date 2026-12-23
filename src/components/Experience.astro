@@ -1,5 +1,6 @@
 ---
 import SectionHeading from './SectionHeading.astro';
+import Facts from './Facts.astro';
 import { getEntries } from '../content/load';
 interface Props { heading: string; ariaLabel: string; id?: string; description?: string; }
 const { heading, ariaLabel, id, description } = Astro.props;
@@ -7,7 +8,7 @@ const entries = await getEntries('experience');
 ---
 <section id={id} class="experience" aria-label={ariaLabel}>
   <SectionHeading title={heading} description={description} />
-  <div class="entries">
+  <div class="entries experience-grid">
     {await Promise.all(entries.map(async ({ data, render }) => {
       const { Content } = await render();
       return <article>
@@ -21,6 +22,7 @@ const entries = await getEntries('experience');
             <span class="meta">{data.organization}</span>
           </div>
         </div>
+        {data.facts && <Facts facts={data.facts} />}
         <Content />
       </article>;
     }))}

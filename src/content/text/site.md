@@ -15,8 +15,10 @@ profiles:
   - { label: DevGuild ↗, url: 'https://www.facebook.com/profile.php?id=61595101453457' }
 theme: { lightMode: Light mode, darkMode: Dark mode, switchToLight: Switch to light theme, switchToDark: Switch to dark theme }
 skipLink: Skip to content
-downloadResume: Open provided resume PDF to print or download ↓
-projectLinks: { caseStudy: Read case study →, sourceCode: Source code ↗, viewSource: View source on GitHub ↗, returnToMain: Return to Main, notes: Project notes, previous: Previous project, next: Next project, readingTime: min read, titlePath: '~/projects/' }
+contactActions: { email: Email me, resume: View resume }
+downloadResume: Resume PDF ↓
+projectLinks: { caseStudy: Case study →, sourceCode: Source ↗, viewSource: View source on GitHub ↗, returnToMain: Return to Main, notes: Project notes, previous: Previous project, next: Next project, readingTime: min read, titlePath: '~/projects/', moreStack: more, screens: Screens }
+viewer: { close: Close image viewer, previous: Previous image, next: Next image }
 credentialLink: View certificate
 workshops: { certificate: certificate, certificates: certificates, scholarship: scholarship, scholarships: scholarships, closeLabel: Close certificate viewer, openPdf: Open PDF ↗ }
 ---

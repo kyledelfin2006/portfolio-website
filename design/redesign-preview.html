@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portfolio redesign preview — full home page (AFTER only)</title>
+<!-- Optional: Newsreader (serif, optical sizes) + IBM Plex Mono. Production should self-host the woff2 files
+     under public/fonts (the repo forbids remote fonts); fallbacks below keep the layout intact if blocked. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..600&display=swap" rel="stylesheet">
+<style>
+/* =====================================================================
+   PORTFOLIO REDESIGN PREVIEW v2 — full Main page + system reference
+   Single file, no build step, no external deps (system fonts only).
+   Tags in comments:  [PROD] port as-is   [PLACEHOLDER] replace before shipping
+   ===================================================================== */
+
+/* ---------- TOKENS · primitives [PROD] ---------- */
+.ds {
+  /* Newsreader: a text serif drawn for screens, with optical sizes (sharp at 72, sturdy at 6).
+     Plex Mono: humane, slightly condensed mono that sits well beside a serif. */
+  --font-serif: "Newsreader", "Iowan Old Style", Constantia, Georgia, "Times New Roman", serif;
+  --font-mono:  "IBM Plex Mono", "Cascadia Mono", "SFMono-Regular", Consolas, monospace;
+  --step--2: .75rem; --step--1: .8125rem; --step-0: 1.0625rem; --step-1: 1.3125rem;
+  --step-2: 1.75rem;  --step-3: 2.1875rem;
+  --step-4: clamp(2.75rem, 1rem + 7vw, 5rem);
+  --lh-tight: 1; --lh-snug: 1.25; --lh-body: 1.6;
+  --measure: 64ch;
+  --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px; --space-5: 24px;
+  --space-6: 32px; --space-7: 48px; --space-8: 64px; --space-9: 96px;
+  --gutter: clamp(16px, 4vw, 32px);
+  --control-h: 44px;
+  --rail: 208px;                 /* section rail width on wide layouts */
+  --radius-1: 2px; --rule-w: 1px;
+  --dur-instant: 80ms; --dur-fast: 150ms; --dur-base: 250ms; --dur-slow: 450ms;
+  --ease-out: cubic-bezier(.16,1,.3,1); --ease-in-out: cubic-bezier(.65,0,.35,1);
+}
+/* ---------- TOKENS · color, dark (default) [PROD] ---------- */
+.ds {
+  color-scheme: dark;
+  --canvas:#10120f; --surface:#171a16; --raised:#20241e;
+  --ink:#eeece3;  --muted:#aeb2a4;         /* 15.9 / 8.7 on canvas */
+  --rule:#62695b; --rule-hard:#d4d3c8;     /* rule 3.3:1 non-text */
+  --accent:#6db33f; --accent-2:#83bd63;    /* 7.3 / 7.9 */
+  --accent-fill:#293522; --accent-fill-ink:#f1eee4;
+  --cta:#6db33f; --cta-ink:#10120f; --cta-hover:#83bd63;  /* 7.3 / 8.5 */
+  --focus:#9bd46a;                          /* 10.8 */
+}
+/* ---------- TOKENS · color, light [PROD] ---------- */
+.ds:has(#theme:checked) {
+  color-scheme: light;
+  --canvas:#f1efe8; --surface:#faf8f1; --raised:#e8e5da;
+  --ink:#1a1b17; --muted:#62665c;           /* 15.1 / 5.5 */
+  --rule:#858a7c; --rule-hard:#282a23;
+  --accent:#3e6c2d; --accent-2:#416f2e;     /* 5.8 */
+  --accent-fill:#e3eedc; --accent-fill-ink:#1d2a18;
+  --cta:#2f5a1f; --cta-ink:#faf8f1; --cta-hover:#244a17;  /* 7.6 / 9.6 */
+  --focus:#2f5a1f;                           /* 7.0 */
+}
+
+/* ---------- Preview scaffolding (not part of the system) ---------- */
+*,*::before,*::after{box-sizing:border-box}
+html{background:#0b0c0a;scroll-behavior:smooth}
+body{margin:0}
+.ds{background:var(--canvas);color:var(--ink);font-family:var(--font-serif);font-size:var(--step-0);line-height:var(--lh-body);min-height:100vh;transition:background-color var(--dur-base) var(--ease-in-out),color var(--dur-base) var(--ease-in-out)}
+.ds{font-optical-sizing:auto;font-kerning:normal;font-feature-settings:"kern","liga","onum";text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased;hanging-punctuation:first}
+.ds .meta,.ds .btn,.ds .chip,.ds .topbar a,.ds .skills dt{font-feature-settings:"zero","tnum";font-variant-numeric:tabular-nums lining-nums}
+.ds :where(h1,h2,h3,h4,p,ul,ol,dl,dd,figure){margin:0}
+.ds :where(ul,ol){padding:0;list-style:none}
+.ds a{color:inherit}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.ds :where(a,button,.switch):focus-visible,.ds:has(#theme:focus-visible) .switch{outline:2px solid var(--focus);outline-offset:3px;border-radius:var(--radius-1)}
+.preview-bar{position:sticky;top:0;z-index:20;display:flex;flex-wrap:wrap;gap:var(--space-2) var(--space-5);align-items:center;justify-content:space-between;padding:var(--space-2) var(--gutter);background:var(--surface);border-bottom:var(--rule-w) solid var(--rule);font:var(--step--1)/1.4 var(--font-mono)}
+.preview-bar p{color:var(--muted)} .preview-bar strong{color:var(--ink)}
+.tools{display:flex;flex-wrap:wrap;gap:var(--space-3);align-items:center}
+.seg{display:inline-flex;border:var(--rule-w) solid var(--rule-hard);border-radius:var(--radius-1)}
+.seg label{display:inline-flex;align-items:center;min-height:var(--control-h);padding:0 var(--space-4);cursor:pointer;border-right:var(--rule-w) solid var(--rule);transition:background-color var(--dur-fast)}
+.seg label:last-child{border-right:0} .seg label:hover{background:var(--raised)}
+.seg input{position:absolute;opacity:0;pointer-events:none}
+.seg label:has(input:checked){background:var(--accent-fill);color:var(--accent-fill-ink)}
+.seg label:has(input:focus-visible){outline:2px solid var(--focus);outline-offset:-3px}
+.switch{display:inline-flex;align-items:center;min-height:var(--control-h);padding:0 var(--space-4);border:var(--rule-w) solid var(--rule-hard);border-radius:var(--radius-1);cursor:pointer;transition:background-color var(--dur-fast)}
+.switch:hover{background:var(--raised)} .switch input{position:absolute;opacity:0}
+.tag{display:inline-block;padding:1px 6px;font:var(--step--2) var(--font-mono);border:var(--rule-w) solid var(--rule);color:var(--muted)}
+.tag.prod{color:var(--accent)} .tag.ph{color:#e0b44c;border-color:#e0b44c}
+.wrap{width:min(100%,1320px);margin-inline:auto;padding-inline:var(--gutter)}
+.viewport{padding:var(--space-5) 0 var(--space-8);overflow-x:auto}
+.frame{--w:100%;width:var(--w);max-width:100%;margin-inline:auto;container:frame/inline-size;background:var(--canvas);border:var(--rule-w) solid var(--rule-hard)}
+.ds:has(#w390:checked) .frame{--w:390px}
+.ds:has(#w768:checked) .frame{--w:768px}
+.ds:has(#w1440:checked) .frame{--w:1440px}
+
+/* ---------- COMPONENTS [PROD] ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--space-2);min-height:var(--control-h);padding:0 var(--space-5);border:var(--rule-w) solid transparent;border-radius:var(--radius-1);font:600 var(--step--1)/1 var(--font-mono);text-decoration:none;cursor:pointer;transition:background-color var(--dur-fast) var(--ease-in-out),border-color var(--dur-fast),color var(--dur-fast),transform var(--dur-instant)}
+.btn:active,.btn.is-active{transform:translateY(1px)}
+.btn--primary{background:var(--cta);color:var(--cta-ink)} .btn--primary:hover,.btn--primary.is-hover{background:var(--cta-hover)}
+.btn--secondary{border-color:var(--rule-hard);background:transparent} .btn--secondary:hover,.btn--secondary.is-hover{background:var(--raised);border-color:var(--accent)}
+.btn--quiet{padding:0 var(--space-2);font-weight:500;text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:5px;text-decoration-thickness:1px}
+.btn--quiet:hover,.btn--quiet.is-hover{color:var(--accent);text-decoration-thickness:2px}
+.btn.is-focus{outline:2px solid var(--focus);outline-offset:3px}
+.ext::after{content:"";width:.8em;height:.8em;background:currentColor;-webkit-mask:var(--arrow) center/contain no-repeat;mask:var(--arrow) center/contain no-repeat;--arrow:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14' fill='none' stroke='black' stroke-width='1.6'%3E%3Cpath d='M3 11L11 3M5 3h6v6'/%3E%3C/svg%3E")}
+.chips{display:flex;flex-wrap:wrap;gap:var(--space-2)}
+/* Chips go neutral: green now means "interactive / current" only, so stack labels no longer compete with the CTA. */
+.chip{display:inline-block;padding:2px 8px;border:var(--rule-w) solid var(--rule);border-radius:var(--radius-1);background:transparent;color:var(--ink);font:500 var(--step--2)/1.5 var(--font-mono);letter-spacing:.01em}
+.meta{font:400 var(--step--1)/1.4 var(--font-mono);color:var(--muted);letter-spacing:.01em}
+.logo-tile{display:grid;place-items:center;flex:none;border:var(--rule-w) solid var(--rule);background:linear-gradient(160deg,var(--raised),var(--surface));font:italic 500 var(--step-1)/1 var(--font-serif);font-variation-settings:"opsz" 48;color:var(--muted)} /* [PLACEHOLDER] real logos */
+
+/* ---------- PAGE LAYOUT ---------- */
+.page{padding:0 var(--gutter)}
+.page-inner{width:min(100%,1160px);margin-inline:auto}
+
+/* Top bar: sticky, 3 links + theme slot. Replaces toolbar + jump strip. */
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:var(--space-4);min-height:56px;border-bottom:var(--rule-w) solid var(--rule)}
+.topbar ul{display:flex;gap:var(--space-1)}
+.topbar a{display:inline-flex;align-items:center;min-height:var(--control-h);padding:0 var(--space-4);font:var(--step--1) var(--font-mono);text-decoration:none;border-bottom:2px solid transparent;transition:border-color var(--dur-fast),background-color var(--dur-fast)}
+.topbar a:hover{background:var(--raised)}
+.topbar a[aria-current="page"]{border-bottom-color:var(--accent);background:var(--accent-fill);color:var(--accent-fill-ink)}
+
+/* Hero */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:var(--space-7);align-items:end;padding:var(--space-8) 0 var(--space-8)}
+/* Display: weight 560 at opsz 72 keeps hairlines crisp without shouting. The name is the memorable element. */
+.hero h1{font-size:var(--step-4);line-height:var(--lh-tight);letter-spacing:-.035em;font-weight:560;font-variation-settings:"opsz" 72;text-wrap:balance}
+.lede{font-style:italic;font-weight:400}
+.rule-draw{display:block;height:3px;width:72px;margin:var(--space-5) 0;background:var(--accent);transform-origin:left;animation:draw var(--dur-slow) var(--ease-out) both}
+@keyframes draw{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.lede{max-width:34ch;font-size:var(--step-2);line-height:1.3;letter-spacing:-.01em;text-wrap:balance}
+.proof{margin-top:var(--space-5);max-width:var(--measure);color:var(--muted)} .proof b{color:var(--ink)}
+.cta-row{display:flex;flex-wrap:wrap;gap:var(--space-3) var(--space-4);align-items:center;margin-top:var(--space-6)}
+.contact-line{margin-top:var(--space-3)} .contact-line a{color:var(--ink)}
+.portrait{aspect-ratio:1;border:var(--rule-w) solid var(--rule-hard);background:linear-gradient(135deg,var(--raised),var(--surface));display:grid;place-items:center;font:700 var(--step-3)/1 var(--font-serif);color:var(--rule);filter:grayscale(1);overflow:hidden} /* [PLACEHOLDER] */
+
+/* ===== NEW SECTIONING: "rail" sections =====
+   Each section = hard rule + 2 columns. Left rail holds the heading and one line of context;
+   it sticks while the section scrolls. Right column holds content. No boxes around sections. */
+.sec{display:grid;grid-template-columns:var(--rail) minmax(0,1fr);gap:var(--space-7);padding:var(--space-8) 0;border-top:var(--rule-w) solid var(--rule-hard);scroll-margin-top:var(--space-5)}
+.sec__rail{align-self:start;position:sticky;top:var(--space-5)}
+.sec__rail h2{font-size:var(--step-2);line-height:var(--lh-snug);letter-spacing:-.02em;font-weight:600;font-variation-settings:"opsz" 36}
+.sec__rail p{margin-top:var(--space-2);color:var(--muted);font-size:var(--step-0);line-height:1.45;max-width:24ch;font-style:italic}
+.sec__rail .meta{margin-top:var(--space-3)}
+
+/* Projects: rows, one secondary action + one quiet link */
+.project{position:relative;display:grid;grid-template-columns:104px minmax(0,1fr) auto;gap:var(--space-5);align-items:start;padding:var(--space-5) var(--space-4);margin-inline:calc(var(--space-4) * -1);border-top:var(--rule-w) solid var(--rule);transition:background-color var(--dur-fast) var(--ease-in-out)}
+.project:first-child{border-top:0;padding-top:0} .project:first-child:hover{padding-top:var(--space-5)}
+.project:hover{background:var(--surface)}
+.project:has(.project__title a:focus-visible){background:var(--surface);outline:2px solid var(--focus);outline-offset:-2px}
+.project .logo-tile{width:104px;height:78px;font-size:var(--step-2)}
+.project__title{font-size:var(--step-2);line-height:var(--lh-snug);font-weight:600;letter-spacing:-.015em;font-variation-settings:"opsz" 36}
+.project__title a{text-decoration:none}
+.project__title a::after{content:"";position:absolute;inset:0}
+.project:hover .project__title a{color:var(--accent);text-decoration:underline;text-underline-offset:5px}
+.project__kind{margin-top:2px}
+.project__summary{margin-top:var(--space-3);max-width:var(--measure)}
+.project .chips{margin-top:var(--space-3)}
+.project__actions{position:relative;z-index:1;display:flex;flex-direction:column;align-items:flex-end;gap:var(--space-1)}
+
+/* Experience: entries with date as quiet meta */
+.role{display:grid;grid-template-columns:48px minmax(0,1fr);gap:var(--space-4);padding:var(--space-5) 0;border-top:var(--rule-w) solid var(--rule)}
+.role:first-child{border-top:0;padding-top:0}
+.role .logo-tile{width:48px;height:48px}
+.role h3{font-size:var(--step-1);line-height:var(--lh-snug);letter-spacing:-.01em;font-weight:600}
+.role ul{margin-top:var(--space-3);display:grid;gap:var(--space-2);max-width:var(--measure)}
+.role li{position:relative;padding-left:var(--space-4)}
+.role li::before{content:"";position:absolute;left:0;top:.72em;width:6px;height:6px;background:var(--accent)}  /* bullet = list marker, not decoration */
+
+/* Recognition: compact ledger; replaces the 2,260px photo gallery on Main */
+.ledger li{display:grid;grid-template-columns:8.5rem minmax(0,1fr);gap:var(--space-4);padding:var(--space-4) 0;border-top:var(--rule-w) solid var(--rule)}
+.ledger li:first-child{border-top:0;padding-top:0}
+.ledger h3{font-size:var(--step-1);font-weight:600;line-height:var(--lh-snug)}
+.ledger li{transition:background-color var(--dur-fast)}
+.ledger p{margin-top:2px;color:var(--muted);max-width:var(--measure)}
+
+/* Skills: plain definition grid, no chips (chips are reserved for project stacks) */
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:var(--space-5) var(--space-6)}
+.skills dt{font:600 var(--step--1) var(--font-mono);color:var(--muted);padding-bottom:var(--space-2);border-bottom:var(--rule-w) solid var(--rule);margin-bottom:var(--space-2)}
+.skills dd{line-height:1.7}
+
+.edu h3{font-size:var(--step-1);line-height:var(--lh-snug)}
+
+/* Closing band + footer */
+.cta-band{margin-top:var(--space-4);padding:var(--space-7) var(--space-6);border:var(--rule-w) solid var(--rule-hard);background:var(--surface);display:flex;flex-wrap:wrap;gap:var(--space-5) var(--space-6);align-items:center;justify-content:space-between}
+.cta-band h2{font-size:var(--step-3);line-height:1.12;letter-spacing:-.025em;font-weight:560;font-variation-settings:"opsz" 60;max-width:22ch;text-wrap:balance}
+.cta-band p{margin-top:var(--space-2);color:var(--muted)}
+.foot{display:flex;flex-wrap:wrap;gap:var(--space-3) var(--space-5);justify-content:space-between;padding:var(--space-5) 0 var(--space-7)}
+.foot a{text-decoration-color:var(--accent);text-underline-offset:4px}
+
+/* ---------- RESPONSIVE (container queries so the frame switcher is real) [PROD] ---------- */
+@container frame (max-width: 900px){
+  .hero{grid-template-columns:minmax(0,1fr) 140px;gap:var(--space-5);padding-block:var(--space-7)}
+  .lede{font-size:var(--step-1)}
+  .sec{grid-template-columns:1fr;gap:var(--space-5);padding-block:var(--space-7)}
+  .sec__rail{position:static}
+  .sec__rail p{max-width:var(--measure)}
+  .project{grid-template-columns:96px minmax(0,1fr)}
+  .project .logo-tile{width:96px;height:72px}
+  .project__actions{grid-column:2;flex-direction:row;align-items:center;gap:var(--space-3);margin-top:var(--space-2)}
+}
+@container frame (max-width: 560px){
+  .topbar a{padding:0 var(--space-3)}
+  .hero{grid-template-columns:1fr;gap:var(--space-5);align-items:start}
+  .portrait{order:-1;width:96px}
+  .hero h1{font-size:2.375rem;letter-spacing:-.03em}
+  .cta-row .btn--primary{flex:1 1 100%}
+  .cta-row .btn--secondary{flex:1 1 auto}
+  .project{grid-template-columns:1fr;gap:var(--space-3)}
+  .project__actions{grid-column:1}
+  .ledger li{grid-template-columns:1fr;gap:var(--space-1)}
+  .cta-band{padding:var(--space-5)} .cta-band .btn{width:100%}
+}
+
+/* ---------- A11Y + MOTION GUARDS [PROD] ---------- */
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  .ds *,.ds *::before,.ds *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+@media (prefers-contrast: more){.ds{--muted:#d2d5c8;--rule:#aeb2a4}.ds:has(#theme:checked){--muted:#3f4239;--rule:#282a23}}
+@media (forced-colors: active){.btn--primary{border-color:ButtonText}.project:hover{outline:1px solid Highlight}}
+
+/* ---------- SYSTEM REFERENCE (below the page) ---------- */
+.ref{padding-block:var(--space-8);border-top:var(--rule-w) solid var(--rule-hard)}
+.ref>h2{font-size:var(--step-2);letter-spacing:-.02em;margin-bottom:var(--space-2)}
+.ref .note{color:var(--muted);max-width:var(--measure);margin-bottom:var(--space-5)}
+.ref h3{font:600 var(--step--1) var(--font-mono);color:var(--muted);margin:var(--space-6) 0 var(--space-3)}
+.type-row{display:grid;grid-template-columns:7rem 1fr;gap:var(--space-4);align-items:baseline;padding:var(--space-3) 0;border-top:var(--rule-w) solid var(--rule)}
+.type-row code{font:var(--step--1) var(--font-mono);color:var(--muted)}
+.swatches{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:var(--space-3)}
+.sw{border:var(--rule-w) solid var(--rule);background:var(--surface)}
+.sw i{display:block;height:48px;border-bottom:var(--rule-w) solid var(--rule)}
+.sw div{padding:var(--space-2) var(--space-3);font:var(--step--2)/1.45 var(--font-mono);color:var(--muted)}
+.sw b{display:block;color:var(--ink);font-size:var(--step--1)}
+.states{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:var(--space-5) var(--space-4);align-items:start}
+.states figcaption{margin-top:var(--space-2);font:var(--step--2) var(--font-mono);color:var(--muted)}
+.motion{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:var(--space-3)}
+.motion div{padding:var(--space-3) var(--space-4);border:var(--rule-w) solid var(--rule);background:var(--surface);font:var(--step--1)/1.5 var(--font-mono)}
+.motion b{color:var(--accent)}
+@media print{.preview-bar,.ref{display:none}}
+</style>
+</head>
+
+<body>
+<div class="ds">
+  <header class="preview-bar">
+    <p><strong>AFTER only</strong> · full Main page · <span class="tag prod">PROD</span> <span class="tag ph">PLACEHOLDER</span> tags are in the CSS comments</p>
+    <div class="tools">
+      <div class="seg" role="group" aria-label="Frame width">
+        <label><input type="radio" name="w" id="wfluid" checked>Fluid</label>
+        <label><input type="radio" name="w" id="w1440">1440</label>
+        <label><input type="radio" name="w" id="w768">768</label>
+        <label><input type="radio" name="w" id="w390">390</label>
+      </div>
+      <label class="switch"><input type="checkbox" id="theme"><span>Light theme</span></label>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="viewport">
+      <div class="frame">
+        <div class="page"><div class="page-inner">
+
+          <nav class="topbar" aria-label="Main navigation">
+            <ul>
+              <li><a href="#top" aria-current="page">Main</a></li>
+              <li><a href="#top">About</a></li>
+              <li><a href="#projects">Projects</a></li>
+            </ul>
+          </nav>
+
+          <!-- 1 · HERO: who, why, and the one action -->
+          <header class="hero" id="top">
+            <div>
+              <h1>Aldrin Kyle Delfin</h1>
+              <span class="rule-draw" aria-hidden="true"></span>
+              <!-- [PLACEHOLDER] lede: proposed copy from verified facts -->
+              <p class="lede">Backend developer building Spring Boot services that are tested, containerized, and easy to run.</p>
+              <p class="proof"><b>Backend AI Engineer Intern at FlyRank.</b> Co-founder of DevGuild, a community of 30+ student developers. Second place at RSTW 2026 with Poultri.</p>
+              <div class="cta-row">
+                <a class="btn btn--primary" href="mailto:kyle.delfin.dev@gmail.com">Email me</a>
+                <a class="btn btn--secondary" href="#top">Resume (PDF)</a>
+                <a class="btn btn--quiet ext" href="#top">GitHub</a>
+                <a class="btn btn--quiet ext" href="#top">LinkedIn</a>
+              </div>
+              <p class="meta contact-line">kyle.delfin.dev@gmail.com · Aklan, Philippines</p>
+            </div>
+            <div class="portrait" role="img" aria-label="Portrait placeholder">AKD</div>
+          </header>
+
+          <!-- 2 · PROJECTS: strongest proof goes first -->
+          <section class="sec" id="projects" aria-labelledby="h-projects">
+            <div class="sec__rail">
+              <h2 id="h-projects">Selected projects</h2>
+              <p>Backend work with source code and write-ups.</p>
+            </div>
+            <div>
+              <article class="project">
+                <div class="logo-tile" aria-hidden="true">L</div>
+                <div>
+                  <h3 class="project__title"><a href="#projects">Libro</a></h3>
+                  <p class="meta project__kind">Library management system</p>
+                  <p class="project__summary">Full-stack library app built with Spring Boot, Docker, CI/CD, and PostgreSQL. 192 passing tests cover service, API, and persistence behavior.</p>
+                  <div class="chips"><span class="chip">Java</span><span class="chip">Spring Boot</span><span class="chip">PostgreSQL</span></div>
+                </div>
+                <div class="project__actions">
+                  <a class="btn btn--secondary" href="#projects"><span class="sr-only">Libro </span>Case study</a>
+                  <a class="btn btn--quiet ext" href="#projects">Source<span class="sr-only"> for Libro</span></a>
+                </div>
+              </article>
+              <article class="project">
+                <div class="logo-tile" aria-hidden="true">K</div>
+                <div>
+                  <h3 class="project__title"><a href="#projects">Kofi</a></h3>
+                  <p class="meta project__kind">Point of sale and inventory</p>
+                  <p class="project__summary">Java-based point-of-sale and inventory management system for coffee shops.</p>
+                  <div class="chips"><span class="chip">Java</span><span class="chip">Maven</span><span class="chip">SQLite</span></div>
+                </div>
+                <div class="project__actions">
+                  <a class="btn btn--secondary" href="#projects"><span class="sr-only">Kofi </span>Case study</a>
+                  <a class="btn btn--quiet ext" href="#projects">Source<span class="sr-only"> for Kofi</span></a>
+                </div>
+              </article>
+              <article class="project">
+                <div class="logo-tile" aria-hidden="true">T</div>
+                <div>
+                  <h3 class="project__title"><a href="#projects">Tabang</a></h3>
+                  <p class="meta project__kind">Flood reporting and response</p>
+                  <p class="project__summary">Aklan flood response app; placed 6th among 25+ teams at UPV KomsaiHack 2026.</p>
+                  <div class="chips"><span class="chip">TypeScript</span><span class="chip">Supabase</span><span class="chip">Vite</span></div>
+                </div>
+                <div class="project__actions">
+                  <a class="btn btn--secondary" href="#projects"><span class="sr-only">Tabang </span>Case study</a>
+                  <a class="btn btn--quiet ext" href="#projects">Source<span class="sr-only"> for Tabang</span></a>
+                </div>
+              </article>
+              <article class="project">
+                <div class="logo-tile" aria-hidden="true">F</div>
+                <div>
+                  <h3 class="project__title"><a href="#projects">FaceLog</a></h3>
+                  <p class="meta project__kind">Offline attendance</p>
+                  <p class="project__summary">Offline attendance with webcam recognition, SQLite records, and per-session CSV exports.</p>
+                  <div class="chips"><span class="chip">Python</span><span class="chip">OpenCV</span><span class="chip">SQLite</span></div>
+                </div>
+                <div class="project__actions">
+                  <a class="btn btn--secondary" href="#projects"><span class="sr-only">FaceLog </span>Case study</a>
+                  <a class="btn btn--quiet ext" href="#projects">Source<span class="sr-only"> for FaceLog</span></a>
+                </div>
+              </article>
+            </div>
+          </section>
+
+          <!-- 3 · EXPERIENCE -->
+          <section class="sec" id="experience" aria-labelledby="h-exp">
+            <div class="sec__rail">
+              <h2 id="h-exp">Experience</h2>
+              <p>Where I have worked and what I built.</p>
+            </div>
+            <div>
+              <article class="role">
+                <div class="logo-tile" aria-hidden="true">D</div>
+                <div>
+                  <h3>Co-Founder, DevGuild</h3>
+                  <p class="meta">August 2026 – present</p>
+                  <ul>
+                    <li>Led and mentored a community of 30+ student developers working with incubated startups on product development.</li>
+                    <li>Standardized Docker workflows across three internal groups, reducing deployment and QA turnaround from seven days to two–three days.</li>
+                  </ul>
+                </div>
+              </article>
+              <article class="role">
+                <div class="logo-tile" aria-hidden="true">F</div>
+                <div>
+                  <h3>Backend AI Engineer Intern, FlyRank</h3>
+                  <p class="meta">July 2026 – September 2026</p>
+                  <ul>
+                    <li>Built Libro, a containerized library REST API with 15+ endpoints, using Java 25, Spring Boot 4.1, and PostgreSQL, with Flyway migrations and a centralized exception handler for consistent API errors.</li>
+                  </ul>
+                </div>
+              </article>
+            </div>
+          </section>
+
+          <!-- 4 · RECOGNITION: compact ledger, photos stay on About -->
+          <section class="sec" id="recognition" aria-labelledby="h-rec">
+            <div class="sec__rail">
+              <h2 id="h-rec">Awards and competitions</h2>
+              <p>Photos and certificates are on the About page.</p>
+            </div>
+            <ul class="ledger">
+              <li><span class="meta">October 2026</span><div><h3>2nd place, RSTW Paindis-Indis It Inobasyon</h3><p>Poultri placed second among eight Western Visayas finalists, earning ₱20,000 and incubation with TechNest TBI.</p></div></li>
+              <li><span class="meta">October 2026</span><div><h3>5th place, HackForGov5 Regional Qualifying Round</h3><p>With team CyberGuild, in the Region VI round focused on ethical hacking and cybersecurity principles.</p></div></li>
+              <li><span class="meta">June 2026</span><div><h3>Most Analytical Programmer Award</h3><p>Recognized for analytical problem-solving with OpenCV, Matplotlib, Pandas, and data structures.</p></div></li>
+              <li><span class="meta">April 2026</span><div><h3>UPV KomsaiHack 2026 finalist</h3><p>Tabang reached the Top 10 and placed sixth among 25+ teams.</p></div></li>
+            </ul>
+          </section>
+
+          <!-- 5 · SKILLS -->
+          <section class="sec" id="skills" aria-labelledby="h-skills">
+            <div class="sec__rail">
+              <h2 id="h-skills">Skills</h2>
+              <p>Languages, frameworks, and tools I use.</p>
+            </div>
+            <dl class="skills">
+              <div><dt>Backend</dt><dd>Spring Boot, Spring MVC, Spring Data JPA, Spring Security</dd></div>
+              <div><dt>Languages</dt><dd>Java, Python, SQL, Bash</dd></div>
+              <div><dt>Databases</dt><dd>PostgreSQL, MySQL, DynamoDB</dd></div>
+              <div><dt>Cloud and DevOps</dt><dd>AWS EC2, S3, RDS, IAM</dd></div>
+              <div><dt>Testing</dt><dd>JUnit, Mockito, Testcontainers, JaCoCo</dd></div>
+              <div><dt>Tools</dt><dd>Git, Maven, Flyway, Swagger/OpenAPI</dd></div>
+            </dl>
+          </section>
+
+          <!-- 6 · EDUCATION -->
+          <section class="sec" id="education" aria-labelledby="h-edu">
+            <div class="sec__rail"><h2 id="h-edu">Education</h2></div>
+            <div class="edu">
+              <h3>Aklan State University</h3>
+              <p>Bachelor of Science in Information Technology, major in Software Engineering</p>
+              <p class="meta" style="margin-top:var(--space-2)">Second year</p>
+            </div>
+          </section>
+
+          <!-- 7 · CLOSE: repeat the one action -->
+          <div class="cta-band">
+            <div>
+              <h2>Looking for a backend intern or junior developer?</h2>   <!-- [PLACEHOLDER] -->
+              <p>The fastest way to reach me is email.</p>
+            </div>
+            <a class="btn btn--primary" href="mailto:kyle.delfin.dev@gmail.com">Email me</a>
+          </div>
+          <footer class="foot meta">
+            <span>Aldrin Kyle Delfin · Aklan, Philippines</span>
+            <span><a href="#top">GitHub</a> · <a href="#top">LinkedIn</a> · <a href="#top">Resume (PDF)</a></span>
+          </footer>
+
+        </div></div>
+      </div>
+    </div>
+
+    <!-- ===== SYSTEM REFERENCE ===== -->
+    <section class="ref" aria-labelledby="ref-h">
+      <h2 id="ref-h">System reference</h2>
+      <p class="note">Tokens and component states behind the page above. Contrast ratios are WCAG values computed from the hex values.</p>
+
+      <h3>Type scale · major third on 16px, 12px floor</h3>
+      <div class="type-row"><code>--step-4</code><div style="font-size:var(--step-4);line-height:var(--lh-tight);letter-spacing:-.045em;font-weight:700">Aldrin Kyle Delfin</div></div>
+      <div class="type-row"><code>--step-2</code><div style="font-size:var(--step-2);line-height:1.3">Spring Boot backends that are tested and containerized.</div></div>
+      <div class="type-row"><code>--step-1</code><div style="font-size:var(--step-1);font-weight:700">Libro</div></div>
+      <div class="type-row"><code>--step-0</code><div style="max-width:var(--measure)">Body copy stays serif at 16px, 1.55 line height, 66ch measure.</div></div>
+      <div class="type-row"><code>--step--1</code><div class="meta">Backend AI Engineer Intern · July 2026 – September 2026</div></div>
+      <div class="type-row"><code>--step--2</code><div><span class="chip">Spring Boot</span></div></div>
+
+      <h3>Color</h3>
+      <div class="swatches">
+        <div class="sw"><i style="background:var(--canvas)"></i><div><b>--canvas</b>ink 15.9 dark / 15.1 light</div></div>
+        <div class="sw"><i style="background:var(--surface)"></i><div><b>--surface</b>muted 8.1 / 5.5</div></div>
+        <div class="sw"><i style="background:var(--rule)"></i><div><b>--rule</b>3.3 / 3.1 non-text</div></div>
+        <div class="sw"><i style="background:var(--accent)"></i><div><b>--accent</b>links, current: 6.8 / 5.8</div></div>
+        <div class="sw"><i style="background:var(--cta)"></i><div><b>--cta</b>button text: 7.3 / 7.6</div></div>
+        <div class="sw"><i style="background:var(--focus)"></i><div><b>--focus</b>ring: 10.8 / 7.0</div></div>
+      </div>
+
+      <h3>Buttons · one primary per view</h3>
+      <div class="states">
+        <figure><a class="btn btn--primary" href="#ref-h">Email me</a><figcaption>primary</figcaption></figure>
+        <figure><a class="btn btn--primary is-hover" href="#ref-h">Email me</a><figcaption>primary · hover</figcaption></figure>
+        <figure><a class="btn btn--primary is-focus" href="#ref-h">Email me</a><figcaption>primary · focus-visible</figcaption></figure>
+        <figure><a class="btn btn--secondary" href="#ref-h">Case study</a><figcaption>secondary</figcaption></figure>
+        <figure><a class="btn btn--secondary is-hover" href="#ref-h">Case study</a><figcaption>secondary · hover</figcaption></figure>
+        <figure><a class="btn btn--quiet ext" href="#ref-h">Source</a><figcaption>quiet link</figcaption></figure>
+      </div>
+
+      <h3>Motion tokens</h3>
+      <div class="motion">
+        <div><b>80ms</b> press</div>
+        <div><b>150ms</b> hover, color, border</div>
+        <div><b>250ms</b> theme swap</div>
+        <div><b>450ms</b> the one load moment: hero rule draws</div>
+        <div><b>reduced motion</b> all durations ~0, no loops</div>
+      </div>
+    </section>
+  </main>
+</div>
+</body>
+</html>

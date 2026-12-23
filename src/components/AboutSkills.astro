@@ -15,7 +15,7 @@ const evidenceFor = (item: string): Evidence[] => {
   const mention = new RegExp('\\b' + escapeRegExp(name.replace(/s$/, '')) + 's?\\b', 'i');
   return [
     ...projects
-      .filter((project) => project.data.stack.some((tech) => bare(tech) === name) || mention.test([project.body, project.data.description, ...project.data.highlights].join(' ')))
+      .filter((project) => project.data.stack.some((tech) => bare(tech) === name) || mention.test([project.body, project.data.description].join(' ')))
       .map((project) => ({ label: project.data.title, detail: project.data.projectCategory, href: `${base}projects/${contentId(project).split('/').at(-1)}/` })),
     ...experiences
       .filter((experience) => mention.test(experience.body ?? ''))

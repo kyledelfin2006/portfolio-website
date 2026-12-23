@@ -6,4 +6,4 @@ issuerOrOrganizer: DataCamp x Data Engineering Pilipinas
 tag: Scholarship
 ---
 
-- Scholarship supporting continued learning in data and engineering.
+- Continued learning in data and engineering.

@@ -9,10 +9,12 @@ const { heading, ariaLabel, id, description, pageTitle } = Astro.props;
 const projects = await getEntries('project');
 const { data: site } = await getRequiredEntry('site', 'site');
 const base = import.meta.env.BASE_URL;
+// Smaller cards share a row in threes, or in twos when three would leave a gap.
+const smallSpan = projects.filter(({ data }) => !data.featured).length % 3 ? 3 : 2;
 ---
 <section id={id} aria-label={ariaLabel}>
   <SectionHeading title={heading} description={description} pageTitle={pageTitle} />
-  <div class="entries project-grid">
+  <div class="entries project-grid" style={`--small-span: ${smallSpan}`}>
     {projects.map((project) => {
       const { data } = project;
       const href = `${base}projects/${contentId(project).split('/').at(-1)}/`;

@@ -127,10 +127,6 @@ h1.folder-name { font-size: clamp(60px, 13vw, 164px); font-stretch: 66%; font-we
 @media (max-width: 719px) {
   .folder-tabs a { padding: 0 var(--space-5); font-size: 18px; }
   .folder-sheets a { padding-inline: 2px; font-size: 14px; }
-  /* Two rows of three: the back row stands behind the front one. */
-  .folder-top .folder-sheets { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .folder-sheets li:nth-child(n) a { min-height: 60px; font-size: 16px; }
-  .folder-sheets li:nth-child(3n + 1) { margin-left: 0; }
   .folder-front:not(.is-closed) { grid-template-columns: minmax(0, 1fr); }
   .folder-copy { gap: 20px; padding: 20px var(--space-4); }
   h1.folder-name { font-size: clamp(56px, 20.5vw, 130px); }
@@ -412,7 +408,7 @@ body:has(.cert-dialog[open]) { overflow: hidden; }
   .project-card.is-featured .project-title { flex-direction: column; align-items: flex-start; }
   .project-card.is-featured h3 { font-size: 60px; }
   .project-card.is-featured .project-logo { width: 64px; height: 64px; }
-  .project-card:not(.is-featured) { grid-row: span 2; grid-template-columns: minmax(0, 1fr); grid-template-rows: subgrid; grid-column: span 2; align-items: stretch; margin-bottom: 0; }
+  .project-card:not(.is-featured) { grid-row: span 2; grid-template-columns: minmax(0, 1fr); grid-template-rows: subgrid; grid-column: span var(--small-span); align-items: stretch; margin-bottom: 0; }
 }
 
 /* About opens with a statement, then a calendar of the year. */

@@ -24,7 +24,7 @@ The project site’s target URL is `https://kyledelfin2006.github.io/portfolio-w
 ## Acceptance checks
 
 - The Actions validation and deploy jobs complete successfully for `main`.
-- The project site homepage, About, Projects, Libro, Tabang, FaceLog, images, certificates, and `/portfolio-website/resume.pdf` return successfully.
+- The project site homepage, About, Projects, Libro, Tabang, images, certificates, and `/portfolio-website/resume.pdf` return successfully.
 - Navigation, styles, scripts, and images use the `/portfolio-website/` prefix; direct refreshes on nested routes work.
 - Confirm dark/light themes and 320px layout on the deployed project URL.
 - Leave `references/CURRENT_RESUME.pdf` and `public/resume.pdf` unchanged as part of this deployment recovery.

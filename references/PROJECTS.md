@@ -133,30 +133,6 @@ Tabang is a flood reporting and response application for Aklan. It coordinates i
 
 Tabang was originally built for UPV KomsaiHack 2026. It secured a Top 10 spot among teams from across Western Visayas and placed sixth among more than 25 teams.
 
-## FaceLog
-
-| Field | Value |
-| --- | --- |
-| Category | Offline attendance desktop application |
-| Repository | <https://github.com/DevGuild-ASU/FaceLog> |
-| Technologies | Python, SQLite, webcam input, CSV |
-
-### Summary
-
-FaceLog is a local, offline desktop application for face-based attendance. It registers people from a webcam feed, recognizes them during an attendance session, and records each recognized person once per session.
-
-### Capabilities
-
-- Register a person from a webcam feed
-- Start and manage an attendance session locally
-- Prevent duplicate attendance records within a session
-- Persist attendance records in SQLite
-- Write one CSV export for each session
-
-### Architecture and data
-
-FaceLog is intentionally a small modular monolith. It runs as one Python desktop process and introduces internal modules only where they improve clarity and maintenance. It does not require a separately deployed service or network connection for its core workflow.
-
 ## Adding a project
 
 Copy this structure and replace every placeholder. Omit fields that are not known rather than guessing.

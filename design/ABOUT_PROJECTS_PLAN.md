@@ -11,7 +11,7 @@ Branch: `redesign-about-projects`
 
 ## The idea
 
-Each project handles work that usually lives on a paper form. So each one is shown with its form: a delivery ledger, a borrowing card, a receipt, an incident slip, an attendance sheet. The rows on the form are the project's real workflow, from the same Markdown as the case study. No invented records, names, or numbers.
+Each project handles work that usually lives on a paper form. So each one is shown with its form: a delivery ledger, a borrowing card, a receipt, an incident slip. The rows on the form are the project's real workflow, from the same Markdown as the case study. No invented records, names, or numbers.
 
 The forms carry the only new colors: the stock of multi-part carbon forms. Everything around them stays quiet.
 
@@ -21,7 +21,6 @@ The forms carry the only new colors: the stock of multi-part carbon forms. Every
 | Card (Libro) | `#ecd6a0` | `#8a2f23` |
 | Receipt (Kofi) | `#f4f2ea` | `#33332f` |
 | Slip (Tabang) | `#f1c0ae` | `#8e2a12` |
-| Sheet (FaceLog) | `#c8dae5` | `#1f4c69` |
 
 ## Type
 
@@ -42,10 +41,10 @@ Practical software for real workflows.            (page heading)
                      +-----------+
 (Libro mirrors this: text left, screen right)
 
-+-----------+  +-----------+  +-----------+
-|  receipt  |  | incident  |  | attendance|     trays share a base line
-+-----------+  +-----------+  +-----------+
-Kofi           Tabang         FaceLog
++-----------+  +-----------+
+|  receipt  |  | incident  |     trays share a base line
++-----------+  +-----------+
+Kofi           Tabang
 ```
 
 On phones: screen, form, then text, one project at a time. Text comes first in the markup, so screen readers meet the project name before its form.

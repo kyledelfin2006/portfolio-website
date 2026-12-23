@@ -25,7 +25,7 @@ Each project is shown as a paper form. The header is the folder those forms live
 It is flat color and simple shapes: no paper texture, no fake shadows, no tilting.
 
 ```
-[Main][About][Projects]              [Ausan][Libro][Kofi][Tabang][FaceLog]
+[Main][About][Projects]                       [Ausan][Libro][Kofi][Tabang]
 +------------------------------------------------------------------------+
 | Aldrin Kyle                                 |                  [theme]  |
 | Delfin                                      |                           |

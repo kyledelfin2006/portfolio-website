@@ -1,11 +1,31 @@
 ---
 import SectionHeading from './SectionHeading.astro';
+import SourceLogo from './SourceLogo.astro';
 import { getEntries } from '../content/load';
-interface Props { heading: string; ariaLabel: string; id?: string; description?: string; }
-const { heading, ariaLabel, id, description } = Astro.props;
-const skills = await getEntries('skill');
+import { getEvidence } from '../content/evidence';
+interface Props { heading: string; ariaLabel: string; id?: string; description?: string; core?: string[]; usedInLabel?: string; moreLabel?: string; }
+const { heading, ariaLabel, id, description, core = [], usedInLabel = '', moreLabel } = Astro.props;
+const base = import.meta.env.BASE_URL;
+const { usedIn } = await getEvidence();
+const groups = (await getEntries('skill')).map(({ data, body }) => ({
+  title: data.title,
+  items: [...(body ?? '').matchAll(/^-\s+(.+?)\s*$/gm)].map((match) => match[1]),
+}));
+// Every core skill must also be in a skill file, so the two lists cannot drift apart.
+const missing = core.filter((skill) => !groups.some(({ items }) => items.includes(skill)));
+if (missing.length) throw new Error(`Core skills missing from src/content/text/skills/: ${missing.join(', ')}.`);
+const rest = groups.map(({ title, items }) => ({ title, items: items.filter((item) => !core.includes(item)) })).filter(({ items }) => items.length);
 ---
 <section id={id} aria-label={ariaLabel}>
   <SectionHeading title={heading} description={description} />
-  <dl class="skills">{await Promise.all(skills.map(async ({ data, render }) => { const { Content } = await render(); return <div><dt>{data.title}:</dt> <dd><Content /></dd></div>; }))}</dl>
+  {core.length > 0 && <ul class="core-skills">
+    {core.map((skill) => <li>
+      <h3>{skill}</h3>
+      <ul class="core-sources no-print" aria-label={usedInLabel || undefined}>
+        {usedIn(skill).map(({ shortLabel, href, logo }) => <li><a href={href}><SourceLogo label={shortLabel} logo={logo} />{shortLabel}</a></li>)}
+      </ul>
+    </li>)}
+  </ul>}
+  <dl class="skill-lines">{rest.map(({ title, items }) => <div><dt>{title}</dt><dd>{items.join(', ')}</dd></div>)}</dl>
+  {moreLabel && <p class="skills-more no-print"><a href={`${base}about/#technical-skills`}>{moreLabel}</a></p>}
 </section>

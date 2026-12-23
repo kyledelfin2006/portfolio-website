@@ -4,7 +4,7 @@ title: Libro
 description: "A full-stack library system: catalog, loans, fines, and staff tools."
 homeSummary: "A full-stack library system: catalog, loans, fines, and staff tools."
 projectCategory: Library management
-stack: [Java, Spring Boot, React, TypeScript, PostgreSQL 18, Docker, Maven, Flyway, JUnit, JaCoCo, Docker Compose, Spring MVC, Spring Data JPA, Spring Security, Hibernate, SQL, Git, Mockito, Testcontainers, Postman, OpenAPI, Swagger, GitHub Actions, CI/CD]
+stack: [Java, Spring Boot, React, TypeScript, PostgreSQL 18, Docker, REST APIs, Maven, Flyway, JUnit, JaCoCo, Docker Compose, Spring MVC, Spring Data JPA, Spring Security, Hibernate, SQL, Git, Mockito, Testcontainers, Postman, OpenAPI, Swagger, GitHub Actions, CI/CD]
 repository: https://github.com/kyledelfin2006/libro-library-system
 logo:
   path: images/libro-logo.jpeg

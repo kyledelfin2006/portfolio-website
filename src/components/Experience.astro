@@ -1,34 +1,46 @@
 ---
 import SectionHeading from './SectionHeading.astro';
 import Facts from './Facts.astro';
-import { getEntries } from '../content/load';
+import { contentId, getEntries } from '../content/load';
 interface Props { heading: string; ariaLabel: string; id?: string; description?: string; }
 const { heading, ariaLabel, id, description } = Astro.props;
-const entries = await getEntries('experience');
+const base = import.meta.env.BASE_URL;
+const [entries, projects] = await Promise.all([getEntries('experience'), getEntries('project')]);
+const projectFor = (slug: string) => {
+  const project = projects.find((candidate) => contentId(candidate) === `projects/${slug}`);
+  if (!project) throw new Error(`Experience refers to an unknown project "${slug}".`);
+  return { title: project.data.title, category: project.data.projectCategory, screen: project.data.screens?.[0], href: `${base}projects/${slug}/` };
+};
 ---
 <section id={id} class="experience" aria-label={ariaLabel}>
   <SectionHeading title={heading} description={description} />
-  <div class="entries experience-grid">
+  <div class="entries roles">
     {await Promise.all(entries.map(async ({ data, render }) => {
       const { Content } = await render();
-      return <article>
-        <div class="split-row">
-          <div>
-            <h3>{data.title}</h3>
-            {data.date && <p class="entry-subtitle">{data.date}</p>}
-          </div>
-          <div class="experience-organization">
-            {data.logo && <span class="experience-logo"><img src={data.logo.path} alt={data.logo.alt} width={data.logo.width} height={data.logo.height} loading="lazy" decoding="async" /></span>}
-            <span class="meta">{data.organization}</span>
-          </div>
+      const project = data.project && projectFor(data.project);
+      const { turnaround } = data;
+      return <article class="role">
+        <div class="role-org">
+          {data.logo && <span class="role-logo"><img src={`${base}${data.logo.path.replace(/^\//, '')}`} alt="" width={data.logo.width} height={data.logo.height} loading="lazy" decoding="async" /></span>}
+          <div><p class="role-name">{data.organization}</p>{data.date && <p class="role-date">{data.date}</p>}</div>
         </div>
-        {data.facts && <Facts facts={data.facts} />}
-        <Content />
+        <div class="role-body">
+          <h3>{data.title}</h3>
+          <Content />
+          {data.facts && <Facts facts={data.facts} />}
+        </div>
+        {turnaround && <figure class="role-proof turnaround">
+          <figcaption>{turnaround.label}</figcaption>
+          <dl>
+            <div><dt>{turnaround.before.label}</dt><dd><span class="bar" style="--from:100%;--to:100%" aria-hidden="true"></span><span>{turnaround.before.days} {turnaround.unit}</span></dd></div>
+            <div class="is-after"><dt>{turnaround.after.label}</dt><dd><span class="bar" style={`--from:${turnaround.after.minDays / turnaround.before.days * 100}%;--to:${turnaround.after.maxDays / turnaround.before.days * 100}%`} aria-hidden="true"></span><span>{turnaround.after.minDays}–{turnaround.after.maxDays} {turnaround.unit}</span></dd></div>
+          </dl>
+        </figure>}
+        {project && <a class="role-proof role-project no-print" href={project.href}>
+          {project.screen && <img src={`${base}${project.screen.path}`} alt="" width={project.screen.width} height={project.screen.height} loading="lazy" decoding="async" />}
+          <span class="role-project-label"><strong>{project.title}</strong> <span>{project.category}</span></span>
+        </a>}
       </article>;
     }))}
   </div>
 </section>
-
-<style>
-  .experience .split-row { align-items: flex-start; }
-</style>

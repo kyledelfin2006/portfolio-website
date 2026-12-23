@@ -8,6 +8,7 @@ This document is the canonical source of truth for Kyle’s projects. Portfolio 
 | --- | --- |
 | Category | Stock, delivery, and finance management |
 | Repository | <https://github.com/kyledelfin2006/ausan-poultry-system> |
+| Used by | Ausan Agri Trading, <https://www.facebook.com/ausanfarm> |
 | Client context | Ausan Agri Trading, a trading and ready-to-lay delivery business with Aklan and Antique branches |
 | Technologies | Java 25, Spring Boot 4.2, React 19, TypeScript, Vite, Tailwind CSS, TanStack Query, PostgreSQL 17, Flyway, Spring Security (JWT), Spring Data JPA, Docker, Docker Compose, JUnit 5, Testcontainers, ArchUnit, JaCoCo, OpenAPI, GitHub Actions |
 | Status | All screens built; no public instance is deployed |

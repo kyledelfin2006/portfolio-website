@@ -27,6 +27,7 @@ const smallSpan = projects.filter(({ data }) => !data.featured).length % 3 ? 3 :
           </div>
           <p class="project-category">{data.projectCategory}</p>
           <p class="project-description" set:html={withStats(data.homeSummary)} />
+          {data.client && <p class="project-client">{site.projectLinks.usedBy} <a href={data.client.url} target="_blank" rel="noopener noreferrer">{data.client.name} ↗</a></p>}
           {data.featured && data.facts && <Facts facts={data.facts.slice(0, 2)} />}
           <p class="project-stack-line">{data.stack.slice(0, data.featured ? 5 : 3).join(', ')}</p>
           <div class="project-links no-print">

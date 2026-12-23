@@ -8,7 +8,7 @@ projectCategory: Emergency & public hotlines
 stack: [TypeScript, React, GitHub Actions]
 website: https://hotlines.betteraklan.org/
 logo: { path: images/betteraklan-logo.webp, alt: BetterAklan logo, width: 512, height: 512 }
-record: { form: directory, title: Hotline directory }
+record: { form: directory, color: yellow, title: Hotline directory }
 order: 2
 featured: true
 facts:

@@ -1,0 +1,62 @@
+---
+// Libro's checkout rule as a small demo: two borrowers reach for one copy and only one gets it.
+interface Props { copy: { title: string; a: string; b: string; copy: string; free: string; loaned: string; idle: string; result: string; borrow: string; giveBack: string; link: string }; href: string; }
+const { copy, href } = Astro.props;
+---
+<section class="borrow-demo no-print" data-color="green" data-state="idle" aria-labelledby="borrow-demo-title"
+  data-a={copy.a} data-b={copy.b} data-free={copy.free} data-loaned={copy.loaned} data-idle={copy.idle}
+  data-result={copy.result} data-borrow={copy.borrow} data-give-back={copy.giveBack}>
+  <h2 id="borrow-demo-title">{copy.title}</h2>
+  <div class="borrow-lanes" aria-hidden="true">
+    <span>{copy.a}</span><span class="borrow-lane" data-lane="a"><i></i></span>
+    <span>{copy.b}</span><span class="borrow-lane" data-lane="b"><i></i></span>
+    <span class="borrow-copy"><strong>{copy.copy}</strong><span data-copy-state>{copy.free}</span></span>
+  </div>
+  <p data-status>{copy.idle}</p>
+  <div class="borrow-actions">
+    <button type="button" hidden>{copy.borrow}</button>
+    <a href={href}>{copy.link}</a>
+  </div>
+</section>
+
+<script>
+  const demo = document.querySelector<HTMLElement>('.borrow-demo');
+  const button = demo?.querySelector('button');
+  const status = demo?.querySelector<HTMLElement>('[data-status]');
+  const copyState = demo?.querySelector<HTMLElement>('[data-copy-state]');
+  if (demo && button && status && copyState) {
+    const text = demo.dataset as Record<string, string>;
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+    const settle = () => {
+      const [winner, loser] = Math.random() < 0.5 ? ['a', 'b'] : ['b', 'a'];
+      text.winner = winner;
+      text.state = 'settled';
+      copyState.textContent = text.loaned;
+      status.textContent = text.result.replace('{winner}', text[winner]).replace('{loser}', text[loser]);
+      button.textContent = text.giveBack;
+    };
+    const borrow = () => {
+      if (reduced.matches) return settle();
+      text.state = 'racing';
+      window.setTimeout(settle, 520);
+    };
+    const giveBack = () => {
+      text.state = 'idle';
+      delete text.winner;
+      copyState.textContent = text.free;
+      status.textContent = text.idle;
+      button.textContent = text.borrow;
+    };
+
+    button.hidden = false;
+    button.addEventListener('click', () => {
+      // Results are announced only after someone presses the button, never for the opening run.
+      status.setAttribute('aria-live', 'polite');
+      if (text.state === 'idle') borrow();
+      else if (text.state === 'settled') giveBack();
+    });
+    // Play once on arrival, after the header sheets have filed in.
+    if (!reduced.matches && demo.offsetParent) window.setTimeout(() => { if (text.state === 'idle' && !status.hasAttribute('aria-live')) borrow(); }, 900);
+  }
+</script>

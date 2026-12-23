@@ -41,7 +41,7 @@ const items = [...roleItems, ...honorItems].sort((a, b) => a.start - b.start);
     <ol class="timeline-items">
       {items.map((item) => item.kind === 'role'
         ? <li class:list={['timeline-role', { 'is-open': item.open, 'is-short': item.end - item.start < 3 }]} style={`grid-area: ${item.row} / ${item.start} / auto / ${item.end}`}>
-            <a href={`${base}#experience`}><strong>{item.data.organization}</strong> <span>{item.data.title}</span></a>
+            <a href={`${base}#experience`}><strong title={item.data.organizationFullName}>{item.data.organization}</strong> <span>{item.data.title}</span></a>
             <p class="timeline-date">{item.data.date}</p>
           </li>
         : <li class="timeline-honor" style={`grid-column: ${item.start} / ${item.end}; grid-row: ${item.row}`}>

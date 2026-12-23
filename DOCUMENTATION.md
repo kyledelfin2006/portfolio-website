@@ -34,6 +34,8 @@ Theme changes use a temporary `theme-transition` class for a 180ms CSS cross-dis
 
 An eligible same-origin page link closes an editorial split shutter over 150ms, then performs a normal browser navigation. The shutter sweeps horizontally in the reading direction (forward through Main, About, Projects, case study; reversed going back, and by `rel="prev"`/`"next"` on the case-study pager) through the `--route-dir` property, and its label shows the destination (`About`, `Projects / libro`) on both the closing and opening sides; labels come from `site.navigation` in `ResumeLayout.astro`. Moving between a project list (Main or Projects) and a case study skips the shutter in browsers with cross-document view transitions (`@view-transition`, `pageswap`/`pagereveal`): the project title and logo are tagged with temporary `view-transition-name`s on both pages and morph into place, with a short root crossfade; other browsers keep the shutter. A one-use, URL-matched session-storage marker opens the shutter over 250ms on the destination, for about 400ms of motion plus any network/load time. The overlay uses existing theme colors and an acid-green seam, is decorative and noninteractive, and leaves the page rendered underneath. Modified clicks, new tabs, downloads, same-page anchors, assets, back/forward history, reduced motion, unavailable storage, disabled JavaScript, and print retain native behavior. Escape cancels a pending exit; a bounded timer clears a failed arrival.
 
+From 1100px, the Main header shows `BorrowDemo.astro` beside the name: two borrowers reach for one copy and only one gets it, which is Libro’s documented checkout rule. It plays once 900ms after load, then the button returns the copy or runs it again; the winner is random. It is an illustration, not a call to Libro. Reduced motion skips the opening run and shows results without movement. Its copy is `borrowDemo` in `site.md`. It is hidden below 1100px and in print, where the header has no spare room.
+
 On the first Main page view in a tab, the header sheets file in from behind the folder (420ms each, 45ms apart). Nothing is covered or delayed, and reduced motion skips it. A project title that is off screen fades instead of morphing, because a header sheet can open a project whose card is far down the page.
 
 The toggle has a descriptive accessible name and `aria-pressed` state, both synchronized as soon as the theme changes. The page includes a keyboard skip link, visible focus outlines, semantic sections, image alternative text, and an active navigation indication. Links that open a new tab use `noopener noreferrer`. The portrait reserves its dimensions to prevent layout shift.
@@ -87,6 +89,7 @@ portfolio-website/
 │   │       ├── workshops/         Ordered workshops and certifications
 │   │       └── projects/          Ordered summaries and full case studies
 │   ├── components/
+│   │   ├── BorrowDemo.astro       Libro checkout demo in the Main header
 │   │   ├── Header.astro           The folder: name, label, contact links, portrait
 │   │   ├── FolderTabs.astro       Main navigation as folder tabs
 │   │   ├── FolderSheets.astro     One sheet per project, linking to its case study
@@ -133,17 +136,17 @@ All published copy lives in `src/content/text/` as Markdown. Never add biography
 
 | Directory/file | `category` | Required fields beyond `category` |
 | --- | --- | --- |
-| `site.md` | `site` | `fullName`, `shortName`, `label` (up to four `title` and `text` rows on the Main header), `email`, `portraitAlt`, `navigationAriaLabel`, `sheetsAriaLabel`, `navigation`, `profiles`, `theme`, `skipLink`, `contactActions`, `downloadResume`, `viewer`, `projectLinks`, `credentialLink` |
+| `site.md` | `site` | `fullName`, `shortName`, `label` (up to four `title` and `text` rows on the Main header), `email`, `portraitAlt`, `navigationAriaLabel`, `sheetsAriaLabel`, `navigation`, `profiles`, `theme`, `skipLink`, `contactActions`, `downloadResume`, `viewer`, `projectLinks`, `borrowDemo`, `credentialLink` |
 | `pages/home.md` | `page-home` | `title`, `description`, `sectionOrder`, `sections` labels |
 | `pages/about.md` | `page-about` | `title`, `description`, ordered `sections`, `timelineHeading`, `timelineNow`, `technicalSkillsHeading`, `technicalSkills`, `workshopsHeading`, `workshopsAriaLabel` |
 | `pages/projects.md` | `page-projects` | `title`, `description`, ordered `sections`, `sectionHeading` (the visible page heading), `sectionAriaLabel` |
 | `about/*.md` | `about` | `title`; optional `contactProfileLabels`; `introduction.md` uses its title as the page statement and its body as the biography |
 | `honors/*.md` | `honor` | `title`, `order`, `month` (`YYYY-MM`, places it on the timeline), `badge`, `summary`; optional `meta`, `certificatePath`, and `images` with `path`, `alt`, `width`, `height` |
 | `education/*.md` | `education` | `title`, `order`, `meta`, `subtitle`; body is supporting detail |
-| `experience/*.md` | `experience` | `title`, `order`, `organization`, `period` (`from` and optional `to`, both `YYYY-MM`; leave `to` out while ongoing); optional `date`, `facts`, `project` (a project slug, shown as a linked screen), `turnaround` (before and after durations, drawn to scale), and `logo` with `path`, `alt`, `width`, and `height`; body contains bullets |
+| `experience/*.md` | `experience` | `title`, `order`, `organization`, `period` (`from` and optional `to`, both `YYYY-MM`; leave `to` out while ongoing); optional `organizationFullName` (shown under the short name), `date`, `facts`, `project` (a project slug, shown as a linked screen), `turnaround` (before and after durations, drawn to scale), and `logo` with `path`, `alt`, `width`, and `height`; body contains bullets |
 | `skills/*.md` | `skill` | `title`, `order`; body contains the skill list |
 | `workshops/*.md` | `workshop` | `title`, `order`, `issuerOrOrganizer`; optional `date`, `certificatePath`, and `certificateImages` with image details and PDF paths; body contains takeaways |
-| `projects/*.md` | `project` | `title`, `order`, `description`, `homeSummary`, `projectCategory`, `stack`, `record` (`form`: `ledger`, `card`, `receipt`, `slip`, `sheet`, or `directory`; `title`; optional `rows`, which default to the `flow` steps); `repository`, `website`, or both (leave out a private repository); optional `shortTitle` (used in the skills sections), `featured`, `facts` (1–4 `value`/`label` pairs), `screens` (image fields plus `caption`), `screensNote`, `flow` (`label` and 2–5 `title`/`text` steps), `date`, `certificatePath`, and `logo` with `path`, `alt`, `width`, and `height`; body is the short case study |
+| `projects/*.md` | `project` | `title`, `order`, `description`, `homeSummary`, `projectCategory`, `stack`, `record` (`form`: `ledger`, `card`, `receipt`, `slip`, `sheet`, or `directory`; `color`: `red`, `green`, `yellow`, `brown`, or `blue`; `title`; optional `rows`, which default to the `flow` steps); `repository`, `website`, or both (leave out a private repository); optional `client` (`name` and `url` of the business using it), `shortTitle` (used in the skills sections), `featured`, `facts` (1–4 `value`/`label` pairs), `screens` (image fields plus `caption`), `screensNote`, `flow` (`label` and 2–5 `title`/`text` steps), `date`, `certificatePath`, and `logo` with `path`, `alt`, `width`, and `height`; body is the short case study |
 
 URLs must be absolute and valid. Orders are nonnegative integers. Required strings and content arrays cannot be empty; page section lists may be empty. Unknown optional facts should be omitted, not represented by empty strings. Invalid fields, misspelled categories, incompatible frontmatter, and missing singleton files fail `npm run check` or `npm run build`.
 
@@ -172,7 +175,7 @@ The Tabang tags describe its responsibilities rather than inventing a framework 
 
 ### Portrait and on-page image treatment
 
-Replace `public/1x1-bw.jpg` with an authentic black-and-white portrait. Keep it square: the frame is 1:1 at every width so the face is never cropped. It appears on Main only: 41% of the folder up to 480px wide from 720px, and 62% up to 280px on phones. On paper it is 25.4 × 25.4mm, or one inch square. Keep explicit width and height attributes in the header.
+Replace `public/1x1-bw.jpg` with an authentic black-and-white portrait. Keep it square: the frame is 1:1 at every width so the face is never cropped. It appears on Main only: 200px beside the label rows from 1100px, 144px beside the name from 720px, and 96px beside the theme button on phones. Keep it small; the name leads. On paper it is 25.4 × 25.4mm, or one inch square. Keep explicit width and height attributes in the header.
 
 Every photograph rendered inside the site has a CSS filter. The exact screen and print rules are:
 
@@ -436,7 +439,7 @@ Run the checker and production build, update the PDF if resume content changed, 
 
 About uses no JavaScript of its own beyond the certificate viewer. Its sections sit on the page without boxes.
 
-- **Header** (`Header.astro`): a folder holding the project forms. Tabs are the navigation; sheets, in each form’s paper color, link to case studies and the open project’s sheet stays raised. Main shows the full front; other pages show one closed line. Green (`--folder`) is an accent only: the open tab and the 6px folder edge. The front and the other tabs use the theme’s own surface colors. The sheet paper colors (`[data-form]`) are the same in both themes. Five sheets fit at 320px; a sixth needs a new phone layout.
+- **Header** (`Header.astro`): a folder holding the project forms. Tabs are the navigation; sheets, in each project’s paper color, link to case studies and the open project’s sheet stays raised. Main shows the full front; other pages show one closed line. Green (`--folder`) is an accent only: the open tab and the 6px folder edge. The front and the other tabs use the theme’s own surface colors. The paper colors (`[data-color]`) are toned-down versions of each project’s logo colors: Ausan red, Libro green, BetterAklan sun yellow with navy ink, Kofi brown, Tabang blue. They are the same in both themes. Five sheets fit at 320px; a sixth needs a new phone layout.
 - **Page titles**: Main’s `h1` is the name. On other pages it is the page’s own title.
 - **Statement** (`AboutIntro.astro`): the title of `about/introduction.md` at display size, then the biography.
 - **Timeline** (`Timeline.astro`): one list in date order. From 1000px, a grid with one column per month places each entry; roles are bars from `period.from` to `period.to`, and an open role runs into the last column (`timelineNow`). An award card may extend over the empty months after it. Below 1000px and in print it is a plain dated list. The month range comes from the content, so new entries extend it; past about ten months the columns get narrow and the layout needs another look.

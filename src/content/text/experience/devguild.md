@@ -4,6 +4,7 @@ title: Co-Founder
 period: { from: '2026-08' }
 order: 1
 organization: DevGuild
+organizationFullName: ASU Developers’ Guild
 date: August 2026 – Present
 logo: { path: /images/devguild-logo.png, alt: DevGuild logo, width: 3162, height: 3162 }
 facts:

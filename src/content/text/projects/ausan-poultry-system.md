@@ -7,8 +7,9 @@ homeSummary: One shared record of stock, deliveries, and money for a two-branch 
 projectCategory: Stock, delivery & finance
 stack: [Java 25, Spring Boot, React, TypeScript, PostgreSQL 17, Docker, Flyway, Spring Security, Spring Data JPA, Tailwind CSS, TanStack Query, JUnit 5, Testcontainers, ArchUnit, JaCoCo, OpenAPI, GitHub Actions, CI/CD, Maven]
 repository: https://github.com/kyledelfin2006/ausan-poultry-system
+client: { name: Ausan Agri Trading, url: https://www.facebook.com/ausanfarm }
 logo: { path: images/ausan-logo.webp, alt: Ausan Poultry System logo, width: 512, height: 512 }
-record: { form: ledger, title: Delivery ledger }
+record: { form: ledger, color: red, title: Delivery ledger }
 order: 0
 featured: true
 facts:

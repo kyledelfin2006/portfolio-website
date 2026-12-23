@@ -20,6 +20,7 @@ const articleHeadings = headings.filter((heading) => heading.depth === 2);
           <p class="eyebrow">{site.projectLinks.notes} / <span class="project-category">{data.projectCategory}</span></p>
           <h1>{data.title}</h1>
           <p class="case-description">{data.description}</p>
+          {data.client && <p class="project-client">{site.projectLinks.usedBy} <a href={data.client.url} target="_blank" rel="noopener noreferrer">{data.client.name} ↗</a></p>}
           <div class="case-stack no-print">
             <ul class="project-tags">{data.stack.slice(0, stackShown).map((item) => <li>{item}</li>)}</ul>
             {data.stack.length > stackShown && <details><summary>+{data.stack.length - stackShown} {site.projectLinks.moreStack}</summary><ul class="project-tags">{data.stack.slice(stackShown).map((item) => <li>{item}</li>)}</ul></details>}

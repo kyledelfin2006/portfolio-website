@@ -50,6 +50,7 @@ No graduation date, GPA, or academic distinction is currently established.
 
 ### DevGuild
 
+- Full name: ASU Developers' Guild
 - Role: Co-Founder
 - Organization: Student-led developer community based in Aklan
 - Community size: More than 30 student developers

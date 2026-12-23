@@ -2,6 +2,7 @@
 // The header is the folder the project forms live in: tabs navigate, sheets open case studies.
 import FolderTabs from './FolderTabs.astro';
 import FolderSheets from './FolderSheets.astro';
+import BorrowDemo from './BorrowDemo.astro';
 import ThemeToggle from './ThemeToggle.astro';
 import { getRequiredEntry } from '../content/load';
 interface Props { resume?: boolean; }
@@ -30,6 +31,7 @@ const lastName = names.pop();
       </div>
     </div>
     <img class="folder-photo" src={`${base}1x1-bw.jpg`} alt={site.portraitAlt} width="512" height="512" loading="eager" />
+    <BorrowDemo copy={site.borrowDemo} href={`${base}projects/libro/`} />
     <ThemeToggle labels={site.theme} />
   </div> : <div class="folder-front is-closed">
     <a class="folder-name" href={base}>{site.fullName}</a>

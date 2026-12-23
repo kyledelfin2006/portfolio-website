@@ -13,6 +13,7 @@ logo:
   height: 1100
 record:
   form: receipt
+  color: brown
   title: Receipt
   rows:
     - { title: Counter, text: Rings up orders }

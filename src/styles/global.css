@@ -101,8 +101,7 @@ h1.folder-name { font-size: clamp(60px, 13vw, 164px); font-stretch: 66%; font-we
 .folder-photo { align-self: end; width: 200px; height: auto; margin: 0 var(--space-6) var(--space-6) 0; aspect-ratio: 1; filter: grayscale(1) contrast(1.08); }
 #theme-toggle { position: absolute; top: 0; right: 0; min-width: 96px; min-height: var(--control-h); padding: 0 var(--space-3); color: var(--ink); background: var(--surface-strong); font-size: 15px; font-weight: 650; }
 #theme-toggle:hover { text-decoration: underline; text-underline-offset: 4px; }
-/* Wide screens: the name shares its row with the borrowing demo, the label rows with the photo. */
-.borrow-demo { display: none; }
+/* From 720px the photo sits beside the name; from 1100px the name takes one full line and the photo joins the label rows. */
 @media screen and (min-width: 720px) {
   .folder-front:not(.is-closed) { grid-template: "name photo" 1fr "label label" "links links" / minmax(0, 1fr) auto; gap: 28px var(--space-6); padding: 28px var(--space-6) var(--space-6); }
   .folder-copy { display: contents; }
@@ -112,34 +111,9 @@ h1.folder-name { font-size: clamp(60px, 13vw, 164px); font-stretch: 66%; font-we
   .folder-photo { grid-area: photo; width: 144px; margin: 32px 0 0; }
 }
 @media screen and (min-width: 1100px) {
-  .folder-front:not(.is-closed) { grid-template: "name demo demo" 1fr "label label photo" "links links photo" / minmax(0, 1fr) 168px 200px; }
+  .folder-front:not(.is-closed) { grid-template: "name name" "label photo" "links photo" / minmax(0, 1fr) 200px; }
+  h1.folder-name span { display: inline; }
   .folder-photo { width: 200px; margin: 0; }
-  .borrow-demo { grid-area: demo; display: grid; align-self: end; gap: 10px; margin-top: var(--space-6); padding: 14px var(--space-4); color: #1d1f1a; background: var(--paper); font-size: 15px; font-stretch: 100%; }
-  .borrow-demo h2 { color: var(--print); font-size: 22px; font-stretch: var(--narrow); font-weight: 700; line-height: 1.1; }
-  .borrow-lanes { display: grid; grid-template-columns: auto minmax(0, 1fr) 104px; align-items: center; column-gap: var(--space-3); line-height: 32px; }
-  .borrow-lane { position: relative; display: block; height: 32px; margin-right: calc(-1 * var(--space-3)); background: linear-gradient(var(--print), var(--print)) center / 100% 1px no-repeat; }
-  /* The mover spans the lane minus the dot, so 100% puts the dot against the copy. */
-  .borrow-lane i { position: absolute; inset: 0 14px 0 0; translate: 0; }
-  .borrow-lane i::before { position: absolute; top: 9px; left: 0; width: 14px; height: 14px; border: 2px solid var(--print); border-radius: 50%; background: var(--paper); content: ""; }
-  /* The lock: a bar that closes in front of whoever came second. */
-  .borrow-lane::after { position: absolute; inset: 3px 6px 3px auto; width: 4px; background: var(--print); content: ""; scale: 1 0; }
-  .borrow-copy { grid-area: 1 / 3 / 3 / 4; display: grid; align-content: center; align-self: stretch; padding-left: 14px; border: 1px solid var(--print); border-left-width: 6px; font-size: 14px; line-height: 1.35; }
-  .borrow-demo[data-state="racing"] .borrow-lane i { translate: 80%; }
-  .borrow-demo[data-winner="a"] [data-lane="a"] i, .borrow-demo[data-winner="b"] [data-lane="b"] i { translate: 100%; }
-  .borrow-demo[data-winner="a"] [data-lane="a"] i::before, .borrow-demo[data-winner="b"] [data-lane="b"] i::before { background: var(--print); }
-  .borrow-demo[data-winner="a"] [data-lane="b"]::after, .borrow-demo[data-winner="b"] [data-lane="a"]::after { scale: 1; }
-  .borrow-demo[data-state="settled"] .borrow-copy { color: var(--paper); background: var(--print); }
-  .borrow-actions { display: flex; align-items: center; gap: var(--space-4); }
-  .borrow-actions button { min-width: 148px; min-height: var(--control-h); padding: 0 var(--space-3); color: var(--paper); background: var(--print); font-weight: 650; }
-  .borrow-actions button:hover { text-decoration: underline; text-underline-offset: 4px; }
-  .borrow-actions a { display: inline-flex; align-items: center; min-height: var(--control-h); }
-  .borrow-demo :is(a, button):focus-visible { outline-color: var(--print); outline-offset: 2px; }
-}
-@media screen and (min-width: 1100px) and (prefers-reduced-motion: no-preference) {
-  .borrow-lane i { transition: translate var(--dur-slow) var(--ease-out); }
-  .borrow-demo[data-state="racing"] .borrow-lane i { transition: translate 500ms var(--ease-in-out); }
-  .borrow-lane::after { transition: scale var(--dur-fast) var(--ease-out); }
-  .borrow-copy { transition: color var(--dur-base), background-color var(--dur-base); }
 }
 /* Inner pages: the same folder, closed down to one line. */
 .folder-front.is-closed { grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 0 28px; min-height: 68px; padding: var(--space-3) var(--space-3) var(--space-3) var(--space-5); }

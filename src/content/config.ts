@@ -29,7 +29,6 @@ const text = defineCollection({
       skipLink: copy, contactActions: z.object({ email: copy, resume: copy }).strict(), downloadResume: copy, credentialLink: copy,
       workshops: z.object({ certificate: copy, certificates: copy, scholarship: copy, scholarships: copy, closeLabel: copy, openPdf: copy }).strict(),
       projectLinks: z.object({ caseStudy: copy, sourceCode: copy, viewSource: copy, liveSite: copy, visitSite: copy, usedBy: copy, returnToMain: copy, notes: copy, previous: copy, next: copy, readingTime: copy, titlePath: copy, moreStack: copy, screens: copy }).strict(),
-      borrowDemo: z.object({ title: copy, a: copy, b: copy, copy, free: copy, loaned: copy, idle: copy, result: copy, borrow: copy, giveBack: copy, link: copy }).strict(),
       viewer: z.object({ close: copy, previous: copy, next: copy }).strict(),
     }).strict(),
     z.object({

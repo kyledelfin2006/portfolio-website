@@ -21,18 +21,6 @@ contactActions: { email: Email me, resume: View resume }
 downloadResume: Resume PDF ↓
 projectLinks: { caseStudy: Case study →, sourceCode: Source ↗, viewSource: View source on GitHub ↗, liveSite: Live site ↗, visitSite: Visit the live site ↗, usedBy: Used by, returnToMain: Return to Main, notes: Project notes, previous: Previous project, next: Next project, readingTime: min read, titlePath: '~/projects/', moreStack: more, screens: Screens }
 viewer: { close: Close image viewer, previous: Previous image, next: Next image }
-borrowDemo:
-  title: One copy, two borrowers
-  a: Borrower A
-  b: Borrower B
-  copy: Copy 1
-  free: On the shelf
-  loaned: On loan
-  idle: Both want the same copy.
-  result: "{winner} got it. {loser} was turned away."
-  borrow: Borrow at once
-  giveBack: Return the copy
-  link: How Libro works →
 credentialLink: View certificate
 workshops: { certificate: certificate, certificates: certificates, scholarship: scholarship, scholarships: scholarships, closeLabel: Close certificate viewer, openPdf: Open PDF ↗ }
 ---

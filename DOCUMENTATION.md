@@ -34,7 +34,7 @@ Theme changes use a temporary `theme-transition` class for a 180ms CSS cross-dis
 
 An eligible same-origin page link closes an editorial split shutter over 150ms, then performs a normal browser navigation. The shutter sweeps horizontally in the reading direction (forward through Main, About, Projects, case study; reversed going back, and by `rel="prev"`/`"next"` on the case-study pager) through the `--route-dir` property, and its label shows the destination (`About`, `Projects / libro`) on both the closing and opening sides; labels come from `site.navigation` in `ResumeLayout.astro`. Moving between a project list (Main or Projects) and a case study skips the shutter in browsers with cross-document view transitions (`@view-transition`, `pageswap`/`pagereveal`): the project title and logo are tagged with temporary `view-transition-name`s on both pages and morph into place, with a short root crossfade; other browsers keep the shutter. A one-use, URL-matched session-storage marker opens the shutter over 250ms on the destination, for about 400ms of motion plus any network/load time. The overlay uses existing theme colors and an acid-green seam, is decorative and noninteractive, and leaves the page rendered underneath. Modified clicks, new tabs, downloads, same-page anchors, assets, back/forward history, reduced motion, unavailable storage, disabled JavaScript, and print retain native behavior. Escape cancels a pending exit; a bounded timer clears a failed arrival.
 
-From 1100px, the Main header shows `BorrowDemo.astro` beside the name: two borrowers reach for one copy and only one gets it, which is Libro’s documented checkout rule. It plays once 900ms after load, then the button returns the copy or runs it again; the winner is random. It is an illustration, not a call to Libro. Reduced motion skips the opening run and shows results without movement. Its copy is `borrowDemo` in `site.md`. It is hidden below 1100px and in print, where the header has no spare room.
+From 1100px the name on Main runs on one line across the folder; below that the last name takes its own line.
 
 On the first Main page view in a tab, the header sheets file in from behind the folder (420ms each, 45ms apart). Nothing is covered or delayed, and reduced motion skips it. A project title that is off screen fades instead of morphing, because a header sheet can open a project whose card is far down the page.
 
@@ -89,7 +89,6 @@ portfolio-website/
 │   │       ├── workshops/         Ordered workshops and certifications
 │   │       └── projects/          Ordered summaries and full case studies
 │   ├── components/
-│   │   ├── BorrowDemo.astro       Libro checkout demo in the Main header
 │   │   ├── Header.astro           The folder: name, label, contact links, portrait
 │   │   ├── FolderTabs.astro       Main navigation as folder tabs
 │   │   ├── FolderSheets.astro     One sheet per project, linking to its case study
@@ -136,7 +135,7 @@ All published copy lives in `src/content/text/` as Markdown. Never add biography
 
 | Directory/file | `category` | Required fields beyond `category` |
 | --- | --- | --- |
-| `site.md` | `site` | `fullName`, `shortName`, `label` (up to four `title` and `text` rows on the Main header), `email`, `portraitAlt`, `navigationAriaLabel`, `sheetsAriaLabel`, `navigation`, `profiles`, `theme`, `skipLink`, `contactActions`, `downloadResume`, `viewer`, `projectLinks`, `borrowDemo`, `credentialLink` |
+| `site.md` | `site` | `fullName`, `shortName`, `label` (up to four `title` and `text` rows on the Main header), `email`, `portraitAlt`, `navigationAriaLabel`, `sheetsAriaLabel`, `navigation`, `profiles`, `theme`, `skipLink`, `contactActions`, `downloadResume`, `viewer`, `projectLinks`, `credentialLink` |
 | `pages/home.md` | `page-home` | `title`, `description`, `sectionOrder`, `sections` labels |
 | `pages/about.md` | `page-about` | `title`, `description`, ordered `sections`, `timelineHeading`, `timelineNow`, `technicalSkillsHeading`, `technicalSkills`, `workshopsHeading`, `workshopsAriaLabel` |
 | `pages/projects.md` | `page-projects` | `title`, `description`, ordered `sections`, `sectionHeading` (the visible page heading), `sectionAriaLabel` |

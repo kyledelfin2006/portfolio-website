@@ -29,6 +29,9 @@ const routeLabel = labels[pathname] ?? (caseSlug ? labels[projectsPath] + ' / ' 
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
     {canonical && <><link rel="canonical" href={canonical} /><meta property="og:url" content={canonical} /></>}
+    <link rel="icon" href={`${base}favicon.ico`} sizes="32x32" />
+    <link rel="icon" href={`${base}favicon.svg`} type="image/svg+xml" />
+    <link rel="apple-touch-icon" href={`${base}apple-touch-icon.png`} />
     <title>{title}</title>
     <script is:inline>
       try {

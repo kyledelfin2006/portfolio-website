@@ -63,6 +63,7 @@ portfolio-website/
 │   ├── certificates/              Original certificate PDFs and images used as evidence
 │   └── 1x1.png                    Original supplied portrait
 ├── public/
+│   ├── favicon.svg, favicon.ico, apple-touch-icon.png   "K" monogram, outlined from Newsreader Bold; keep all three in step
 │   ├── 1x1-bw.jpg                  Clean black-and-white portfolio portrait
 │   ├── certificates/              Public certificate PDFs and compact page previews linked from content
 │   ├── images/                    Publishable copies of supporting content images

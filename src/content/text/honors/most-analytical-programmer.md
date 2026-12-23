@@ -2,6 +2,7 @@
 category: honor
 title: Most Analytical Programmer
 badge: Award
+month: '2026-06'
 order: 2
 meta: June 2026
 summary: Recognized for analytical problem-solving with OpenCV, Matplotlib, Pandas, and data structures.

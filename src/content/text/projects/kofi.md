@@ -11,7 +11,15 @@ logo:
   alt: Kofi point-of-sale and inventory system logo
   width: 1000
   height: 1100
-order: 2
+record:
+  form: receipt
+  color: brown
+  title: Receipt
+  rows:
+    - { title: Counter, text: Rings up orders }
+    - { title: Stock, text: Tracks what the shop depends on }
+    - { title: Data, text: Kept in SQLite }
+order: 3
 ---
 
 ## What it covers

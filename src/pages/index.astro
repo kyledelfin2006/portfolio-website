@@ -9,6 +9,6 @@ const page = pageEntry.data;
 <ResumeLayout title={page.title} description={page.description} resume>
   {page.sectionOrder.length > 0 && <SectionNavigator sections={page.sectionOrder.map((id) => ({ id, label: page.sections[id].heading }))} />}
   <div class="resume-sections">
-    {page.sectionOrder.map((section) => <ContentSection section={section} compact {...page.sections[section]} />)}
+    {page.sectionOrder.map((section) => <ContentSection section={section} {...page.sections[section]} />)}
   </div>
 </ResumeLayout>

@@ -37,14 +37,14 @@ The section becomes full width and moves up to sit after Experience. Education t
 The idea stays (where was each skill used?), but the answer no longer hides behind a click. It becomes a table: skills down the side, projects and roles across the top, a mark where they meet.
 
 ```text
-              Ausan  Libro  Kofi  Tabang  FaceLog | DevGuild  FlyRank
-Backend  Java   #      #     #                    |              #
-         Boot   #      #                          |              #
-Data     Pg     #      #                          |              #
+              Ausan  Libro  Kofi  Tabang | DevGuild  FlyRank
+Backend  Java   #      #     #           |              #
+         Boot   #      #                 |              #
+Data     Pg     #      #                 |              #
 ```
 
 - A native `<table>`, no JavaScript. Marks come from project stacks and write-ups, so they stay current.
-- Column names turn vertical on phones so all seven columns fit at 320px.
+- Column names turn vertical on phones so all columns fit at 320px.
 - Skills with no published project stay in one line under the table.
 
 ## 4. Experience
@@ -69,7 +69,7 @@ The layout stays. Less boxed, less forced:
 
 - Stack chips become one plain line; the two bordered buttons become text links.
 - Two facts per featured card instead of three.
-- The three smaller projects become rows, so the featured pair clearly leads. FaceLog has no logo, so it gets its initial.
+- The smaller projects become rows, so the featured pair clearly leads.
 
 ## Checks
 

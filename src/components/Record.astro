@@ -1,0 +1,12 @@
+---
+// A project shown as the paper form it stands in for. Rows are the project's own workflow steps.
+import type { TextEntryOf } from '../content/load';
+interface Props { data: TextEntryOf<'project'>['data']; }
+const { data: { record, flow, title } } = Astro.props;
+const rows = record.rows ?? flow?.steps;
+if (!rows) throw new Error(`Project "${title}" needs flow steps or record rows for its form.`);
+---
+<figure class:list={['record', `is-${record.form}`]} data-color={record.color}>
+  <figcaption>{record.title}</figcaption>
+  <ol>{rows.map((row) => <li><strong>{row.title}</strong> <span>{row.text}</span></li>)}</ol>
+</figure>

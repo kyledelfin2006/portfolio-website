@@ -22,7 +22,7 @@ const projectFor = (slug: string) => {
       return <article class="role">
         <div class="role-org">
           {data.logo && <span class="role-logo"><img src={`${base}${data.logo.path.replace(/^\//, '')}`} alt="" width={data.logo.width} height={data.logo.height} loading="lazy" decoding="async" /></span>}
-          <div><p class="role-name">{data.organization}</p>{data.date && <p class="role-date">{data.date}</p>}</div>
+          <div><p class="role-name">{data.organization}</p>{data.organizationFullName && <p class="role-full-name">{data.organizationFullName}</p>}{data.date && <p class="role-date">{data.date}</p>}</div>
         </div>
         <div class="role-body">
           <h3>{data.title}</h3>

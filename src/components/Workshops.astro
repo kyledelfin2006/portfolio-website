@@ -22,9 +22,6 @@ const ordered = [...workshops.filter(({ data }) => !isQuiet(data)), ...workshops
     {await Promise.all(ordered.map(async ({ data, render }) => { const { Content } = await render(); return <article class:list={[{ 'is-quiet': isQuiet(data) }]}>
       <div class="split-row"><h3>{data.title}{data.tag && <span class="entry-tag">{data.tag}</span>}</h3>{data.date && <span class="meta">{data.date}</span>}</div>
       <p class="entry-subtitle">{data.issuerOrOrganizer}</p>
-      {data.certificateImages && <ul class="credential-badges no-print">
-        {data.certificateImages.filter((certificate) => certificate.label).map((certificate) => <li>{certificate.label}</li>)}
-      </ul>}
       <Content />
       {data.certificateImages && <div class="workshop-certificates no-print">
         {data.certificateImages.map((certificate) => <figure>

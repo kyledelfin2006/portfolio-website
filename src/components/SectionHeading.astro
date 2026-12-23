@@ -1,8 +1,9 @@
 ---
-interface Props { title: string; description?: string; }
-const { title, description } = Astro.props;
+interface Props { title: string; description?: string; pageTitle?: boolean; }
+const { title, description, pageTitle = false } = Astro.props;
+const Heading = pageTitle ? "h1" : "h2";
 ---
 <div class="section-head">
-  <h2 class="section-heading">{title}</h2>
+  <Heading class="section-heading">{title}</Heading>
   {description && <p class="section-note">{description}</p>}
 </div>

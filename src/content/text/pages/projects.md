@@ -1,11 +1,8 @@
 ---
 category: page-projects
 title: ~/projects — Aldrin Kyle Delfin
-description: 'Ausan Poultry System, Libro, Kofi, Tabang, and FaceLog: business software, library management, flood response, and offline attendance.'
-eyebrow: Selected work
+description: 'Ausan Poultry System, Libro, BetterAklan Hotlines, Kofi, and Tabang: business software, library management, public hotlines, and flood response.'
 sections: [projects]
-sectionHeading: Project Case Studies
+sectionHeading: Practical software for real workflows.
 sectionAriaLabel: Project Case Studies
 ---
-
-Practical software for real workflows.

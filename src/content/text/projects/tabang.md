@@ -12,7 +12,8 @@ logo:
   alt: Tabang flood reporting and response logo
   width: 2000
   height: 2000
-order: 3
+record: { form: slip, color: blue, title: Incident report }
+order: 4
 facts:
   - { value: 6th, label: of 25+ teams }
   - { value: "3", label: user roles }

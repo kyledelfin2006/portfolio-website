@@ -1,7 +1,8 @@
 ---
 category: experience
 title: Backend AI Engineer Intern
-order: 2
+period: { from: '2026-07', to: '2026-09' }
+order: 3
 project: libro
 organization: FlyRank
 date: July 2026 – September 2026

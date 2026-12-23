@@ -8,6 +8,7 @@ This document is the canonical source of truth for Kyle’s projects. Portfolio 
 | --- | --- |
 | Category | Stock, delivery, and finance management |
 | Repository | <https://github.com/kyledelfin2006/ausan-poultry-system> |
+| Used by | Ausan Agri Trading, <https://www.facebook.com/ausanfarm> |
 | Client context | Ausan Agri Trading, a trading and ready-to-lay delivery business with Aklan and Antique branches |
 | Technologies | Java 25, Spring Boot 4.2, React 19, TypeScript, Vite, Tailwind CSS, TanStack Query, PostgreSQL 17, Flyway, Spring Security (JWT), Spring Data JPA, Docker, Docker Compose, JUnit 5, Testcontainers, ArchUnit, JaCoCo, OpenAPI, GitHub Actions |
 | Status | All screens built; no public instance is deployed |
@@ -24,7 +25,7 @@ The Ausan Poultry System is one shared record of stock, deliveries, and finance 
 - Append-only finance ledger, period reports, dashboard, and CSV exports
 - Owner and Assistant roles; cost and profit are hidden from assistants
 - Audit trail of catalog, user, and price-override changes
-- 637 passing tests in the December 23, 2026 `main` CI run: 319 unit, 206 PostgreSQL integration (213 run, 7 skipped), and 112 frontend
+- 534+ automated tests: the total to publish, from the owner’s resume (December 24, 2026). The December 23 `main` CI run reported 637 passing: 319 unit, 206 PostgreSQL integration (213 run, 7 skipped), and 112 frontend
 
 ### Architecture and data
 
@@ -53,7 +54,7 @@ Libro is a full-stack library management system: a Spring Boot REST API with JWT
 - PostgreSQL-backed loan tracking
 - Centralized exception handling
 - Versioned database migrations with Flyway
-- 660 passing automated tests in the December 22, 2026 `main` CI run: 350 unit and MVC, 34 Testcontainers-backed PostgreSQL integration, and 276 UI
+- 540+ automated tests: the total to publish, from the owner’s resume (December 24, 2026). The December 22 `main` CI run reported 660 passing: 350 unit and MVC, 34 Testcontainers-backed PostgreSQL integration, and 276 UI
 - Four roles: student, faculty, administrator (library assistant), and librarian
 - 14-day loans, up to three active per borrower, with accruing overdue fines
 - One record per physical copy; row locking and a unique index prevent double checkout
@@ -63,6 +64,27 @@ Libro is a full-stack library management system: a Spring Boot REST API with JWT
 ### Architecture and data
 
 Libro uses explicit DTOs at the API boundary, centralized handling for application failures, PostgreSQL for persistence, and versioned Flyway migrations for schema changes. Hibernate validates the schema at startup. Docker Compose containerizes the Spring Boot API and PostgreSQL with health-checked startup, persistent database storage, and environment-based credentials for reproducible local development.
+
+## BetterAklan Hotlines
+
+| Field | Value |
+| --- | --- |
+| Category | Emergency and public hotline directory |
+| Website | <https://hotlines.betteraklan.org/>, part of <https://betteraklan.org/> |
+| Repository | Private; do not link it |
+| Technologies | TypeScript, React, GitHub Actions |
+| Kyle's part | Developed the Hotlines section and built the GitHub Actions CI pipeline; BetterAklan itself is a team project |
+
+### Summary
+
+A directory of Aklan's major hotlines by agency and municipality, within the volunteer-run BetterAklan portal.
+
+### Capabilities
+
+- 501 phone numbers, 16 categories (datasets), and 17 municipalities, as stated on the site's About page (data updated November 10, 2026; read December 24, 2026)
+- Browse by town or category, search offices, and tap a number to call
+- Verified badge on checked offices; the site states that most numbers have not been checked yet
+- CI with unit-test, e2e-test, and security-scan jobs
 
 ## Kofi
 
@@ -111,30 +133,6 @@ Tabang is a flood reporting and response application for Aklan. It coordinates i
 ### Context
 
 Tabang was originally built for UPV KomsaiHack 2026. It secured a Top 10 spot among teams from across Western Visayas and placed sixth among more than 25 teams.
-
-## FaceLog
-
-| Field | Value |
-| --- | --- |
-| Category | Offline attendance desktop application |
-| Repository | <https://github.com/DevGuild-ASU/FaceLog> |
-| Technologies | Python, SQLite, webcam input, CSV |
-
-### Summary
-
-FaceLog is a local, offline desktop application for face-based attendance. It registers people from a webcam feed, recognizes them during an attendance session, and records each recognized person once per session.
-
-### Capabilities
-
-- Register a person from a webcam feed
-- Start and manage an attendance session locally
-- Prevent duplicate attendance records within a session
-- Persist attendance records in SQLite
-- Write one CSV export for each session
-
-### Architecture and data
-
-FaceLog is intentionally a small modular monolith. It runs as one Python desktop process and introduces internal modules only where they improve clarity and maintenance. It does not require a separately deployed service or network connection for its core workflow.
 
 ## Adding a project
 

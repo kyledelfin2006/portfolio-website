@@ -34,7 +34,7 @@ Theme changes use a temporary `theme-transition` class for a 180ms CSS cross-dis
 
 An eligible same-origin page link closes an editorial split shutter over 150ms, then performs a normal browser navigation. The shutter sweeps horizontally in the reading direction (forward through Main, About, Projects, case study; reversed going back, and by `rel="prev"`/`"next"` on the case-study pager) through the `--route-dir` property, and its label shows the destination (`About`, `Projects / libro`) on both the closing and opening sides; labels come from `site.navigation` in `ResumeLayout.astro`. Moving between a project list (Main or Projects) and a case study skips the shutter in browsers with cross-document view transitions (`@view-transition`, `pageswap`/`pagereveal`): the project title and logo are tagged with temporary `view-transition-name`s on both pages and morph into place, with a short root crossfade; other browsers keep the shutter. A one-use, URL-matched session-storage marker opens the shutter over 250ms on the destination, for about 400ms of motion plus any network/load time. The overlay uses existing theme colors and an acid-green seam, is decorative and noninteractive, and leaves the page rendered underneath. Modified clicks, new tabs, downloads, same-page anchors, assets, back/forward history, reduced motion, unavailable storage, disabled JavaScript, and print retain native behavior. Escape cancels a pending exit; a bounded timer clears a failed arrival.
 
-From 1100px the name on Main runs on one line across the folder; below that the last name takes its own line.
+The Main folder front keeps one 32px margin (16px on phones). From 1100px the name runs on one line, sized in `cqi` so “Aldrin Kyle Delfin” fills the card edge to edge (17.93cqi; remeasure it if the name or typeface changes), and the photo is as tall as the label and link rows. Below that the last name takes its own line. From 720px the theme button sits at the end of the links row.
 
 On the first Main page view in a tab, the header sheets file in from behind the folder (420ms each, 45ms apart). Nothing is covered or delayed, and reduced motion skips it. A project title that is off screen fades instead of morphing, because a header sheet can open a project whose card is far down the page.
 
@@ -174,7 +174,7 @@ The Tabang tags describe its responsibilities rather than inventing a framework 
 
 ### Portrait and on-page image treatment
 
-Replace `public/1x1-bw.jpg` with an authentic black-and-white portrait. Keep it square: the frame is 1:1 at every width so the face is never cropped. It appears on Main only: 200px beside the label rows from 1100px, 144px beside the name from 720px, and 96px beside the theme button on phones. Keep it small; the name leads. On paper it is 25.4 × 25.4mm, or one inch square. Keep explicit width and height attributes in the header.
+Replace `public/1x1-bw.jpg` with an authentic black-and-white portrait. Keep it square: the frame is 1:1 at every width so the face is never cropped. It appears on Main only: 216px beside the label rows from 1100px, 160px beside the name from 720px, and 96px beside the theme button on phones. Keep it small; the name leads. On paper it is 25.4 × 25.4mm, or one inch square. Keep explicit width and height attributes in the header.
 
 Every photograph rendered inside the site has a CSS filter. The exact screen and print rules are:
 

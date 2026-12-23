@@ -90,7 +90,8 @@ button { padding: 0; border: 0; background: none; color: inherit; font: inherit;
 h1.folder-name { font-size: clamp(60px, 13vw, 164px); font-stretch: 66%; font-weight: 780; letter-spacing: -.025em; line-height: .84; }
 .folder-name span { display: block; white-space: nowrap; }
 .folder-label { display: grid; grid-template-columns: auto minmax(0, 1fr); border-top: 1px solid var(--rule); font-stretch: 100%; }
-.folder-label > div { display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; align-items: baseline; column-gap: var(--space-5); padding: 10px 0; border-bottom: 1px solid var(--rule); }
+.folder-label > div { display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; align-items: baseline; column-gap: var(--space-5); padding: 11px 0; }
+.folder-label > div + div { border-top: 1px solid var(--rule); }
 .folder-label dt { color: var(--muted); font-size: 16px; }
 .folder-label dd { font-size: 19px; font-weight: 500; line-height: 1.35; }
 .folder-links { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-5); }
@@ -101,19 +102,23 @@ h1.folder-name { font-size: clamp(60px, 13vw, 164px); font-stretch: 66%; font-we
 .folder-photo { align-self: end; width: 200px; height: auto; margin: 0 var(--space-6) var(--space-6) 0; aspect-ratio: 1; filter: grayscale(1) contrast(1.08); }
 #theme-toggle { position: absolute; top: 0; right: 0; min-width: 96px; min-height: var(--control-h); padding: 0 var(--space-3); color: var(--ink); background: var(--surface-strong); font-size: 15px; font-weight: 650; }
 #theme-toggle:hover { text-decoration: underline; text-underline-offset: 4px; }
-/* From 720px the photo sits beside the name; from 1100px the name takes one full line and the photo joins the label rows. */
+/* From 720px everything keeps one 32px margin and the theme button closes the links row.
+   From 1100px the name spans the card and the photo is as tall as the label and link rows. */
 @media screen and (min-width: 720px) {
-  .folder-front:not(.is-closed) { grid-template: "name photo" 1fr "label label" "links links" / minmax(0, 1fr) auto; gap: 28px var(--space-6); padding: 28px var(--space-6) var(--space-6); }
+  .folder-front:not(.is-closed) { container-type: inline-size; grid-template: "name photo" "label label" "links links" / minmax(0, 1fr) auto; gap: var(--space-5) var(--space-6); padding: var(--space-6); }
   .folder-copy { display: contents; }
-  h1.folder-name { grid-area: name; }
+  h1.folder-name { grid-area: name; align-self: end; }
   .folder-label { grid-area: label; }
-  .folder-links { grid-area: links; }
-  .folder-photo { grid-area: photo; width: 144px; margin: 32px 0 0; }
+  .folder-links { grid-area: links; padding-right: 120px; }
+  .folder-photo { grid-area: photo; width: 160px; margin: 0; }
+  .folder-front:not(.is-closed) #theme-toggle { position: static; grid-area: links; align-self: end; justify-self: end; }
 }
+@media screen and (min-width: 720px) and (max-width: 799px) { .folder-links { column-gap: 14px; padding-right: 104px; } }
 @media screen and (min-width: 1100px) {
-  .folder-front:not(.is-closed) { grid-template: "name name" "label photo" "links photo" / minmax(0, 1fr) 200px; }
+  .folder-front:not(.is-closed) { grid-template: "name name" "label photo" "links photo" / minmax(0, 1fr) auto; }
+  h1.folder-name { margin-bottom: .13em; font-size: 17.93cqi; }
   h1.folder-name span { display: inline; }
-  .folder-photo { width: 200px; margin: 0; }
+  .folder-photo { width: 216px; }
 }
 /* Inner pages: the same folder, closed down to one line. */
 .folder-front.is-closed { grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 0 28px; min-height: 68px; padding: var(--space-3) var(--space-3) var(--space-3) var(--space-5); }
@@ -135,13 +140,13 @@ h1.folder-name { font-size: clamp(60px, 13vw, 164px); font-stretch: 66%; font-we
   .folder-tabs a { padding: 0 var(--space-5); font-size: 18px; }
   .folder-sheets a { padding-inline: 2px; font-size: 14px; }
   .folder-front:not(.is-closed) { grid-template-columns: minmax(0, 1fr); }
-  .folder-copy { gap: 20px; padding: 20px var(--space-4); }
+  .folder-copy { gap: var(--space-5); padding: var(--space-5) var(--space-4) var(--space-4); }
   h1.folder-name { font-size: clamp(56px, 20.5vw, 130px); }
   .folder-photo { order: -1; justify-self: end; width: 96px; margin: var(--space-4) var(--space-4) 0 0; }
   .folder-label > div { column-gap: 12px; }
   .folder-label dt { font-size: 14px; }
   .folder-label dd { font-size: 16px; }
-  .folder-front:not(.is-closed) #theme-toggle { right: auto; left: 0; }
+  .folder-front:not(.is-closed) #theme-toggle { top: var(--space-4); right: auto; left: var(--space-4); }
   .folder-front.is-closed { grid-template-columns: minmax(0, 1fr) auto; padding: var(--space-3) var(--space-3) var(--space-1) var(--space-4); }
   .is-closed .folder-name { font-size: 26px; }
   .is-closed .folder-address { grid-area: 2 / 1 / auto / -1; }
@@ -662,7 +667,7 @@ footer { display: flex; justify-content: space-between; gap: var(--space-4); mar
   h1.folder-name, .is-closed .folder-name { font: 700 22pt/1 var(--font); letter-spacing: -.025em; }
   h1.folder-name span { display: inline; }
   .folder-label { display: block; border: 0; }
-  .folder-label > div { display: block; padding: 0; border: 0; }
+  .folder-label > div, .folder-label > div + div { display: block; padding: 0; border: 0; }
   .folder-label dt { display: none; }
   .folder-label dd { font-size: 10pt; font-style: normal; }
   .is-closed .folder-name { min-height: 0; }

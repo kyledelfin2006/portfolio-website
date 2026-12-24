@@ -10,6 +10,7 @@ logo: { path: /images/devguild-logo.png, alt: DevGuild logo, width: 3162, height
 facts:
   - { value: 30+, label: student developers }
   - { value: "3", label: groups on shared Docker workflows }
+  - { value: 10+, label: projects }
 turnaround:
   label: Deploy and QA turnaround
   unit: days

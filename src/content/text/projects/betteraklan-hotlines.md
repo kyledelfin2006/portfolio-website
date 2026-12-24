@@ -35,4 +35,4 @@ BetterAklan is a team project. I developed the Hotlines section and built the Gi
 
 - **By agency and municipality.** People can start from their town or from the kind of help they need.
 - **Unchecked numbers say so.** The site marks verified offices and tells callers to dial 911 if a number does not connect.
-- **Every change is checked.** The pipeline runs unit-test, e2e-test, and security-scan jobs.
+- **Every change is checked.** The pipeline runs unit-test, e2e-test, ui-test, and security-scan jobs.

@@ -1,12 +1,14 @@
 ---
 import ResumeLayout from '../layouts/ResumeLayout.astro';
 import ContentSection from '../components/ContentSection.astro';
+import HomeIntro from '../components/HomeIntro.astro';
 import SectionNavigator from '../components/SectionNavigator.astro';
 import { getRequiredEntry } from '../content/load';
 const pageEntry = await getRequiredEntry('pages/home', 'page-home');
 const page = pageEntry.data;
 ---
 <ResumeLayout title={page.title} description={page.description} resume>
+  <HomeIntro />
   {page.sectionOrder.length > 0 && <SectionNavigator sections={page.sectionOrder.map((id) => ({ id, label: page.sections[id].heading }))} />}
   <div class="resume-sections">
     {page.sectionOrder.map((section) => <ContentSection section={section} {...page.sections[section]} />)}

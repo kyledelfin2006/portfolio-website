@@ -21,7 +21,7 @@ const text = defineCollection({
     z.object({
       category: z.literal('site'), fullName: copy, shortName: copy,
       email: z.string().email(), portraitAlt: copy,
-      label: z.array(z.object({ title: copy, text: copy }).strict()).min(1).max(4),
+      intro: z.object({ statement: copy, detail: copy }).strict(),
       navigationAriaLabel: copy, sheetsAriaLabel: copy,
       navigation: z.object({ main: copy, about: copy, projects: copy }).strict(),
       profiles: z.array(z.object({ label: copy, url: z.string().url() }).strict()),

@@ -40,12 +40,12 @@ const routeLabel = labels[pathname] ?? (caseSlug ? labels[projectsPath] + ' / ' 
     </script>
     {resume && <script is:inline>
       try {
-        // The sheets file into the folder once per tab. CSS skips the motion when it is not wanted.
-        if (!sessionStorage.getItem('sheets-filed')) {
-          sessionStorage.setItem('sheets-filed', '1');
-          document.documentElement.classList.add('file-sheets');
+        // The introduction plays once per tab. CSS skips the motion when it is not wanted.
+        if (!sessionStorage.getItem('intro-played')) {
+          sessionStorage.setItem('intro-played', '1');
+          document.documentElement.classList.add('play-intro');
         }
-      } catch { /* The sheets are simply already in place. */ }
+      } catch { /* The introduction is simply already in place. */ }
     </script>}
     <link rel="expect" href="#main-content" blocking="render" />
     <script is:inline>
@@ -84,7 +84,7 @@ const routeLabel = labels[pathname] ?? (caseSlug ? labels[projectsPath] + ' / ' 
         const to = entry && new URL(entry.url);
         if (!to || to.origin !== location.origin || !canMorph(location.pathname, to.pathname)) { event.viewTransition.skipTransition(); return; }
         tagShared(location.pathname, to.pathname);
-        // A folder sheet can open a project whose card is off screen. Fade then, rather than fly the title in.
+        // A project sheet can open a project whose card is off screen. Fade then, rather than fly the title in.
         const title = document.querySelector('.vt-title')?.getBoundingClientRect();
         if (title && (title.bottom < 0 || title.top > innerHeight)) {
           document.querySelectorAll('[style*="view-transition-name"]').forEach((el) => { el.style.viewTransitionName = ''; });

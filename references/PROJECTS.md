@@ -84,7 +84,7 @@ A directory of Aklan's major hotlines by agency and municipality, within the vol
 - 501 phone numbers, 16 categories (datasets), and 17 municipalities, as stated on the site's About page (data updated November 10, 2026; read December 24, 2026)
 - Browse by town or category, search offices, and tap a number to call
 - Verified badge on checked offices; the site states that most numbers have not been checked yet
-- CI with unit-test, e2e-test, and security-scan jobs
+- CI with unit-test, e2e-test, ui-test, and security-scan jobs
 
 ## Kofi
 

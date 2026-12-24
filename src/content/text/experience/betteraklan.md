@@ -9,7 +9,8 @@ date: October 2026 – Present
 logo: { path: /images/betteraklan-logo.webp, alt: BetterAklan logo, width: 512, height: 512 }
 facts:
   - { value: 10+, label: developers use the pipeline }
-  - { value: "3", label: "CI jobs: unit, e2e, security" }
+  - { value: "4", label: "CI jobs: unit, e2e, UI, security" }
+  - { value: 500+, label: hotlines in the directory }
 ---
 
 - Built the GitHub Actions CI pipeline that carries each change through code review, testing, and release.

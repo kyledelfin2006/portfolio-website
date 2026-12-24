@@ -302,7 +302,7 @@ body:has(.cert-dialog[open]) { overflow: hidden; }
 /* Projects: featured work pairs a real screen with its form; the rest stand on their form alone. */
 .project-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0 var(--space-5); }
 .entries.project-grid > article { padding: 0; border: 0; }
-.project-card { display: grid; grid-column: 1 / -1; align-content: start; gap: var(--space-5); min-width: 0; margin-bottom: var(--space-8); }
+.project-card { display: grid; grid-column: 1 / -1; align-content: start; gap: var(--space-5); min-width: 0; margin-bottom: var(--space-9); }
 .project-grid > :last-child { margin-bottom: 0; }
 .project-visual { display: grid; order: -1; min-width: 0; container-type: inline-size; }
 .project-card-body { display: flex; flex-direction: column; align-items: flex-start; min-width: 0; }

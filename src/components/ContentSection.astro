@@ -10,6 +10,6 @@ const { section, heading, ariaLabel, description, core, usedInLabel, moreLabel }
 ---
 {section === 'education' && <Education heading={heading} ariaLabel={ariaLabel} id={section} description={description} />}
 {section === 'experience' && <Experience heading={heading} ariaLabel={ariaLabel} id={section} description={description} />}
-{section === 'projects' && <Projects heading={heading} ariaLabel={ariaLabel} id={section} description={description} />}
+{section === 'projects' && <Projects heading={heading} ariaLabel={ariaLabel} id={section} description={description} featuredOnly />}
 {section === 'skills' && <Skills heading={heading} ariaLabel={ariaLabel} id={section} description={description} core={core} usedInLabel={usedInLabel} moreLabel={moreLabel} />}
 {section === 'honors' && <Honors heading={heading} id={section} description={description} />}

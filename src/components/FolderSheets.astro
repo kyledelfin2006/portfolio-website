@@ -1,7 +1,7 @@
 ---
 import { contentId, getEntries, getRequiredEntry } from '../content/load';
 const { data: site } = await getRequiredEntry('site', 'site');
-const projects = await getEntries('project');
+const projects = (await getEntries('project')).filter(({ data }) => data.featured);
 const path = Astro.url.pathname.replace(/\/?$/, '/');
 const sheets = projects.map((project) => ({
   label: project.data.shortTitle ?? project.data.title,

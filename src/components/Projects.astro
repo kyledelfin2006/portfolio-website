@@ -4,9 +4,9 @@ import SectionHeading from './SectionHeading.astro';
 import Facts from './Facts.astro';
 import Record from './Record.astro';
 import { withStats } from '../content/stats';
-interface Props { heading: string; ariaLabel: string; id?: string; description?: string; pageTitle?: boolean; }
-const { heading, ariaLabel, id, description, pageTitle } = Astro.props;
-const projects = await getEntries('project');
+interface Props { heading: string; ariaLabel: string; id?: string; description?: string; pageTitle?: boolean; featuredOnly?: boolean; }
+const { heading, ariaLabel, id, description, pageTitle, featuredOnly = false } = Astro.props;
+const projects = (await getEntries('project')).filter(({ data }) => !featuredOnly || data.featured);
 const { data: site } = await getRequiredEntry('site', 'site');
 const base = import.meta.env.BASE_URL;
 // Smaller cards share a row in threes, or in twos when three would leave a gap.

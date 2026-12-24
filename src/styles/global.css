@@ -22,8 +22,8 @@
   --dur-instant: 80ms; --dur-fast: 150ms; --dur-base: 250ms; --dur-slow: 450ms;
   --ease-out: cubic-bezier(.16, 1, .3, 1); --ease-in-out: cubic-bezier(.65, 0, .35, 1);
   /* Primary action and focus (not yet used by components; Phase 1-2) */
-  /* Folder green: the open tab and the folder edge only, the same in both themes. */
-  --folder: #86ab6a; --folder-ink: #12180d;
+  /* Folder green: the edge between the project sheets and the photo, the same in both themes. */
+  --folder: #86ab6a;
   --cta: #2f5a1f; --cta-ink: #faf8f1; --cta-hover: #244a17; --focus: #2f5a1f;
 }
 :root.dark {
@@ -57,119 +57,77 @@ button { padding: 0; border: 0; background: none; color: inherit; font: inherit;
 .document-shell { position: relative; z-index: 1; width: min(100%, 1240px); margin: 0 auto; padding: var(--space-6) var(--space-4) var(--space-7); }
 .credential-link::before { display: inline-block; transition: transform var(--transition); }
 .credential-link:is(:hover, :focus-visible)::before { transform: translate(2px, -2px); }
-/* Header: a folder. Tabs navigate, sheets open case studies, the front introduces Kyle. */
-.folder { font-stretch: var(--narrow); }
-.folder-top { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--space-5); }
-.folder ul { display: flex; margin: 0; padding: 0; list-style: none; }
-.folder li { position: relative; display: flex; align-items: flex-end; margin: 0; }
-.folder li::marker { content: ""; }
-.folder a:active, #theme-toggle:active { transform: none; }
-.folder-tabs { isolation: isolate; }
-.folder-tabs a { display: flex; align-items: center; min-height: 48px; margin-right: -16px; padding: 0 var(--space-6); color: var(--ink); background: var(--surface-strong); clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 100%, 0 100%); font-size: 20px; font-weight: 650; text-decoration: none; }
-/* Each tab overlaps the next; the current one is in front. */
-.folder-tabs li:nth-child(1) { z-index: 3; }
-.folder-tabs li:nth-child(2) { z-index: 2; }
-.folder-tabs li:has([aria-current]) { z-index: 4; }
-.folder-tabs a:hover { color: var(--ink); background: color-mix(in srgb, var(--surface-strong) 85%, var(--ink)); }
-.folder-tabs a:focus-visible { outline: 3px solid var(--ink); outline-offset: -6px; }
-.folder-tabs [aria-current], .folder-tabs [aria-current]:hover { min-height: 57px; margin-bottom: -1px; color: var(--folder-ink); background: var(--folder); }
-.folder-tabs [aria-current]:focus-visible { outline-color: var(--folder-ink); }
-/* Sheets run behind the front, so lifting one never shows its lower edge. */
+/* Header: one row. The name links home; the current page is underlined. */
+.site-header { display: flex; align-items: center; gap: var(--space-2) var(--space-5); padding-bottom: var(--space-3); border-bottom: var(--rule-width) solid var(--rule); }
+.site-name { display: inline-flex; align-items: center; min-height: var(--control-h); margin-right: auto; font-size: 24px; font-stretch: var(--narrow); font-weight: 700; letter-spacing: -.01em; line-height: 1; text-decoration: none; }
+.site-nav ul { display: flex; gap: var(--space-5); margin: 0; padding: 0; list-style: none; }
+.site-nav li { margin: 0; }
+.site-nav li::marker { content: ""; }
+.site-nav a { display: flex; align-items: center; min-height: var(--control-h); min-width: var(--control-h); justify-content: center; font-size: 17px; font-weight: 500; text-decoration: none; }
+.site-nav a:hover { text-decoration: underline; }
+.site-nav [aria-current] { box-shadow: inset 0 -3px var(--accent-ink); }
+.site-nav a:active, .folder-sheets a:active, #theme-toggle:active { transform: none; }
+/* Project sheets: each opens a case study. */
+.folder-sheets { display: flex; margin: 0; padding: 0; font-stretch: var(--narrow); list-style: none; }
+.folder-sheets li { display: flex; flex: 1; align-items: flex-end; margin: 0; }
+.folder-sheets li::marker { content: ""; }
+/* Sheets run behind the photo, so lifting one never shows its lower edge. */
 .folder-sheets li + li { margin-left: -4px; }
-.folder-sheets a { min-height: 60px; margin-bottom: -16px; padding: 10px 14px 0; color: var(--print); background: var(--paper); font-size: 17px; font-weight: 650; text-decoration: none; transition: translate var(--dur-base) var(--ease-out); }
+.folder-sheets a { width: 100%; min-height: 60px; margin-bottom: -16px; padding: 10px 2px 0; text-align: center; color: var(--print); background: var(--paper); font-size: 16px; font-weight: 650; text-decoration: none; transition: translate var(--dur-base) var(--ease-out); }
 .folder-sheets li:nth-child(5n + 1) a { min-height: 68px; }
 .folder-sheets li:nth-child(5n + 3) a { min-height: 72px; }
 .folder-sheets li:nth-child(5n + 4) a { min-height: 64px; }
 .folder-sheets a:hover { color: var(--print); }
 .folder-sheets a:is(:hover, :focus-visible, [aria-current]) { translate: 0 -10px; }
 .folder-sheets a:focus-visible { outline: 3px solid var(--print); outline-offset: -5px; }
-.folder-front { position: relative; z-index: 2; display: grid; grid-template-columns: minmax(0, 1fr) auto; border: var(--rule-width) solid var(--rule-strong); border-top: 6px solid var(--folder); color: var(--ink); background: var(--surface); }
-.folder-front a { color: inherit; text-decoration-color: currentColor; }
-.folder-front :is(a, button):focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
-.folder-copy { display: flex; flex-direction: column; justify-content: space-between; gap: 28px; min-width: 0; padding: 28px var(--space-6) var(--space-6); }
-h1.folder-name { font-size: clamp(60px, 13vw, 164px); font-stretch: 66%; font-weight: 780; letter-spacing: -.025em; line-height: .84; }
-.folder-name span { display: block; white-space: nowrap; }
-.folder-label { display: grid; grid-template-columns: auto minmax(0, 1fr); border-top: 1px solid var(--rule); font-stretch: 100%; }
-.folder-label > div { display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; align-items: baseline; column-gap: var(--space-5); padding: 11px 0; }
-.folder-label > div + div { border-top: 1px solid var(--rule); }
-.folder-label dt { color: var(--muted); font-size: 16px; }
-.folder-label dd { font-size: 19px; font-weight: 500; line-height: 1.35; }
-.folder-links { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-5); }
-.folder-links a { display: inline-flex; align-items: center; min-height: var(--control-h); font-size: 17px; font-stretch: 100%; }
-.folder-front .folder-email { padding: 0 22px; color: var(--canvas); background: var(--ink); font-weight: 650; text-decoration: none; }
-.folder-email:hover { text-decoration: underline; }
-/* The photo is always 1:1, so the face is never cropped. */
-.folder-photo { align-self: end; width: 200px; height: auto; margin: 0 var(--space-6) var(--space-6) 0; aspect-ratio: 1; filter: grayscale(1) contrast(1.08); }
-/* The icon shows the theme you would switch to. Its right edge meets the card margin; the button is 44px. */
-#theme-toggle { position: absolute; top: 2px; right: calc(var(--space-6) - 13px); display: grid; place-items: center; width: var(--control-h); height: var(--control-h); color: var(--muted); }
+/* The icon shows the theme you would switch to. The button is 44px. */
+#theme-toggle { margin-right: -13px; display: grid; place-items: center; width: var(--control-h); height: var(--control-h); color: var(--muted); }
 #theme-toggle:is(:hover, :focus-visible) { color: var(--ink); }
 #theme-toggle:focus-visible { outline-width: 2px; outline-offset: -7px; }
 #theme-toggle svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 :root.dark #theme-toggle .icon-moon, :root:not(.dark) #theme-toggle .icon-sun { display: none; }
-/* From 720px everything keeps one 32px margin, with a little more above for the theme icon.
-   From 1100px the name spans the card and the photo is as tall as the label and link rows. */
-@media screen and (min-width: 720px) {
-  .folder-front:not(.is-closed) { container-type: inline-size; grid-template: "name photo" "label label" "links links" / minmax(0, 1fr) auto; gap: var(--space-5) var(--space-6); padding: 44px var(--space-6) var(--space-6); }
-  .folder-copy { display: contents; }
-  h1.folder-name { grid-area: name; align-self: end; }
-  .folder-label { grid-area: label; }
-  .folder-links { grid-area: links; }
-  .folder-photo { grid-area: photo; width: 160px; margin: 0; }
-}
-@media screen and (min-width: 1100px) {
-  .folder-front:not(.is-closed) { grid-template: "name name" "label photo" "links photo" / minmax(0, 1fr) auto; }
-  h1.folder-name { margin-bottom: .13em; font-size: 17.93cqi; }
-  h1.folder-name span { display: inline; }
-  .folder-photo { width: 216px; }
-}
-/* Inner pages: the same folder, closed down to one line. */
-.folder-front.is-closed { grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 0 28px; min-height: 68px; padding: var(--space-3) var(--space-3) var(--space-3) var(--space-5); }
-.is-closed .folder-name { display: flex; align-items: center; min-height: var(--control-h); font-size: 30px; font-weight: 750; letter-spacing: -.015em; line-height: 1; text-decoration: none; }
-.is-closed .folder-name:hover { text-decoration: underline; }
-.folder-address { justify-self: start; display: inline-flex; align-items: center; min-height: var(--control-h); font-size: 17px; font-stretch: 100%; }
-.is-closed #theme-toggle { position: static; }
-@media (prefers-reduced-motion: no-preference) {
-  :root.file-sheets .folder-sheets li { animation: file-in 420ms var(--ease-out) backwards; animation-delay: calc(var(--i) * 45ms); }
-  @keyframes file-in { from { translate: 0 72px; } }
-}
-@media (max-width: 999px) {
-  .folder-top { flex-direction: column-reverse; align-items: stretch; gap: 0; }
-  .folder-top > nav:first-child { position: relative; z-index: 1; }
-  .folder-sheets li { flex: 1; }
-  .folder-sheets a { width: 100%; text-align: center; }
-}
-@media (max-width: 719px) {
-  .folder-tabs a { padding: 0 var(--space-5); font-size: 18px; }
-  .folder-sheets a { padding-inline: 2px; font-size: 14px; }
-  .folder-front:not(.is-closed) { grid-template-columns: minmax(0, 1fr); }
-  .folder-copy { gap: var(--space-5); padding: var(--space-5) var(--space-4) var(--space-4); }
-  h1.folder-name { font-size: clamp(56px, 20.5vw, 130px); }
-  .folder-photo { order: -1; width: 96px; margin: var(--space-4) 0 0 var(--space-4); }
-  .folder-label > div { column-gap: 12px; }
-  .folder-label dt { font-size: 14px; }
-  .folder-label dd { font-size: 16px; }
-  .folder-front:not(.is-closed) #theme-toggle { right: calc(var(--space-4) - 13px); }
-  .folder-front.is-closed { grid-template-columns: minmax(0, 1fr) auto; padding: var(--space-3) var(--space-3) var(--space-1) var(--space-4); }
-  .is-closed .folder-name { font-size: 26px; }
-  .is-closed .folder-address { grid-area: 2 / 1 / auto / -1; }
+@media (max-width: 559px) {
+  .site-header { flex-wrap: wrap; row-gap: 0; padding-bottom: 0; }
+  .site-nav { order: 3; width: 100%; }
 }
 main { margin-top: var(--space-6); }
 .content-page main { margin-top: var(--space-5); }
-.section-navigator { margin-bottom: var(--space-4); border: var(--rule-width) solid var(--rule-strong); background: var(--surface); font-size: var(--step--2); }
-.section-navigator ol { display: grid; grid-template-columns: repeat(var(--section-count), minmax(0, 1fr)); margin: 0; padding: 0; list-style: none; }
-.section-navigator li { min-width: 0; margin: 0; border-right: var(--rule-width) solid var(--rule); }
-.section-navigator li:last-child { border-right: 0; }
+/* Introduction: words on the left, the photo with the project sheets behind it on the right. */
+.home-intro { display: grid; align-items: center; gap: var(--space-5) clamp(32px, 5vw, 64px); margin-block: var(--space-7) var(--space-6); }
+.home-statement { max-width: 12em; font-size: clamp(2.375rem, 1.3rem + 4.4vw, 4.75rem); font-stretch: var(--narrow); font-weight: 700; letter-spacing: -.025em; word-spacing: .05em; line-height: 1; text-wrap: balance; }
+.home-photo { position: relative; width: 112px; height: auto; aspect-ratio: 1; filter: grayscale(1) contrast(1.08); }
+/* The folder edge is drawn over the photo, because the photo filter would turn its own border gray. */
+.home-sheets { position: relative; }
+.home-sheets::after { position: absolute; z-index: 1; top: 100%; left: 0; width: 100%; height: 6px; content: ""; background: var(--folder); }
+.home-detail { max-width: 36em; margin-top: var(--space-4); font-size: 19px; line-height: 1.5; }
+.home-actions, .home-links { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-3); margin-top: var(--space-5); }
+.home-links { gap: 0 var(--space-5); margin-top: var(--space-2); }
+.home-links a, .home-actions a { display: inline-flex; align-items: center; min-height: var(--control-h); font-size: 17px; }
+.home-actions a { min-height: 48px; padding: 0 22px; border: var(--rule-width) solid var(--ink); font-weight: 650; text-decoration: none; }
+.home-actions a:hover { color: var(--ink); text-decoration: underline; }
+.home-actions .home-email, .home-actions .home-email:hover { color: var(--canvas); background: var(--ink); }
+/* On phones the project cards follow directly, so only the photo stays, above the words. */
+@media screen and (max-width: 719px) { .home-side { order: -1; } .home-sheets { display: none; } }
+@media screen and (min-width: 720px) { .home-intro { grid-template-columns: minmax(0, 1fr) clamp(272px, 25vw, 300px); } .home-photo { width: 100%; } }
+/* First visit in a tab: words rise into place while the sheets file in. Everything is usable throughout. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  .play-intro .home-statement { animation: intro-rise 520ms var(--ease-out) backwards; }
+  .play-intro .folder-sheets li { animation: file-in 480ms var(--ease-out) backwards; animation-delay: calc(120ms + var(--i) * 55ms); }
+  @keyframes intro-rise { from { clip-path: inset(0 0 100% 0); translate: 0 32px; } to { clip-path: inset(0 0 -20% 0); } }
+  @keyframes file-in { from { translate: 0 80px; } }
+}
+.section-navigator { margin-bottom: var(--space-6); font-size: var(--step--1); }
+.section-navigator ol { display: flex; flex-wrap: wrap; gap: 0 var(--space-5); margin: 0; padding: 0; list-style: none; }
+.section-navigator li { margin: 0; }
 .section-navigator li::marker { content: ""; }
-.section-navigator a { display: flex; align-items: center; justify-content: center; min-height: 44px; padding: var(--space-2) var(--space-3); color: var(--ink); text-align: center; text-decoration: none; }
-.section-navigator a:hover { color: var(--ink); background: var(--surface-strong); }
-.section-navigator a:focus-visible { outline-offset: -4px; }
-.section-navigator a[aria-current="true"] { background: var(--surface-strong); box-shadow: inset 0 -2px var(--accent-ink); }
+.section-navigator a { display: flex; align-items: center; min-height: var(--control-h); color: var(--muted); text-decoration: none; }
+.section-navigator a:hover { color: var(--ink); text-decoration: underline; }
+.section-navigator a[aria-current="true"] { color: var(--ink); box-shadow: inset 0 -2px var(--accent-ink); }
 @media (prefers-contrast: more) { :root { --muted: #3f4239; --rule: #282a23; } :root.dark { --muted: #d2d5c8; --rule: #aeb2a4; } }
 .resume-sections > section, .about-sections > section, .case-study { scroll-margin-top: var(--space-4); }
-.resume-sections, .about-sections { display: grid; gap: var(--space-5); }
-.resume-sections > section, .case-header, .case-body { border: var(--rule-width) solid var(--rule-strong); background: var(--surface); }
-.resume-sections > section { padding: var(--space-5); }
-/* About and Projects sit on the page itself, without boxes. */
+.resume-sections, .about-sections { display: grid; gap: var(--space-8); }
+.case-header, .case-body { border: var(--rule-width) solid var(--rule-strong); background: var(--surface); }
+/* Page sections sit on the page itself, without boxes. */
 .about-sections { gap: var(--space-9); }
 :is(.about-sections, .projects-page) { margin-block: var(--space-7) var(--space-9); }
 .section-head { position: relative; margin: 0 0 var(--space-5); padding-bottom: var(--space-3); border-bottom: var(--rule-width) solid var(--rule); }
@@ -611,7 +569,9 @@ footer { display: flex; justify-content: space-between; gap: var(--space-4); mar
 @media (max-width: 639px) {
   .route-label { padding-inline: var(--space-4); }
   .document-shell { padding-top: var(--space-4); }
-  .resume-sections > section { padding: var(--space-4); }
+  .home-intro { margin-block: var(--space-5); }
+  .home-actions a { padding-inline: var(--space-4); }
+  .section-navigator { margin-bottom: var(--space-5); }
   .about-sections { gap: var(--space-8); }
   .section-head { margin-bottom: var(--space-4); }
   .split-row { flex-direction: column; align-items: flex-start; gap: var(--space-1); }
@@ -634,11 +594,6 @@ footer { display: flex; justify-content: space-between; gap: var(--space-4); mar
   .core-skills > li { padding-inline: var(--space-3); }
   .skill-lines > div { grid-template-columns: 1fr; }
   .case-header, .case-body { padding: var(--space-5) var(--space-4); }
-  .section-navigator ol { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .section-navigator li:nth-child(2) { border-right: 0; }
-  .section-navigator li:nth-child(n + 3) { border-top: var(--rule-width) solid var(--rule); }
-  .section-navigator li:last-child:nth-child(odd) { grid-column: 1 / -1; }
-  .section-navigator a { justify-content: flex-start; padding-left: var(--space-4); text-align: left; }
   .case-toc { padding: var(--space-3) var(--space-4); }
   .case-toc ol { display: grid; gap: var(--space-1); }
   .case-toc a { min-height: 44px; }
@@ -664,19 +619,18 @@ footer { display: flex; justify-content: space-between; gap: var(--space-4); mar
   body::before, .no-print, .skip-link, .section-navigator, .section-note, .case-toc, .route-reveal { display: none !important; }
   .document-shell { max-width: none; padding: 0; margin: 0; animation: none; }
   .resume-sections > section, .about-sections > section, .case-header, .case-body { background: #fff; }
-  .folder-front, .folder-front.is-closed { display: flex; justify-content: space-between; gap: 5mm; min-height: 0; padding: 0 0 3mm; border: 0; border-bottom: 1px solid #000; color: #000; background: none; }
-  .folder-copy { flex: 1; justify-content: flex-start; gap: 1.5mm; padding: 0; }
-  h1.folder-name, .is-closed .folder-name { font: 700 22pt/1 var(--font); letter-spacing: -.025em; }
-  h1.folder-name span { display: inline; }
-  .folder-label { display: block; border: 0; }
-  .folder-label > div, .folder-label > div + div { display: block; padding: 0; border: 0; }
-  .folder-label dt { display: none; }
-  .folder-label dd { font-size: 10pt; font-style: normal; }
-  .is-closed .folder-name { min-height: 0; }
-  .folder-links { gap: 0 4mm; }
-  .folder-links .print-only { display: inline !important; }
-  .folder-links :is(a, span), .folder-address { min-height: 0; font: 9pt var(--font); }
-  .folder-photo { flex: none; order: 0; margin: 0; width: 25.4mm; height: 25.4mm; filter: grayscale(1) !important; }
+  .site-header { justify-content: space-between; gap: 5mm; padding: 0 0 3mm; border-bottom: 1px solid #000; }
+  .site-name { min-height: 0; font: 700 22pt/1 var(--font); letter-spacing: -.025em; }
+  .site-address.print-only { display: inline !important; font: 9pt var(--font); }
+  /* Main: the one-inch photo sits beside the name, detail and contact lines, above one shared rule. */
+  .resume-page .site-header { padding: 0; border: 0; }
+  .home-photo { position: absolute; top: 0; right: 0; width: 25.4mm; height: 25.4mm; filter: grayscale(1) !important; }
+  .resume-page main { margin-top: 1.5mm; }
+  .home-intro { display: block; min-height: 20mm; margin: 0 0 4mm; padding: 0 31mm 3mm 0; border-bottom: 1px solid #000; }
+  .home-detail { max-width: none; margin: 0; font-size: 10pt; line-height: 1.25; text-wrap: balance; }
+  .home-links { gap: 0 4mm; margin-top: 1.5mm; }
+  .home-links .print-only { display: inline !important; }
+  .home-links :is(a, span) { min-height: 0; font: 9pt var(--font); }
   main { margin-top: 4mm; }
   .resume-sections, .about-sections { display: flex; flex-direction: column; gap: 4mm; }
   .resume-sections > section, .about-sections > section { padding: 0; border: 0; }

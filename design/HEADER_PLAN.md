@@ -1,5 +1,7 @@
 # Header plan: the project folder
 
+> Superseded in December 2026. The header is now one plain row. Only the project sheets and their colors remain, behind the photo in Main’s introduction; see `DOCUMENTATION.md`.
+
 Status: built on `redesign-about-projects`. Kyle approved all three decisions below, then asked for less green and only the DevGuild role. The built version keeps green on the open tab and the folder edge, uses the theme’s surface colors for the front, and shows the portrait in plain black and white. The mockup and the color section below show the first version.
 
 Mockup: open `design/header-mockup.html` in a browser. It shows Main, About, and a case study. It is a design reference; the site does not load it.

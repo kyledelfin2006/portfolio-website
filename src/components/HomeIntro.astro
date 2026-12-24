@@ -1,0 +1,25 @@
+---
+// Main opens with what Kyle does, who he is, and how to reach him. Beside it, the project sheets file in behind his photo.
+import FolderSheets from './FolderSheets.astro';
+import { getRequiredEntry } from '../content/load';
+const { data: site } = await getRequiredEntry('site', 'site');
+const base = import.meta.env.BASE_URL;
+---
+<div class="home-intro">
+  <div class="home-copy">
+    <h1 class="home-statement no-print">{site.intro.statement}</h1>
+    <p class="home-detail">{site.intro.detail}</p>
+    <div class="home-actions no-print">
+      <a class="home-email" href={`mailto:${site.email}`}>{site.contactActions.email}</a>
+      <a class="home-resume" href={`${base}resume.pdf`} target="_blank" rel="noopener">{site.contactActions.resume}</a>
+    </div>
+    <div class="home-links">
+      <span class="print-only">{site.email}</span>
+      {site.profiles.map(({ label, url }) => <a href={url} target="_blank" rel="noopener noreferrer">{label}</a>)}
+    </div>
+  </div>
+  <div class="home-side">
+    <div class="home-sheets no-print"><FolderSheets /></div>
+    <img class="home-photo" src={`${base}1x1-bw.jpg`} alt={site.portraitAlt} width="512" height="512" loading="eager" />
+  </div>
+</div>

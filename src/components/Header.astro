@@ -1,39 +1,26 @@
 ---
-// The header is the folder the project forms live in: tabs navigate, sheets open case studies.
-import FolderTabs from './FolderTabs.astro';
-import FolderSheets from './FolderSheets.astro';
+// One row on every page: the name links home, then the main navigation and the theme button.
 import ThemeToggle from './ThemeToggle.astro';
 import { getRequiredEntry } from '../content/load';
 interface Props { resume?: boolean; }
 const { resume = false } = Astro.props;
 const { data: site } = await getRequiredEntry('site', 'site');
 const base = import.meta.env.BASE_URL;
-const isCaseStudy = /\/projects\/[^/]+\/?$/.test(Astro.url.pathname);
-// Below 1100px the last name gets its own line.
-const names = site.fullName.split(' ');
-const lastName = names.pop();
+const path = Astro.url.pathname.replace(/\/?$/, '/');
+const projects = `${base}projects/`;
+const links = [
+  { label: site.navigation.main, href: base },
+  { label: site.navigation.about, href: `${base}about/` },
+  { label: site.navigation.projects, href: projects },
+];
+// A case study is inside Projects, so that link is current without being the page itself.
+const current = (href: string) => path === href ? 'page' : href === projects && path.startsWith(projects) ? 'true' : undefined;
 ---
-<header class="folder">
-  <div class="folder-top no-print">
-    <FolderTabs />
-    {(resume || isCaseStudy) && <FolderSheets />}
-  </div>
-  {resume ? <div class="folder-front">
-    <div class="folder-copy">
-      <h1 class="folder-name"><span>{names.join(' ')}</span> <span>{lastName}</span></h1>
-      <dl class="folder-label">{site.label.map(({ title, text }) => <div><dt>{title}</dt><dd>{text}</dd></div>)}</dl>
-      <div class="folder-links">
-        <a class="folder-email no-print" href={`mailto:${site.email}`}>{site.contactActions.email}</a>
-        <span class="print-only">{site.email}</span>
-        <a class="no-print" href={`${base}resume.pdf`} target="_blank" rel="noopener">{site.contactActions.resume}</a>
-        {site.profiles.map(({ label, url }) => <a href={url} target="_blank" rel="noopener noreferrer">{label}</a>)}
-      </div>
-    </div>
-    <img class="folder-photo" src={`${base}1x1-bw.jpg`} alt={site.portraitAlt} width="512" height="512" loading="eager" />
-    <ThemeToggle labels={site.theme} />
-  </div> : <div class="folder-front is-closed">
-    <a class="folder-name" href={base}>{site.fullName}</a>
-    <a class="folder-address" href={`mailto:${site.email}`}>{site.email}</a>
-    <ThemeToggle labels={site.theme} />
-  </div>}
+<header class="site-header">
+  <a class="site-name" href={base}>{site.fullName}</a>
+  {!resume && <span class="site-address print-only">{site.email}</span>}
+  <nav class="site-nav no-print" aria-label={site.navigationAriaLabel}>
+    <ul>{links.map(({ label, href }) => <li><a href={href} aria-current={current(href)}>{label}</a></li>)}</ul>
+  </nav>
+  <ThemeToggle labels={site.theme} />
 </header>

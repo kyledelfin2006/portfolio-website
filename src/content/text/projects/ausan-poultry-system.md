@@ -5,7 +5,7 @@ shortTitle: Ausan
 description: Stock, deliveries, and finance in one shared record for a two-branch poultry supplier.
 homeSummary: One shared record of stock, deliveries, and money for a two-branch poultry supplier.
 projectCategory: Stock, delivery & finance
-stack: [Java 25, Spring Boot, React, TypeScript, PostgreSQL 17, Docker, Flyway, Spring Security, Spring Data JPA, Tailwind CSS, TanStack Query, JUnit 5, Testcontainers, ArchUnit, JaCoCo, OpenAPI, GitHub Actions, CI/CD, Maven]
+stack: [Java 25, Spring Boot, React, TypeScript, PostgreSQL 17, Docker, Flyway, Spring Security, Spring Data JPA, Spring MVC, Hibernate, REST APIs, SQL, TanStack Query, JUnit 5, Testcontainers, JaCoCo, OpenAPI, GitHub Actions, CI/CD, Maven, Docker Compose, Git, Tailwind CSS, ArchUnit]
 repository: https://github.com/kyledelfin2006/ausan-poultry-system
 client: { name: Ausan Agri Trading, url: https://www.facebook.com/ausanfarm }
 logo: { path: images/ausan-logo.webp, alt: Ausan Poultry System logo, width: 512, height: 512 }

@@ -4,7 +4,7 @@ fullName: Aldrin Kyle Delfin
 shortName: Kyle Delfin
 intro:
   statement: I build backend systems for needs that exist today.
-  detail: I’m Kyle Delfin, a backend developer and second-year Software Engineering student in Aklan, Philippines. I co-founded DevGuild, a community of more than 30 student developers.
+  detail: I’m Kyle Delfin, a backend developer and second-year Software Engineering student in Aklan, Philippines. I co-founded DevGuild, a community of more than 40 student developers.
 email: kyle.delfin.dev@gmail.com
 portraitAlt: Aldrin Kyle Delfin
 navigationAriaLabel: Main navigation

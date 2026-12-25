@@ -8,7 +8,7 @@ organizationFullName: ASU Developers’ Guild
 date: August 2026 – Present
 logo: { path: /images/devguild-logo.png, alt: DevGuild logo, width: 3162, height: 3162 }
 facts:
-  - { value: 30+, label: student developers }
+  - { value: 40+, label: student developers }
   - { value: "3", label: groups on shared Docker workflows }
   - { value: 10+, label: projects }
 turnaround:

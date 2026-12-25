@@ -39,8 +39,10 @@ No graduation date, GPA, or academic distinction is currently established.
 - Role: Software Developer
 - Dates: October 2026 – Present
 - Organization: Volunteer-run, open-source community portal for the Province of Aklan, <https://betteraklan.org/>
+- Purpose: Free civic tech portal that organizes public services, local government information, tourism guides, and open budget data in plain language; part of the BetterGov.ph movement and not an official government site
 - CI: Built the GitHub Actions CI pipeline with unit-test, e2e-test, ui-test, and security-scan jobs, used by 10+ developers across planning, code review, testing, and release
 - DevSecOps: Built the pipeline behind the scenes so every update ships smoothly, reliably, and securely
+- Tools used: TypeScript, React, REST APIs, GitHub Actions, CI/CD, Git, Linux, Postman, OpenAPI, and Swagger, as stated by the owner (December 25, 2026)
 - Product work: Developed the Hotlines section, covering all major Aklan hotlines by agency and municipality
 
 ### FlyRank
@@ -53,7 +55,9 @@ No graduation date, GPA, or academic distinction is currently established.
 - Full name: ASU Developers' Guild
 - Role: Co-Founder
 - Organization: Student-led developer community based in Aklan
-- Community size: More than 30 student developers
+- Community size: More than 40 student developers; grew from 19 to 40+ members, with 9 student officers and faculty advisers, as stated by the owner (December 25, 2026)
+- Standing: Officially accredited by the university, under the College of Computer Studies at Aklan State University – Kalibo; the first developer organization in the university and the province, as stated by the owner (December 25, 2026)
+- Current focus: Deploying what members build so fishers, farmers, and communities in Aklan use it
 - Projects: 10+, as stated by the owner (December 25, 2026)
 - Purpose: Work with startups to build software, solve practical problems, and learn modern engineering workflows and industry tools
 - Leadership: Managed and mentored members while improving team workflows, DevOps practices, and automation pipelines

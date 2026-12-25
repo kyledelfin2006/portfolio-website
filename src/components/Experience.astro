@@ -15,11 +15,12 @@ const projectFor = (slug: string) => {
 <section id={id} class="experience" aria-label={ariaLabel}>
   <SectionHeading title={heading} description={description} />
   <div class="entries roles">
-    {await Promise.all(entries.map(async ({ data, render }) => {
+    {await Promise.all(entries.map(async (entry) => {
+      const { data, render } = entry;
       const { Content } = await render();
       const project = data.project && projectFor(data.project);
       const { turnaround } = data;
-      return <article class="role">
+      return <article class="role" id={`role-${contentId(entry).split('/').at(-1)}`}>
         <div class="role-org">
           {data.logo && <span class="role-logo"><img src={`${base}${data.logo.path.replace(/^\//, '')}`} alt="" width={data.logo.width} height={data.logo.height} loading="lazy" decoding="async" /></span>}
           <div><p class="role-name">{data.organization}</p>{data.organizationFullName && <p class="role-full-name">{data.organizationFullName}</p>}{data.date && <p class="role-date">{data.date}</p>}</div>

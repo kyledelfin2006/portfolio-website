@@ -72,7 +72,7 @@ Libro uses explicit DTOs at the API boundary, centralized handling for applicati
 | Category | Emergency and public hotline directory |
 | Website | <https://hotlines.betteraklan.org/>, part of <https://betteraklan.org/> |
 | Repository | Private; do not link it |
-| Technologies | TypeScript, React, GitHub Actions |
+| Technologies | TypeScript, React, REST APIs, GitHub Actions, CI/CD, Git, Linux, Postman, OpenAPI, Swagger; the same stack as BetterAklan, as stated by the owner (December 25, 2026) |
 | Kyle's part | Developed the Hotlines section and built the GitHub Actions CI pipeline; BetterAklan itself is a team project |
 
 ### Summary

@@ -5,7 +5,7 @@ shortTitle: Hotlines
 description: Aklan’s major hotlines in one directory, by agency and municipality. Part of BetterAklan, a volunteer-run community portal.
 homeSummary: Aklan’s major hotlines in one directory, by agency and municipality.
 projectCategory: Emergency & public hotlines
-stack: [TypeScript, React, GitHub Actions]
+stack: [TypeScript, React, REST APIs, GitHub Actions, CI/CD, Git, Linux, Postman, OpenAPI, Swagger]
 website: https://hotlines.betteraklan.org/
 logo: { path: images/betteraklan-logo.webp, alt: BetterAklan logo, width: 512, height: 512 }
 record: { form: directory, color: yellow, title: Hotline directory }

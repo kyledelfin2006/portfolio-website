@@ -6,7 +6,7 @@ export type Source = { id: string; kind: 'project' | 'role'; label: string; shor
 const bare = (name: string) => name.replace(/\s+v?\d[\d.]*\+?$/i, '').toLowerCase();
 const escapeRegExp = (value: string) => value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
-/** Finds where a skill was used, from the content itself: project stacks and write-ups, and experience facts and write-ups. */
+/** Finds where a skill was used, from the content itself: project and role stacks and write-ups, and experience facts. */
 export async function getEvidence() {
   const base = import.meta.env.BASE_URL;
   const asset = (path?: string) => path && base + path.replace(/^\//, '');
@@ -21,7 +21,7 @@ export async function getEvidence() {
     ...roles.map((role) => {
       const { data } = role;
       const source: Source = { id: contentId(role).split('/').at(-1)!, kind: 'role', label: data.organization, shortLabel: data.organization, href: `${base}#experience`, logo: asset(data.logo?.path) };
-      return { source, stack: [] as string[], text: [role.body, ...(data.facts ?? []).map(({ label }) => label)].join(' ') };
+      return { source, stack: (data.stack ?? []).map(bare), text: [role.body, ...(data.facts ?? []).map(({ label }) => label)].join(' ') };
     }),
   ];
   return {

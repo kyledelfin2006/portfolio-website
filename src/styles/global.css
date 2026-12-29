@@ -25,6 +25,11 @@
   /* Folder green: the edge between the project sheets and the photo, the same in both themes. */
   --folder: #86ab6a;
   --cta: #2f5a1f; --cta-ink: #faf8f1; --cta-hover: #244a17; --focus: #2f5a1f;
+  /* Pointer shapes. Data URIs cannot read variables, so each theme repeats its colours. */
+  --cursor-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32'%3E%3Cpath d='M3 3V22L8 17.5H17.5Z' fill='%231a1b17' stroke='%23faf8f1' stroke-width='1.5'/%3E%3C/svg%3E") 3 3, auto;
+  --cursor-link: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32'%3E%3Cpath d='M3 3V22L8 17.5H17.5Z' fill='%233e6c2d' stroke='%23faf8f1' stroke-width='1.5'/%3E%3Cpath d='M3 25H18V28H3Z' fill='%233e6c2d' stroke='%23faf8f1' stroke-width='1.5'/%3E%3C/svg%3E") 3 3, pointer;
+  --cursor-text: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32'%3E%3Cg fill='none'%3E%3Cpath d='M9 6H15M12 6V22M9 22H15' stroke='%23faf8f1' stroke-width='4' stroke-linecap='square'/%3E%3Cpath d='M9 6H15M12 6V22M9 22H15' stroke='%231a1b17' stroke-width='2'/%3E%3C/g%3E%3C/svg%3E") 12 14, text;
+  --cursor-zoom: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32'%3E%3Cg fill='none'%3E%3Cpath d='M5 12a7 7 0 1 0 14 0a7 7 0 1 0-14 0M17 17L25 25M9 12H15M12 9V15' stroke='%23faf8f1' stroke-width='4' stroke-linecap='square'/%3E%3Cpath d='M5 12a7 7 0 1 0 14 0a7 7 0 1 0-14 0M17 17L25 25M9 12H15M12 9V15' stroke='%231a1b17' stroke-width='2'/%3E%3C/g%3E%3C/svg%3E") 12 12, zoom-in;
 }
 :root.dark {
   color-scheme: dark;
@@ -32,6 +37,10 @@
   --ink: #eeece3; --muted: #aeb2a4; --rule: #62695b; --rule-strong: #d4d3c8;
   --accent-fill: #293522; --accent-fill-ink: #f1eee4; --accent-ink: var(--spring-green); --stack-accent: #83bd63;
   --cta: #6db33f; --cta-ink: #10120f; --cta-hover: #83bd63; --focus: #9bd46a;
+  --cursor-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32'%3E%3Cpath d='M3 3V22L8 17.5H17.5Z' fill='%23eeece3' stroke='%2310120f' stroke-width='1.5'/%3E%3C/svg%3E") 3 3, auto;
+  --cursor-link: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32'%3E%3Cpath d='M3 3V22L8 17.5H17.5Z' fill='%236db33f' stroke='%2310120f' stroke-width='1.5'/%3E%3Cpath d='M3 25H18V28H3Z' fill='%236db33f' stroke='%2310120f' stroke-width='1.5'/%3E%3C/svg%3E") 3 3, pointer;
+  --cursor-text: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32'%3E%3Cg fill='none'%3E%3Cpath d='M9 6H15M12 6V22M9 22H15' stroke='%2310120f' stroke-width='4' stroke-linecap='square'/%3E%3Cpath d='M9 6H15M12 6V22M9 22H15' stroke='%23eeece3' stroke-width='2'/%3E%3C/g%3E%3C/svg%3E") 12 14, text;
+  --cursor-zoom: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32'%3E%3Cg fill='none'%3E%3Cpath d='M5 12a7 7 0 1 0 14 0a7 7 0 1 0-14 0M17 17L25 25M9 12H15M12 9V15' stroke='%2310120f' stroke-width='4' stroke-linecap='square'/%3E%3Cpath d='M5 12a7 7 0 1 0 14 0a7 7 0 1 0-14 0M17 17L25 25M9 12H15M12 9V15' stroke='%23eeece3' stroke-width='2'/%3E%3C/g%3E%3C/svg%3E") 12 12, zoom-in;
 }
 *, *::before, *::after { box-sizing: border-box; }
 html { background: var(--canvas); color: var(--ink); font-family: var(--font); }
@@ -53,6 +62,14 @@ a:active { transform: translate(1px, 1px); }
 :focus-visible { outline: 2px solid var(--accent-ink); outline-offset: 4px; }
 button { padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
 [hidden] { display: none !important; }
+/* Themed pointer for mouse and trackpad. The system still draws it, so movement is unchanged. */
+@media screen and (hover: hover) and (pointer: fine) and (forced-colors: none) {
+  html { cursor: var(--cursor-arrow); }
+  :where(p, h1, h2, h3, dt, dd, figcaption, th, td, li:not(:has(*)), .case-body li) { cursor: var(--cursor-text); }
+  html :is(a[href], button:not(:disabled), summary) { cursor: var(--cursor-link); }
+  html :is(a[href], button, summary) * { cursor: inherit; }
+  html .screen-gallery li a[href] { cursor: var(--cursor-zoom); }
+}
 
 .document-shell { position: relative; z-index: 1; width: min(100%, 1240px); margin: 0 auto; padding: var(--space-6) var(--space-4) var(--space-7); }
 .credential-link::before { display: inline-block; transition: transform var(--transition); }

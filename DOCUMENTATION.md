@@ -221,7 +221,7 @@ When replacing supporting media, update the immutable source first, copy it to t
 
 Project logos are fully contained in square framed `surface-strong` panels: 64px on featured projects (44px below 1000px), 44px on the others, and 128px on case studies (96px below 640px). They are hidden in the printed project list. The hard rule, restrained dark-theme filter, and grayscale print treatment follow the site’s existing visual system; logos are never cropped, stretched, linked, or used in place of project titles.
 
-Experience logos use a 64 × 64px framed tile, below the organization name and date from 640px and beside them on phones. They retain their source colors in both themes, use `object-fit: contain`, and are hidden in print. Organization names remain visible whether or not a logo is supplied.
+Experience logos sit with the organization name in a 64 × 64px framed tile. They retain their source colors in both themes, use `object-fit: contain`, and are hidden in print. Organization names remain visible whether or not a logo is supplied.
 
 ### Generate or replace the PDF
 
@@ -370,7 +370,7 @@ The whole site uses one self-hosted family, Archivo (variable weight and width, 
 | Section title | 30px Archivo at 75% width (36–64px on About and Projects), sentence case, with an optional 15px muted description (`description` per section in `pages/home.md`); a 40px green rule and a 1px neutral rule sit under it. Print keeps the uppercase 11pt heading and hides the description. |
 | Role title | 17px bold |
 | Project title | 60px featured (36px below 1000px), 36px others |
-| Facts | 30px narrow figure (36px on case studies, 24px below 640px) with a 14px label. In Experience, figures sit in three equal columns shared by every role from 640px, and in a 56px column beside their labels on phones; keep each role to three or fewer |
+| Facts | 30px narrow figure (36px on case studies, 24px below 640px) with a 14px label |
 | Dates, links, metadata | 14–15px, normal width |
 | Eyebrow | 14px, sentence case |
 | Case-study title | fluid 38–64px |

@@ -270,7 +270,7 @@ body:has(.cert-dialog[open]) { overflow: hidden; }
 .role-date { margin-top: var(--space-1); color: var(--muted); font-size: var(--step--2); line-height: 1.4; }
 .role h3 { font-size: 28px; letter-spacing: -.02em; line-height: 1.15; }
 .role-body ul:not(.facts) { padding: 0; list-style: none; font-size: 17px; }
-.role .facts { margin-top: var(--space-4); }
+.role .facts { margin-top: var(--space-5); }
 .role-proof { align-self: start; min-width: 0; border: var(--rule-width) solid var(--rule); background: var(--canvas); }
 .turnaround { padding: var(--space-4); }
 .turnaround figcaption { font-weight: 700; }
@@ -283,10 +283,23 @@ body:has(.cert-dialog[open]) { overflow: hidden; }
 .role-project { display: block; text-decoration: none; }
 .role-project:is(:hover, :focus-visible) { border-color: var(--accent-ink); }
 .role-project img { width: 100%; height: auto; aspect-ratio: 16 / 8; object-fit: cover; object-position: top; border-bottom: var(--rule-width) solid var(--rule); }
-.role-project-label { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 var(--space-3); padding: var(--space-3) var(--space-4); }
+.role-project-label { display: flex; flex-direction: column; gap: var(--space-1); padding: var(--space-3) var(--space-4); }
 .role-project-label span { color: var(--muted); font-size: var(--step--2); }
 @media (min-width: 640px) { .role { grid-template-columns: 200px minmax(0, 1fr); gap: var(--space-4) var(--space-6); } .role-org { flex-direction: column; align-items: flex-start; } .role-proof { grid-column: 2; } }
 @media (min-width: 1000px) { .role { grid-template-columns: 200px minmax(0, 1fr) 340px; } .role-proof { grid-column: 3; } }
+/* Every role shares the same column lines. Screen only, so print keeps its own layout. */
+@media screen {
+  .role-body ul:not(.facts) li + li { margin-top: var(--space-3); }
+  .role .facts span { text-wrap: balance; }
+}
+@media screen and (max-width: 639px) { .role .facts li { display: grid; grid-template-columns: 3.5rem minmax(0, 1fr); } }
+@media screen and (min-width: 640px) {
+  .role { align-items: baseline; }
+  .role-logo { order: 1; }
+  .role .facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .role .facts li { max-width: none; }
+}
+@media screen and (min-width: 640px) and (max-width: 999px) { .role { row-gap: var(--space-5); } }
 
 /* Skills: four core skills lead with the work that used them; the rest are plain lines. */
 .source-logo { display: inline-flex; flex: 0 0 28px; align-items: center; justify-content: center; width: 28px; height: 28px; padding: 2px; border: var(--rule-width) solid var(--rule); color: var(--muted); background: var(--surface-strong); font-size: 16px; font-weight: 700; line-height: 1; }
